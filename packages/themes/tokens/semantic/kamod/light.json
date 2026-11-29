@@ -31,6 +31,11 @@
     "destructive": {
       "fill": { "$type": "color", "$value": "{color.error.fill}" },
       "foreground": { "$type": "color", "$value": "{color.error.foreground}" }
+    },
+    "overlay": {
+      "$type": "color",
+      "$description": "Scrim behind portaled dialogs and sheets. Black at 50%, the previous bg-black/50.",
+      "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.5 }
     }
   },
   "radius": {

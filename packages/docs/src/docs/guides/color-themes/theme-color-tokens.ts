@@ -266,6 +266,12 @@ const descriptions: Record<string, Description> = {
     description:
       "The standard outline color for keyboard focus treatments. Ring and outline are distinct tokens even when their resolved colors happen to match.",
   },
+  overlay: {
+    group: "boundaries",
+    label: "Overlay scrim",
+    description:
+      "The translucent layer behind portaled dialogs, sheets and the consent manager. It is black with alpha, so the page behind it stays faintly visible.",
+  },
   "sidebar-background": {
     group: "sidebar",
     label: "Sidebar surface",

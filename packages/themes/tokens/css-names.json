@@ -12,6 +12,7 @@
   "color.border": "--border",
   "color.input": "--input",
   "color.outline": "--outline",
+  "color.overlay": "--overlay",
   "color.ring": "--ring",
   "color.error.fill": "--error",
   "color.error.foreground": "--error-foreground",

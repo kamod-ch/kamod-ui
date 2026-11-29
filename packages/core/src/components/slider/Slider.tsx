@@ -87,7 +87,7 @@ const overlayThumbStyles = [
   "[&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full",
   /* WebKit: vertically center thumb on h-1 track (thumb 12px, track 4px → -4px). */
   "[&::-webkit-slider-thumb]:-mt-[4px]",
-  "[&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-ring [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:dark:bg-card",
+  "[&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-ring [&::-webkit-slider-thumb]:bg-card",
   "[&::-webkit-slider-thumb]:transition-[color,box-shadow]",
   "[&::-webkit-slider-thumb]:active:transition-none",
   "group-data-[dragging]:[&::-webkit-slider-thumb]:transition-none",
@@ -96,7 +96,7 @@ const overlayThumbStyles = [
   "group-data-[dragging]:[&::-webkit-slider-thumb]:hover:ring-1 group-data-[dragging]:[&::-webkit-slider-thumb]:focus-visible:ring-1 group-data-[dragging]:[&::-webkit-slider-thumb]:active:ring-1",
   "[&::-webkit-slider-thumb]:focus-visible:outline-none",
   "[&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full",
-  "[&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-ring [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:dark:bg-card",
+  "[&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-ring [&::-moz-range-thumb]:bg-card",
   "[&::-moz-range-thumb]:transition-[color,box-shadow]",
   "[&::-moz-range-thumb]:active:transition-none",
   "group-data-[dragging]:[&::-moz-range-thumb]:transition-none",
@@ -333,7 +333,7 @@ export const Slider = ({
             ref={singleRangeVerticalRef}
             data-slot="slider-range"
             data-orientation="vertical"
-            class="pointer-events-none absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-black select-none dark:bg-zinc-200"
+            class="pointer-events-none absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-foreground select-none"
             style={{
               bottom: SLIDER_THUMB_HALF,
               height: `calc((100% - ${SLIDER_THUMB_FULL}) * ${fillPercent} / 100)`,
@@ -408,7 +408,7 @@ export const Slider = ({
           ref={singleRangeHorizontalRef}
           data-slot="slider-range"
           data-orientation="horizontal"
-          class="pointer-events-none absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-black select-none dark:bg-zinc-200"
+          class="pointer-events-none absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground select-none"
           style={{
             left: SLIDER_THUMB_HALF,
             right: `calc(${SLIDER_THUMB_HALF} + (100% - ${SLIDER_THUMB_FULL}) * ${(100 - fillPercent) / 100})`,
@@ -501,7 +501,7 @@ export const Slider = ({
             key={`fill-${i}`}
             data-slot="slider-range"
             data-orientation="vertical"
-            class="pointer-events-none absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-black select-none dark:bg-zinc-200"
+            class="pointer-events-none absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-foreground select-none"
             style={{
               bottom: `calc(${SLIDER_THUMB_HALF} + (100% - ${SLIDER_THUMB_FULL}) * ${pLo} / 100)`,
               height: `calc((100% - ${SLIDER_THUMB_FULL}) * ${Math.max(0, pHi - pLo)} / 100)`,
@@ -530,7 +530,7 @@ export const Slider = ({
             key={`fill-${i}`}
             data-slot="slider-range"
             data-orientation="horizontal"
-            class="pointer-events-none absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-black select-none dark:bg-zinc-200"
+            class="pointer-events-none absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground select-none"
             style={{
               left: `calc(${SLIDER_THUMB_HALF} + (100% - ${SLIDER_THUMB_FULL}) * ${pLo} / 100)`,
               width: `calc((100% - ${SLIDER_THUMB_FULL}) * ${Math.max(0, pHi - pLo)} / 100)`,

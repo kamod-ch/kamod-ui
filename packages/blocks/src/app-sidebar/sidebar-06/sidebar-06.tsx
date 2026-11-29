@@ -163,7 +163,7 @@ export const AppSidebar06 = ({
                     </Avatar>
                     <span>{team.name}</span>
                     <span
-                      class="relative ml-auto size-2 rounded-full bg-emerald-500"
+                      class="relative ml-auto size-2 rounded-full bg-success"
                       aria-label="Online"
                     >
                       <span class="sr-only">Online</span>

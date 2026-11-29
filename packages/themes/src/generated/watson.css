@@ -16,6 +16,7 @@
   --border: #cccccc;
   --input: #cccccc;
   --outline: #000000;
+  --overlay: oklch(0 0 0 / 80%);
   --ring: #000000;
   --error: #ff0f00;
   --error-foreground: #000000;
@@ -78,6 +79,7 @@
   --border: #474747;
   --input: #474747;
   --outline: #00c6ff;
+  --overlay: oklch(0 0 0 / 80%);
   --ring: #00c6ff;
   --error: #ff0f00;
   --error-foreground: #000000;

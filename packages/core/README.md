@@ -266,7 +266,7 @@ For full control, copy from [`packages/core/src/theme.css`](https://github.com/k
 
 ### Token migration
 
-The inventory of every public component against the theme tokens is [`.docs/token-migration.md`](https://github.com/kamod-ch/kamod-ui/blob/main/.docs/token-migration.md). It records 43 components already bound, 25 that still need a migration, and 10 intentional exceptions. Blocks are listed there separately, so a Button reused across blocks is not counted again.
+The inventory of every public component against the theme tokens is [`.docs/token-migration.md`](https://github.com/kamod-ch/kamod-ui/blob/main/.docs/token-migration.md). It records 68 components bound to theme tokens and 10 intentional exceptions. Blocks are listed there separately, so a Button reused across blocks is not counted again.
 
 ## Documentation
 

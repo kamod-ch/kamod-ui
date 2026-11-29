@@ -1,6 +1,6 @@
 # Token-Migration
 
-Stand: 2026-11-27. Inventar für die Erweiterung des Token-Piloten (Button, Input, Badge, Card) auf alle öffentlichen UI-Komponenten. Diese Datei hält den Umfang, die Status und die Umsetzungsgruppen fest. Sie ändert keinen Komponenten-Code.
+Stand: 2026-11-27. Inventar für die Erweiterung des Token-Piloten (Button, Input, Badge, Card) auf alle öffentlichen UI-Komponenten. Die 25 offenen Stellen und der Block-Statuspunkt sind an die Theme-Tokens gebunden. Die zehn Ausnahmen und die drei Block-Ausnahmen bleiben.
 
 ## Umfang
 
@@ -20,8 +20,8 @@ Fokus läuft bei den angebundenen Komponenten über `ring-ring` oder `ring-outli
 
 | Status             | Anzahl |
 | ------------------ | ------ |
-| Bereits angebunden | 43     |
-| Migration nötig    | 25     |
+| Bereits angebunden | 68     |
+| Migration nötig    | 0      |
 | Bewusste Ausnahme  | 10     |
 
 Blocks stehen darunter separat und zählen nicht in diese 78.
@@ -42,7 +42,9 @@ In dieser Reihenfolge, weil spätere Zeilen eine gemeinsame Rolle voraussetzen:
 4. **Statusfarben.** `--success`, `--info` und `--warning` existieren. Toast und der eine Block-Statuspunkt nutzen sie.
 5. **Feste Paletten.** Selectable Card, Locale Segment, Slider, Calendar-Zeitpanel, Avatar-Ring, Tabs-Haarlinie, Skeleton, Prose, Code und Copy Button. Keine gemeinsame neue Rolle, jede Zeile bleibt lokal.
 
-## Migration nötig (25)
+## Umgesetzt (25)
+
+Diese Zeilen waren die offenen Lücken. Der genannte Tausch ist im Komponenten-Code umgesetzt. Die Spalte „konkrete Lücke“ hält den ersetzten Wert fest.
 
 | Komponente          | Quelldatei                                             | bereits verwendete Tokens                                                                                                                  | konkrete Lücke                                                                                    | vorgeschlagene Änderung                                                           | Gruppe für die Umsetzung |
 | ------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------ |
@@ -89,7 +91,7 @@ In dieser Reihenfolge, weil spätere Zeilen eine gemeinsame Rolle voraussetzen:
 
 ## Bereits angebunden (43)
 
-Diese Klassen treffen die passenden Rollen. Eine weitere Token-Änderung ist dort nicht offen. Gruppe: abgeschlossen.
+Zusammen mit den 25 umgesetzten Zeilen oben sind 68 Einträge angebunden. Diese Klassen trafen die passenden Rollen schon vor dieser Runde.
 
 | Komponente      | Quelldatei                         | bereits verwendete Tokens                                                                  | konkrete Lücke | vorgeschlagene Änderung | Gruppe für die Umsetzung |
 | --------------- | ---------------------------------- | ------------------------------------------------------------------------------------------ | -------------- | ----------------------- | ------------------------ |
@@ -143,9 +145,9 @@ Die Block-Familien (Application Shell, Sidebar, App-Sidebar, Login, Signup, Auth
 
 | Komponente             | Quelldatei                            | bereits verwendete Tokens  | konkrete Lücke                                                | vorgeschlagene Änderung | Gruppe für die Umsetzung |
 | ---------------------- | ------------------------------------- | -------------------------- | ------------------------------------------------------------- | ----------------------- | ------------------------ |
-| Sidebar 06 Statuspunkt | `app-sidebar/sidebar-06`              | keine                      | Statuspunkt `bg-emerald-500`                                  | `bg-success`            | Statusfarben             |
+| Sidebar 06 Statuspunkt | `app-sidebar/sidebar-06`              | `bg-success`               | war `bg-emerald-500`, jetzt an `--success`                    | keine                   | abgeschlossen            |
 | Kamod Icon             | `shared/branding/kamod-icon`          | Markenfarben der Wortmarke | Bewusste Ausnahme: feste Markenfarben                         | keine                   | keine                    |
 | Kamod Icon Frame       | `shared/branding/kamod-icon-frame`    | weiße Logo-Platte          | Bewusste Ausnahme: die Platte ist der Logo-Grund              | keine                   | keine                    |
 | Theme Picker           | `shared/theme-picker/ThemePicker.tsx` | Preset-Proben              | Bewusste Ausnahme: die Hexwerte sind die Preset-Proben selbst | keine                   | keine                    |
 
-Blocks: **Migration nötig 1**, **Bewusste Ausnahme 3**.
+Blocks: **Migration nötig 0**, **Bewusste Ausnahme 3**. Der Statuspunkt ist angebunden.

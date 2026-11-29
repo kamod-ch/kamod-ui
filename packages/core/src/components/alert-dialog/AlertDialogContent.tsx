@@ -28,7 +28,7 @@ export const AlertDialogContent = ({
     getInitialFocus={getAlertDialogInitialFocus}
     class={cn(
       dialogViewportBleedClass,
-      "z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6 pointer-events-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-in fade-out",
+      "z-50 flex items-center justify-center bg-overlay p-3 sm:p-6 pointer-events-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-in fade-out",
     )}
     data-slot="alert-dialog-content"
     {...rest}

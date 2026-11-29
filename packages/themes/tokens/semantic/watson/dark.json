@@ -28,6 +28,11 @@
       "fill": { "$type": "color", "$value": "{color.error.fill}" },
       "foreground": { "$type": "color", "$value": "{color.error.foreground}" }
     },
+    "overlay": {
+      "$type": "color",
+      "$description": "Scrim behind portaled dialogs and sheets. Black at 80%, the previous --watson-overlay.",
+      "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.8 }
+    },
     "watson": {
       "surface": { "$type": "color", "$value": "{color.watson.ink.80}" },
       "surface-active": { "$type": "color", "$value": "{color.watson.ink.70}" },

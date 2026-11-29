@@ -2,17 +2,17 @@ import type { ComponentChildren, InputHTMLAttributes } from "preact";
 import { cn } from "../../lib/utils";
 import { useRadioGroup } from "../radio-group/RadioGroup";
 
-/** Filled radio appearance: black ring, white field, black dot (reference: selection cards). */
+/** Filled radio appearance: foreground ring, background field, foreground dot. */
 function SelectableCardSelectedIndicator() {
   return (
     <span
       data-slot="selectable-card-indicator"
-      class="pointer-events-none relative inline-flex size-[22px] shrink-0 rounded-full border-[2.5px] border-black bg-white shadow-[0_1px_4px_rgba(0,0,0,0.12)] dark:border-white dark:bg-neutral-950 dark:shadow-[0_1px_5px_rgba(0,0,0,0.45)]"
+      class="pointer-events-none relative inline-flex size-[22px] shrink-0 rounded-full border-[2.5px] border-foreground bg-background shadow-[0_1px_4px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_5px_rgba(0,0,0,0.45)]"
       aria-hidden
     >
       <span
         data-slot="selectable-card-indicator-dot"
-        class="pointer-events-none absolute left-1/2 top-1/2 size-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black dark:bg-white"
+        class="pointer-events-none absolute left-1/2 top-1/2 size-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground"
       />
     </span>
   );
@@ -72,7 +72,7 @@ export const SelectableCard = ({
         class={cn(
           "relative rounded-lg border-2 p-3 text-left transition-[border-color,background-color]",
           checked
-            ? "border-neutral-300 bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800/70"
+            ? "border-accent bg-accent"
             : "border-border/35 bg-background hover:border-border/60",
         )}
       >

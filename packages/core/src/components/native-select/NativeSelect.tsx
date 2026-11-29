@@ -11,7 +11,7 @@ export const nativeSelectWrapper = tv({
 
 export const nativeSelect = tv({
   base: [
-    "border-input dark:bg-input/30 text-foreground ring-offset-background min-h-0 min-w-0 w-full rounded-md border bg-transparent shadow-xs",
+    "border-input dark:bg-input/30 text-foreground ring-offset-background min-h-0 min-w-0 w-full rounded-[var(--field-radius,var(--radius))] border bg-transparent shadow-xs",
     "invalid:text-foreground/85",
     "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none",
     "[&_option]:text-foreground",
@@ -23,7 +23,7 @@ export const nativeSelect = tv({
   variants: {
     size: {
       sm: "min-h-8 py-1 pe-9 ps-2.5 text-sm leading-5",
-      md: "min-h-9 py-1.5 pe-10 ps-3 text-sm leading-5",
+      md: "min-h-(--field-height) py-1.5 pe-10 ps-(--field-padding-inline) text-(length:--field-font-size) leading-5",
       lg: "min-h-11 py-2 pe-11 ps-3.5 text-base leading-6",
     },
   },

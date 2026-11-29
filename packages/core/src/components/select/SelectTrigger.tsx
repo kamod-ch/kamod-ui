@@ -44,7 +44,7 @@ export const SelectTrigger = ({
       data-disabled={disabled ? "true" : undefined}
       disabled={disabled}
       class={cn(
-        "border-input bg-background dark:bg-input/30 placeholder:text-muted-foreground flex h-8 w-full items-center justify-between gap-2 rounded-md border px-3 py-1 text-sm shadow-xs outline-none transition-[color,box-shadow]",
+        "border-input bg-background dark:bg-input/30 placeholder:text-muted-foreground flex h-(--field-height) w-full items-center justify-between gap-2 rounded-[var(--field-radius,var(--radius))] border px-(--field-padding-inline) py-1 text-(length:--field-font-size) shadow-xs outline-none transition-[color,box-shadow]",
         "hover:border-foreground/15",
         "focus-visible:border-outline focus-visible:ring-3 focus-visible:ring-outline/50",
         "data-[state=open]:border-outline data-[state=open]:ring-3 data-[state=open]:ring-outline/50",

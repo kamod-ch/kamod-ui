@@ -10,10 +10,9 @@ const defaultOptions: LocaleSegmentOption[] = [
 
 const btnBase = "rounded px-2 py-1 text-[13px] font-medium transition-colors";
 
-const btnActive = "bg-black text-white dark:bg-white dark:text-black";
+const btnActive = "bg-foreground text-background";
 
-const btnInactive =
-  "bg-[#f7f4ee] text-black/60 hover:bg-black/5 hover:text-black dark:bg-transparent dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-neutral-100";
+const btnInactive = "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground";
 
 export type LocaleSegmentGroupProps = Omit<
   HTMLAttributes<HTMLDivElement>,

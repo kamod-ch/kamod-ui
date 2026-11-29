@@ -8,9 +8,9 @@ export const skeleton = tv({
     variant: {
       pulse: "animate-pulse bg-muted/80",
       shimmer:
-        "animate-pulse bg-[linear-gradient(110deg,hsl(var(--muted)/0.68),hsl(var(--muted)/0.9),hsl(var(--muted)/0.68))] bg-[length:220%_100%]",
+        "animate-pulse bg-[linear-gradient(110deg,color-mix(in_oklab,var(--muted)_68%,transparent),color-mix(in_oklab,var(--muted)_90%,transparent),color-mix(in_oklab,var(--muted)_68%,transparent))] bg-[length:220%_100%]",
       glass:
-        "animate-pulse border border-border/40 bg-[linear-gradient(140deg,hsl(var(--muted)/0.34),hsl(var(--background)/0.78),hsl(var(--muted)/0.28))] backdrop-blur-[1px]",
+        "animate-pulse border border-border/40 bg-[linear-gradient(140deg,color-mix(in_oklab,var(--muted)_34%,transparent),color-mix(in_oklab,var(--background)_78%,transparent),color-mix(in_oklab,var(--muted)_28%,transparent))] backdrop-blur-[1px]",
     },
   },
   defaultVariants: {

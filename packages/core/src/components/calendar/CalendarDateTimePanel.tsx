@@ -114,17 +114,16 @@ export const CalendarDateTimePanel = ({
 
   const photoCalendarClass =
     "w-full min-w-0 max-w-full border-0 bg-transparent p-0 shadow-none " +
-    "[&_[data-slot=calendar-day][data-outside=true]]:!text-neutral-400 dark:[&_[data-slot=calendar-day][data-outside=true]]:!text-neutral-500 " +
-    "[&_[data-slot=calendar-day]]:!rounded-full [&_[data-slot=calendar-day]:not(:disabled)]:hover:!bg-neutral-200/90 dark:[&_[data-slot=calendar-day]:not(:disabled)]:hover:!bg-white/10 " +
-    "[&_[data-slot=calendar-day].bg-primary]:!rounded-xl [&_[data-slot=calendar-day].bg-primary]:!bg-[#1a1a1a] [&_[data-slot=calendar-day].bg-primary]:hover:!bg-[#1a1a1a] [&_[data-slot=calendar-day].bg-primary]:!text-white " +
-    "dark:[&_[data-slot=calendar-day].bg-primary]:!bg-primary dark:[&_[data-slot=calendar-day].bg-primary]:!text-primary-foreground dark:[&_[data-slot=calendar-day].bg-primary]:hover:!bg-primary/90 " +
+    "[&_[data-slot=calendar-day][data-outside=true]]:!text-muted-foreground " +
+    "[&_[data-slot=calendar-day]]:!rounded-full [&_[data-slot=calendar-day]:not(:disabled)]:hover:!bg-accent " +
+    "[&_[data-slot=calendar-day].bg-primary]:!rounded-xl [&_[data-slot=calendar-day].bg-primary]:!text-primary-foreground " +
     "[&_[data-slot=calendar-day].bg-accent]:!rounded-full";
 
   return (
     <div
       data-slot="calendar-datetime-panel"
       class={cn(
-        "bg-background text-foreground w-full max-w-[min(100%,300px)] rounded-xl border border-[#e0e0e0] p-3.5 shadow-sm dark:border-border",
+        "bg-background text-foreground w-full max-w-[min(100%,300px)] rounded-xl border border-border p-3.5 shadow-sm",
         className,
       )}
       {...rest}
@@ -149,13 +148,13 @@ export const CalendarDateTimePanel = ({
         showWeekdayLeadBorder={showWeekdayLeadBorder}
         class={photoCalendarClass}
       />
-      <div class="mt-0.5 border-t border-[#e0e0e0] pt-3 dark:border-border">
+      <div class="mt-0.5 border-t border-border pt-3">
         <FieldGroup class="gap-2.5">
           <Field>
             <FieldLabel class="text-foreground mb-1 text-xs font-semibold" htmlFor={startId}>
               {startTimeLabel}
             </FieldLabel>
-            <InputGroup class="border-[#e0e0e0] dark:border-input h-9 min-h-9 rounded-full px-0.5 shadow-none">
+            <InputGroup class="border-border dark:border-input h-9 min-h-9 rounded-full px-0.5 shadow-none">
               <InputGroupAddon class="ps-2.5">
                 <ClockGlyph />
               </InputGroupAddon>
@@ -173,7 +172,7 @@ export const CalendarDateTimePanel = ({
             <FieldLabel class="text-foreground mb-1 text-xs font-semibold" htmlFor={endId}>
               {endTimeLabel}
             </FieldLabel>
-            <InputGroup class="border-[#e0e0e0] dark:border-input h-9 min-h-9 rounded-full px-0.5 shadow-none">
+            <InputGroup class="border-border dark:border-input h-9 min-h-9 rounded-full px-0.5 shadow-none">
               <InputGroupAddon class="ps-2.5">
                 <ClockGlyph />
               </InputGroupAddon>

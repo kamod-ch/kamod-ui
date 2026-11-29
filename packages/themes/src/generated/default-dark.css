@@ -15,6 +15,7 @@
   --border: oklch(0.985 0 0 / 10%);
   --input: oklch(0.985 0 0 / 15%);
   --outline: oklch(0.556 0 0);
+  --overlay: oklch(0 0 0 / 50%);
   --ring: oklch(0.556 0 0);
   --error: oklch(0.444 0.177 26.899);
   --error-foreground: oklch(0.985 0 0);
