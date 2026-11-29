@@ -142,6 +142,8 @@ This table is the handoff for Figma or Penpot. The design variable is the public
 
 The preview uses the production `Button`, `Input`, `Badge`, and `Card`. Kamod and Watson each have a local Light and Dark scope, using the page's existing theme CSS and preset ids. The scope does not change the page theme. The title field is invalid through `aria-invalid`. Tab to that field to see its focus ring.
 
+The card is the instance `packages/docs/src/docs/guides/token-pilot/release-note.instance.json`. Its Save node is `kamod.button` with `type` `button`. The generator emits the public import `Button` from `@kamod-ch/ui` and `<Button type="button">Save</Button>`, so the component default size stays in effect. That size binds `button.height` to `--button-height`. Kamod resolves the alias `space.button.height` to `2rem`. Watson resolves `space.button.height-watson` to `46px`. The preview scope chooses the brand. The button does not set its own height.
+
 ## Manage appearance preferences
 
 Static CSS works without a provider. Add runtime controls when people need a saved preset or Light, Dark and System choices.

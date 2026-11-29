@@ -57,6 +57,12 @@ jobs:
       - name: Check theme tokens
         run: pnpm --filter @kamod-ch/themes check:tokens
 
+      - name: Check design manifest
+        run: pnpm check:design-manifest
+
+      - name: Check design instance
+        run: pnpm check:design-instance
+
       - name: Run tests
         run: pnpm test:ci
 
