@@ -1,7 +1,7 @@
 packages:
   - "packages/*"
 allowBuilds:
-  '@bundled-es-modules/glob': true
+  "@bundled-es-modules/glob": true
   "@openuidev/lang-core": true
   esbuild: false
   lefthook: false
