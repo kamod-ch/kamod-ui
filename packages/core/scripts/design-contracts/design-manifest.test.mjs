@@ -76,12 +76,15 @@ describe("design manifest", () => {
   it("reports an invalid when value and an unknown token path", async () => {
     const contracts = checkPilotContracts(root).map((contract) => structuredClone(contract));
     contracts[0].bindings[0].when.size = "huge";
-    await expect(buildDesignManifest(root, contracts)).rejects.toThrow(
-      /\/families\/0\/bindings\/0\/when\/size: ungültiger Wert "huge"/,
+    contracts[0].bindings[0].token = "button.missing";
+
+    const error = await buildDesignManifest(root, contracts).then(
+      () => null,
+      (reason) => reason,
     );
-    const unknown = checkPilotContracts(root).map((contract) => structuredClone(contract));
-    unknown[0].bindings[0].token = "button.missing";
-    await expect(buildDesignManifest(root, unknown)).rejects.toThrow(
+    expect(error).toBeInstanceOf(Error);
+    expect(error.message).toMatch(/\/families\/0\/bindings\/0\/when\/size: ungültiger Wert "huge"/);
+    expect(error.message).toMatch(
       /\/families\/0\/bindings\/0\/token: unbekannter Tokenpfad button\.missing/,
     );
   });
