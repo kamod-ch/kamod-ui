@@ -50,7 +50,7 @@ export function MotionTabsIndicator({ class: className }: MotionTabsIndicatorPro
       aria-hidden="true"
       data-slot="tabs-indicator"
       class={cn(
-        "pointer-events-none absolute left-0 top-0 rounded-md bg-background shadow-sm ring-1 ring-black/[0.04] dark:ring-white/[0.06]",
+        "pointer-events-none absolute left-0 top-0 rounded-md bg-background shadow-sm ring-1 ring-border",
         className,
       )}
       animate={{

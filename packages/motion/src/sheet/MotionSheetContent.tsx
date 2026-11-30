@@ -47,7 +47,7 @@ export function MotionSheetContent({
         aria-hidden="true"
         data-slot="sheet-overlay"
         data-state={open ? "open" : "closed"}
-        class={cn(dialogViewportBleedClass, "z-40 bg-black/50")}
+        class={cn(dialogViewportBleedClass, "z-40 bg-overlay")}
         initial={fade.initial}
         animate={fade.animate}
         exit={fade.exit}

@@ -12,7 +12,7 @@ export function MotionAlertDialogOverlay({ class: className }: MotionAlertDialog
     <Motion
       aria-hidden="true"
       data-slot="alert-dialog-overlay"
-      class={cn(dialogViewportBleedClass, "z-40 bg-black/50", className)}
+      class={cn(dialogViewportBleedClass, "z-40 bg-overlay", className)}
       initial={fade.initial}
       animate={fade.animate}
       exit={fade.exit}

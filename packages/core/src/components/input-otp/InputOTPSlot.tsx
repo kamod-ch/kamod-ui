@@ -16,7 +16,7 @@ export const InputOTPSlot = ({ index, class: className, ...rest }: InputOTPSlotP
       data-slot="input-otp-slot"
       data-active={active ? "true" : "false"}
       class={cn(
-        "relative flex size-10 items-center justify-center rounded-md border border-input bg-background font-mono text-sm tabular-nums shadow-xs transition-[box-shadow,border-color]",
+        "relative flex size-(--field-height) items-center justify-center rounded-[var(--field-radius,var(--radius))] border border-input bg-background font-mono text-(length:--field-font-size) tabular-nums shadow-xs transition-[box-shadow,border-color]",
         "data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-[3px] data-[active=true]:ring-ring/50",
         ctx.disabled && "opacity-50",
         className,

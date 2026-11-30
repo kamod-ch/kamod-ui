@@ -8,8 +8,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 589511,
-        "gzip": 121037
+        "min": 591045,
+        "gzip": 121480
       },
       "peers": [
         "@kamod-ch/themes",
@@ -11443,8 +11443,8 @@
       "signals": "indirect",
       "signalsVia": "dialog",
       "size": {
-        "min": 44695,
-        "gzip": 10665
+        "min": 45029,
+        "gzip": 10778
       },
       "peers": [
         "@preact/signals"
@@ -11840,8 +11840,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 7260,
-        "gzip": 2101
+        "min": 7244,
+        "gzip": 2094
       },
       "peers": [],
       "components": [
@@ -12002,8 +12002,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 10220,
-        "gzip": 3007
+        "min": 10431,
+        "gzip": 3086
       },
       "peers": [],
       "components": [
@@ -12218,8 +12218,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 9872,
-        "gzip": 2943
+        "min": 10208,
+        "gzip": 3062
       },
       "peers": [],
       "components": [
@@ -12368,8 +12368,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 55546,
-        "gzip": 12225
+        "min": 55793,
+        "gzip": 12289
       },
       "peers": [],
       "components": [
@@ -12730,8 +12730,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 3763,
-        "gzip": 1192
+        "min": 4056,
+        "gzip": 1291
       },
       "peers": [],
       "components": [
@@ -12849,8 +12849,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 20307,
-        "gzip": 5147
+        "min": 20643,
+        "gzip": 5268
       },
       "peers": [
         "@preact/signals"
@@ -14425,8 +14425,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 42630,
-        "gzip": 10327
+        "min": 42629,
+        "gzip": 10324
       },
       "peers": [
         "@preact/signals"
@@ -14705,8 +14705,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 71735,
-        "gzip": 16227
+        "min": 72069,
+        "gzip": 16344
       },
       "peers": [
         "@preact/signals"
@@ -15534,8 +15534,8 @@
       "signals": "indirect",
       "signalsVia": "popover",
       "size": {
-        "min": 57695,
-        "gzip": 14014
+        "min": 58031,
+        "gzip": 14135
       },
       "peers": [
         "@preact/signals"
@@ -15626,8 +15626,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 37074,
-        "gzip": 8997
+        "min": 37073,
+        "gzip": 8999
       },
       "peers": [
         "@preact/signals"
@@ -16037,8 +16037,8 @@
       "signals": "indirect",
       "signalsVia": "dialog",
       "size": {
-        "min": 42511,
-        "gzip": 9959
+        "min": 42509,
+        "gzip": 9949
       },
       "peers": [
         "@preact/signals"
@@ -17545,8 +17545,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 2021,
-        "gzip": 827
+        "min": 2105,
+        "gzip": 869
       },
       "peers": [],
       "components": [
@@ -17586,8 +17586,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 17586,
-        "gzip": 4413
+        "min": 18319,
+        "gzip": 4575
       },
       "peers": [],
       "components": [
@@ -17741,8 +17741,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 6109,
-        "gzip": 2027
+        "min": 6180,
+        "gzip": 2062
       },
       "peers": [
         "@preact/signals"
@@ -18301,8 +18301,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 1958,
-        "gzip": 809
+        "min": 1860,
+        "gzip": 761
       },
       "peers": [],
       "components": [
@@ -18840,8 +18840,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 3614,
-        "gzip": 1302
+        "min": 3709,
+        "gzip": 1354
       },
       "peers": [],
       "components": [
@@ -19141,8 +19141,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 13951,
-        "gzip": 3792
+        "min": 14287,
+        "gzip": 3909
       },
       "peers": [],
       "components": [
@@ -19660,8 +19660,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 819,
-        "gzip": 393
+        "min": 1478,
+        "gzip": 521
       },
       "peers": [],
       "components": [
@@ -19885,8 +19885,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 39071,
-        "gzip": 9442
+        "min": 39166,
+        "gzip": 9494
       },
       "peers": [
         "@preact/signals"
@@ -20242,8 +20242,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 7297,
-        "gzip": 2152
+        "min": 7203,
+        "gzip": 2107
       },
       "peers": [],
       "components": [
@@ -20338,8 +20338,8 @@
       "signals": "indirect",
       "signalsVia": "dialog",
       "size": {
-        "min": 40125,
-        "gzip": 9516
+        "min": 40123,
+        "gzip": 9513
       },
       "peers": [
         "@preact/signals"
@@ -20619,8 +20619,8 @@
       "signals": "indirect",
       "signalsVia": "tooltip",
       "size": {
-        "min": 83428,
-        "gzip": 18074
+        "min": 84228,
+        "gzip": 18252
       },
       "peers": [
         "@preact/signals"
@@ -21221,8 +21221,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 1498,
-        "gzip": 629
+        "min": 1655,
+        "gzip": 651
       },
       "peers": [],
       "components": [
@@ -21255,8 +21255,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 24484,
-        "gzip": 5282
+        "min": 24360,
+        "gzip": 5257
       },
       "peers": [
         "@preact/signals"
@@ -21730,8 +21730,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 11267,
-        "gzip": 2923
+        "min": 11111,
+        "gzip": 2896
       },
       "peers": [
         "@preact/signals"
@@ -21910,8 +21910,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 2155,
-        "gzip": 860
+        "min": 2219,
+        "gzip": 901
       },
       "peers": [],
       "components": [
@@ -21951,8 +21951,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 15445,
-        "gzip": 4506
+        "min": 15781,
+        "gzip": 4622
       },
       "peers": [
         "@kamod-ch/themes"
@@ -22001,8 +22001,8 @@
       "signals": "none",
       "signalsVia": null,
       "size": {
-        "min": 4234,
-        "gzip": 834
+        "min": 4335,
+        "gzip": 859
       },
       "peers": [],
       "components": []
@@ -22014,8 +22014,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 7269,
-        "gzip": 1992
+        "min": 7242,
+        "gzip": 1977
       },
       "peers": [
         "@preact/signals"
@@ -22313,8 +22313,8 @@
       "signals": "direct",
       "signalsVia": null,
       "size": {
-        "min": 19020,
-        "gzip": 4854
+        "min": 19245,
+        "gzip": 4942
       },
       "peers": [
         "@preact/signals"

@@ -53,7 +53,7 @@ export const ConsentManagerContent = ({ class: className }: ConsentManagerConten
       data-slot="consent-manager-content"
       aria-labelledby={dialog.defaultTitleId}
       aria-describedby={dialog.defaultDescriptionId}
-      class={cn(dialogViewportBleedClass, "z-50 flex items-center justify-center bg-black/50 p-4")}
+      class={cn(dialogViewportBleedClass, "z-50 flex items-center justify-center bg-overlay p-4")}
     >
       <div
         data-slot="consent-manager-panel"

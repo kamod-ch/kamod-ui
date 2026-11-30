@@ -29,6 +29,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-outline: var(--outline);
+  --color-overlay: var(--overlay);
 
   --radius-xs: calc(var(--radius) - 0.375rem);
   --radius-sm: calc(var(--radius) - 0.25rem);
@@ -68,6 +69,7 @@
   --input: var(--color-neutral-200);
   --ring: var(--color-neutral-400);
   --outline: var(--color-neutral-400);
+  --overlay: oklch(0 0 0 / 50%);
   --radius: 0.625rem;
   --chart-1: var(--color-sky-500);
   --chart-2: var(--color-emerald-500);
@@ -99,6 +101,7 @@
   --input: --alpha(var(--color-neutral-50) / 15%);
   --ring: var(--color-neutral-500);
   --outline: var(--color-neutral-500);
+  --overlay: oklch(0 0 0 / 50%);
   --chart-1: var(--color-sky-400);
   --chart-2: var(--color-emerald-400);
   --chart-3: var(--color-violet-400);

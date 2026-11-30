@@ -7,6 +7,7 @@ import {
 } from "preact";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { assignRef, mergeSlotProps } from "../../lib/slot";
+import { cn } from "../../lib/utils";
 import { useTooltip } from "./Tooltip";
 
 export type TooltipContentProps = HTMLAttributes<HTMLDivElement> & {
@@ -57,7 +58,7 @@ export const TooltipContent = ({
   const [isFlipAnimating, setIsFlipAnimating] = useState(false);
   const [dynamicClamp, setDynamicClamp] = useState<CSSProperties>({});
   const [arrowStyle, setArrowStyle] = useState<CSSProperties>({});
-  const { onMouseEnter, onMouseLeave, style, ...remainingProps } = rest;
+  const { onMouseEnter, onMouseLeave, style, class: className, ...remainingProps } = rest;
 
   useEffect(() => {
     tooltip.setContentId(contentId);
@@ -255,6 +256,10 @@ export const TooltipContent = ({
     <div
       {...commonProps}
       {...remainingProps}
+      class={cn(
+        "bg-popover text-popover-foreground z-50 w-fit rounded-md border border-border px-2.5 py-1.5 text-xs shadow-md",
+        className,
+      )}
       ref={(element) => {
         contentRef.current = element;
       }}

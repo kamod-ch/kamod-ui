@@ -386,8 +386,7 @@ html {
 
 /* Select uses component Tailwind (shadcn-style trigger + popover); do not override here — old rules caused thick padding and “floating” item hovers. */
 
-[data-slot="tabs-content"],
-[data-slot="tooltip-content"] {
+[data-slot="tabs-content"] {
   margin-top: 0.55rem;
   padding: 0.75rem;
   border-radius: var(--radius-md);
@@ -405,13 +404,6 @@ html {
   margin-top: 0;
   padding: 0.45rem 0.7rem;
   border-radius: calc(var(--radius-sm) + 0.15rem);
-  border: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
-  background: color-mix(
-    in oklab,
-    var(--foreground) calc(92% + 7.36% * var(--docs-highlight-boost, 0)),
-    var(--card)
-  );
-  color: var(--background);
   box-shadow:
     0 12px 28px -12px color-mix(in oklab, var(--foreground) 35%, transparent),
     0 6px 14px -8px color-mix(in oklab, var(--foreground) 18%, transparent);

@@ -1,24 +1,20 @@
 :where(:root, .light) {
-  --action-feedback-tone: #000;
+  --action-feedback-tone: var(--foreground);
   --action-feedback-mix: 62%;
 }
 :where(.dark) {
-  --action-feedback-tone: #fff;
+  --action-feedback-tone: var(--foreground);
   --action-feedback-mix: 88%;
 }
 
 /* Copy, download and preview refresh share feedback; callers own size and state. */
 .kamod-action-feedback {
   /* A crisp green stays related to each palette and readable in either scheme. */
-  --action-feedback-vivid: color-mix(
-    in oklab,
-    var(--color-emerald-500, #00bc7d) 72%,
-    var(--success, #16a34a)
-  );
+  --action-feedback-vivid: var(--success);
   --action-feedback-success: color-mix(
     in oklab,
     var(--action-feedback-vivid) var(--action-feedback-mix, 62%),
-    var(--action-feedback-tone, #000)
+    var(--action-feedback-tone, var(--foreground))
   );
   --action-feedback-accent: var(--action-feedback-vivid);
   position: relative;

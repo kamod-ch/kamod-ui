@@ -21,12 +21,12 @@
   --kamod-code-operator: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
   --kamod-code-control: color-mix(in oklab, var(--foreground) 5%, transparent);
   --kamod-code-control-hover: color-mix(in oklab, var(--foreground) 9%, transparent);
-  --kamod-code-keyword: color-mix(in srgb, #1d4ed8, #93c5fd var(--kamod-code-dark-weight, 0%));
-  --kamod-code-property: color-mix(in srgb, #b91c1c, #fda4af var(--kamod-code-dark-weight, 0%));
-  --kamod-code-number: color-mix(in srgb, #92400e, #fcd34d var(--kamod-code-dark-weight, 0%));
-  --kamod-code-string: color-mix(in srgb, #15803d, #86efac var(--kamod-code-dark-weight, 0%));
-  --kamod-code-function: color-mix(in srgb, #6d28d9, #c4b5fd var(--kamod-code-dark-weight, 0%));
-  --kamod-code-variable: color-mix(in srgb, #9a3412, #fdba74 var(--kamod-code-dark-weight, 0%));
+  --kamod-code-keyword: color-mix(in oklab, var(--primary) 30%, var(--foreground));
+  --kamod-code-property: color-mix(in oklab, var(--chart-3, var(--primary)) 30%, var(--foreground));
+  --kamod-code-number: color-mix(in oklab, var(--chart-4, var(--primary)) 30%, var(--foreground));
+  --kamod-code-string: color-mix(in oklab, var(--chart-2, var(--primary)) 30%, var(--foreground));
+  --kamod-code-function: color-mix(in oklab, var(--chart-1, var(--primary)) 30%, var(--foreground));
+  --kamod-code-variable: color-mix(in oklab, var(--chart-5, var(--primary)) 30%, var(--foreground));
   container: code-snippet / inline-size;
   position: relative;
   min-width: 0;

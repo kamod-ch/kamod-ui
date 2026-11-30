@@ -37,18 +37,18 @@ const EXIT_CLASS: Record<ToasterPosition, string> = {
 
 const TONE_CLASS: Record<string, string> = {
   default: "border-border",
-  success: "border-emerald-500/35",
-  info: "border-sky-500/35",
-  warning: "border-amber-500/35",
+  success: "border-success/35",
+  info: "border-info/35",
+  warning: "border-warning/35",
   error: "border-destructive/40",
   destructive: "border-destructive/40",
 };
 
 const BADGE_CLASS: Record<string, string> = {
   default: "bg-muted text-muted-foreground",
-  success: "bg-emerald-500/15 text-emerald-500",
-  info: "bg-sky-500/15 text-sky-500",
-  warning: "bg-amber-500/15 text-amber-500",
+  success: "bg-success/15 text-success",
+  info: "bg-info/15 text-info",
+  warning: "bg-warning/15 text-warning",
   error: "bg-destructive/15 text-destructive",
   destructive: "bg-destructive/15 text-destructive",
 };

@@ -16,7 +16,7 @@ export const dialogViewportBleedClass =
 
 const modalOverlayClass = [
   dialogViewportBleedClass,
-  "z-40 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-in fade-out",
+  "z-40 bg-overlay data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-in fade-out",
 ].join(" ");
 
 const modalPanelBase = [
