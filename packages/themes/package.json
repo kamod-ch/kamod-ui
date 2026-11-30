@@ -82,7 +82,7 @@
     "@types/node": "^26.6.6",
     "jsdom": "^31.0.1",
     "publint": "^0.3.25",
-    "style-dictionary": "^4.4.0",
+    "style-dictionary": "^5.4.4",
     "tailwindcss": "^4.3.5",
     "tsup": "^9.0.0",
     "vitest": "^5.1.0"
