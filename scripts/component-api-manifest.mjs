@@ -364,7 +364,7 @@ function nullishDefaults(node, sourceFile) {
   return defaults;
 }
 
-function variantUnions(sourceFile) {
+export function variantUnions(sourceFile) {
   const unions = new Map();
   const visit = (node) => {
     if (
@@ -389,7 +389,7 @@ function variantUnions(sourceFile) {
   return unions;
 }
 
-function defaultVariants(sourceFile) {
+export function defaultVariants(sourceFile) {
   const defaults = new Map();
   const visit = (node) => {
     if (
@@ -406,6 +406,18 @@ function defaultVariants(sourceFile) {
   };
   visit(sourceFile);
   return defaults;
+}
+
+/** Variant axes the component API does not already expose as public prop unions. */
+export function recipeVariants(filePath) {
+  const sourceFile = ts.createSourceFile(
+    filePath,
+    readFileSync(filePath, "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+    filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
+  return { unions: variantUnions(sourceFile), defaults: defaultVariants(sourceFile) };
 }
 
 function isLiteralDefault(node) {

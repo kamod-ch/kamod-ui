@@ -1,16 +1,7 @@
 import type { ThemePresetId } from "@kamod-ch/themes";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Input,
-} from "@kamod-ch/ui";
-import { useState } from "preact/hooks";
+import { Button } from "@kamod-ch/ui";
+import { useEffect, useState } from "preact/hooks";
+import { ReleaseNoteCard } from "./ReleaseNoteCard";
 import "./token-pilot.css";
 
 const brands = [
@@ -24,11 +15,16 @@ const schemes = ["light", "dark"] as const;
 export function TokenPilotPreview() {
   const [brand, setBrand] = useState<(typeof brands)[number]["id"]>("kamod");
   const [scheme, setScheme] = useState<(typeof schemes)[number]>("light");
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    setReady(true);
+  }, []);
   return (
     <div
       class={`token-pilot-scope ${scheme}`}
       data-theme-scope=""
       data-theme={brand}
+      data-token-pilot-ready={ready ? "true" : undefined}
       style={{ colorScheme: scheme }}
       aria-label={`${brands.find((entry) => entry.id === brand)?.label} ${scheme} component preview`}
     >
@@ -62,33 +58,7 @@ export function TokenPilotPreview() {
           ))}
         </div>
       </div>
-      <Card>
-        <CardHeader>
-          <Badge>Draft</Badge>
-          <CardTitle>Release note</CardTitle>
-          <CardDescription>
-            Button, field, badge, and card use the preset selected above.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div class="token-pilot-field">
-            <label for="token-pilot-title">Title</label>
-            <Input
-              id="token-pilot-title"
-              size="md"
-              defaultValue="Spring launch"
-              aria-invalid="true"
-              aria-describedby="token-pilot-title-error"
-            />
-            <p class="token-pilot-error" id="token-pilot-title-error" role="alert">
-              This title is already used.
-            </p>
-          </div>
-        </CardContent>
-        <CardFooter>
-          <Button type="button">Save</Button>
-        </CardFooter>
-      </Card>
+      <ReleaseNoteCard />
       <p class="token-pilot-note">Tab to the title field. Its focus ring stays visible.</p>
     </div>
   );

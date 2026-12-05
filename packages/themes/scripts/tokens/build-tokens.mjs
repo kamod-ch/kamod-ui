@@ -33,7 +33,7 @@ const isObject = (value) => value !== null && typeof value === "object" && !Arra
 const isToken = (value) =>
   isObject(value) && (Object.hasOwn(value, "$value") || Object.hasOwn(value, "$ref"));
 
-const aliasOf = (value) => {
+export const aliasOf = (value) => {
   if (typeof value !== "string") return null;
   const match = value.match(/^\{([^{}]+)\}$/);
   return match ? match[1] : null;
@@ -44,6 +44,32 @@ const readJson = async (file) => {
     return JSON.parse(await readFile(file, "utf8"));
   } catch (error) {
     fail(`${path.relative(tokensRoot, file)} ist kein gültiges JSON (${error.message}).`);
+  }
+};
+
+let tokenFileOverlay = null;
+
+export const withTokenFiles = async (files, run) => {
+  const previous = tokenFileOverlay;
+  tokenFileOverlay = files;
+  try {
+    return await run();
+  } finally {
+    tokenFileOverlay = previous;
+  }
+};
+
+export const overlaidTokenFile = (file) => tokenFileOverlay?.get(file);
+
+let outputFileOverlay = null;
+
+export const withOutputFiles = async (files, run) => {
+  const previous = outputFileOverlay;
+  outputFileOverlay = files;
+  try {
+    return await run();
+  } finally {
+    outputFileOverlay = previous;
   }
 };
 
@@ -243,7 +269,7 @@ const collectTokens = (tree, origin) => {
   return tokens;
 };
 
-const resolveToken = (tokenPath, tokens, stack) => {
+export const resolveToken = (tokenPath, tokens, stack) => {
   const token = tokens.get(tokenPath);
   if (!token) return null;
   const alias = aliasOf(token.value);
@@ -327,6 +353,13 @@ const paintAlpha = (css, alpha) => {
   if (!match) fail(`Deckkraft lässt sich auf den aufgelösten Wert ${css} nicht anwenden.`);
   return `${match[1]} / ${formatAlpha(alpha)})`;
 };
+
+export const formatResolvedCss = (resolved) =>
+  cssValueTransform({
+    path: String(resolved.path).split("."),
+    $value: resolved.value,
+    $extensions: resolved.alpha === undefined ? undefined : { [ALPHA_EXTENSION]: resolved.alpha },
+  });
 
 const cssValueTransform = (token) => {
   const alpha = token.$extensions?.[ALPHA_EXTENSION];
@@ -413,7 +446,10 @@ const renderPart = async ({ tokens, selector, paths, cssNames }) => {
 const loadCombination = async (files) => {
   const documents = [];
   for (const file of files) {
-    documents.push({ file, data: await readJson(path.join(tokensRoot, file)) });
+    documents.push({
+      file,
+      data: overlaidTokenFile(file) ?? (await readJson(path.join(tokensRoot, file))),
+    });
   }
   return mergeTokenDocuments(documents);
 };
@@ -505,7 +541,11 @@ export const checkTokens = async () => {
   );
   for (const output of expected) {
     const full = path.join(packageRoot, output.file);
-    let current;
+    let current = outputFileOverlay?.get(output.file);
+    if (current !== undefined) {
+      if (current !== output.contents) messages.push(`veraltet: ${output.file}`);
+      continue;
+    }
     try {
       current = await readFile(full, "utf8");
     } catch (error) {

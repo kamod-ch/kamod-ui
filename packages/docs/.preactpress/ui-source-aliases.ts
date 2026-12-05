@@ -69,7 +69,10 @@ export function kamodUiSourceAliasPlugin(): Plugin {
     name: "kamod-ui-source-alias",
     enforce: "pre",
     resolveId(id) {
-      return entries.get(id);
+      const file = entries.get(id);
+      // Returning the Map miss (`undefined`) makes Vite's native resolver stop
+      // before the optional `@kamod-ch/themes` peer can be found.
+      if (file) return file;
     },
   };
 }

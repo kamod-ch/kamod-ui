@@ -2,6 +2,8 @@
 
 Stand: 2026-11-27. Inventar für die Erweiterung des Token-Piloten (Button, Input, Badge, Card) auf alle öffentlichen UI-Komponenten. Die 25 offenen Stellen und der Block-Statuspunkt sind an die Theme-Tokens gebunden. Die zehn Ausnahmen und die drei Block-Ausnahmen bleiben.
 
+Die Architektur des Design-Manifest-Piloten für dieselben vier Familien steht in [design-manifest.md](./design-manifest.md).
+
 ## Umfang
 
 **70 öffentliche Komponenten** in `@kamod-ch/ui` (`packages/core`). Export, Quellordner und Docs-Seite stimmen überein. Dazu **6 Motion-Komponenten** (`@kamod-ch/ui-motion`), **Typeset** und **OpenUI**.

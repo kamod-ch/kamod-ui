@@ -1,0 +1,112 @@
+{
+  "$schema": "../../design/design-contract.schema.json",
+  "id": "kamod.button",
+  "recipe": {
+    "file": "packages/core/src/components/button/Button.tsx",
+    "export": "button"
+  },
+  "api": {
+    "package": "@kamod-ch/ui",
+    "subpath": "./button",
+    "export": "Button"
+  },
+  "parts": [
+    {
+      "id": "kamod.button",
+      "export": "Button",
+      "element": "button",
+      "parents": [],
+      "dataSlot": "button",
+      "elementWhen": [
+        {
+          "when": "href",
+          "element": "a"
+        },
+        {
+          "when": "asChild",
+          "element": "slot"
+        }
+      ]
+    }
+  ],
+  "publicProps": ["variant", "size", "asChild", "href", "class", "type", "disabled"],
+  "domAttributes": ["data-slot", "data-variant", "data-size", "data-disabled"],
+  "cssStates": ["hover", "focus-visible", "active", "disabled", "aria-invalid"],
+  "designNames": ["variant", "size", "href", "asChild", "icon-only"],
+  "variants": {
+    "source": "recipe",
+    "axes": ["variant", "size"]
+  },
+  "states": [
+    { "id": "hover", "kind": "css", "css": "hover" },
+    { "id": "focus-visible", "kind": "css", "css": "focus-visible" },
+    { "id": "disabled", "kind": "css", "css": "disabled" },
+    { "id": "invalid", "kind": "attribute", "attribute": "aria-invalid" },
+    {
+      "id": "icon-only",
+      "kind": "size",
+      "sizes": ["icon", "icon-xs", "icon-sm", "icon-lg"]
+    }
+  ],
+  "bindings": [
+    {
+      "property": "height",
+      "token": "button.height",
+      "when": { "size": "default" }
+    },
+    {
+      "property": "gap",
+      "token": "button.gap",
+      "when": { "size": "default" }
+    },
+    {
+      "property": "padding-inline",
+      "token": "button.padding-inline",
+      "when": { "size": "default" }
+    },
+    {
+      "property": "font-size",
+      "token": "button.font-size",
+      "when": { "size": "default" }
+    },
+    {
+      "property": "line-height",
+      "token": "button.line-height",
+      "when": { "size": "default" }
+    },
+    { "property": "radius", "token": "button.radius" },
+    { "property": "font-weight", "token": "button.font-weight" },
+    { "property": "disabled-opacity", "token": "button.disabled-opacity" },
+    {
+      "property": "foreground",
+      "token": "button.foreground",
+      "when": { "variant": "default" }
+    },
+    {
+      "property": "hover-background",
+      "token": "button.hover-background",
+      "when": { "variant": "default", "state": "hover" }
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "icon-only-name",
+      "assertion": "accessible-name",
+      "when": { "state": "icon-only" }
+    }
+  ],
+  "semantics": [
+    {
+      "id": "href",
+      "summary": "Ein gesetztes href rendert einen Anker. Die Variante bleibt unverändert."
+    },
+    {
+      "id": "aschild",
+      "summary": "asChild schreibt Variante und Datenattribute auf das Kind. Das Kind bestimmt das Element."
+    },
+    {
+      "id": "variant-link",
+      "summary": "variant link ist nur die Darstellung. Sie erzeugt keinen Anker und setzt asChild nicht."
+    }
+  ]
+}
