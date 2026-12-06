@@ -12,13 +12,14 @@ const root = repoRoot();
 const buttonFile = path.join(root, "packages/core/src/components/button/design-contract.json");
 
 describe("design contracts", () => {
-  it("validates the four pilot families against the shared schema and the component source", () => {
+  it("validates the pilot families against the shared schema and the component source", () => {
     const contracts = checkPilotContracts(root);
     expect(contracts.map((contract) => contract.id)).toEqual([
       "kamod.button",
       "kamod.input",
       "kamod.badge",
       "kamod.card",
+      "kamod.textarea",
     ]);
   });
 
@@ -99,6 +100,31 @@ describe("design contracts", () => {
       token: "color.error.fill",
       when: { state: "invalid" },
     });
+  });
+
+  it("binds the textarea minimum height to field.height and keeps label and error on the instance", () => {
+    const source = readFileSync(
+      path.join(root, "packages/core/src/components/textarea/Textarea.tsx"),
+      "utf8",
+    );
+    const textarea = checkPilotContracts(root).find((contract) => contract.id === "kamod.textarea");
+    expect(source).toContain('defaultVariants: { size: "md" }');
+    expect(source).toContain("min-h-(--field-height)");
+    expect(source).toContain("px-(--field-padding-inline)");
+    expect(source).toContain("text-(length:--field-font-size)");
+    expect(source).toContain("var(--field-radius,var(--radius))");
+    expect(source).toContain("aria-invalid:border-error");
+    expect(source).not.toContain("htmlFor");
+    expect(textarea.relations.map((relation) => relation.kind)).toEqual([
+      "label-for",
+      "aria-describedby",
+    ]);
+    expect(textarea.bindings).toContainEqual({
+      property: "height",
+      token: "field.height",
+      when: { size: "md" },
+    });
+    expect(textarea.publicProps).toEqual(["size", "class", "disabled"]);
   });
 
   it("keeps the badge isLink flag out of the public props", () => {

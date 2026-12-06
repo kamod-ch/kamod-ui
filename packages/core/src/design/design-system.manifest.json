@@ -2377,6 +2377,410 @@
           ]
         }
       ]
+    },
+    {
+      "accessibility": [
+        {
+          "assertion": "accessible-name",
+          "id": "name",
+          "relation": "label"
+        },
+        {
+          "assertion": "described-by",
+          "id": "error-text",
+          "relation": "error",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "api": {
+        "export": "Textarea",
+        "package": "@kamod-ch/ui",
+        "specifier": "@kamod-ch/ui/textarea",
+        "subpath": "./textarea"
+      },
+      "apiEnforced": true,
+      "bindings": [
+        {
+          "property": "height",
+          "resolutions": [
+            {
+              "alias": "space.field.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "50px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "50px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.height",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "padding-inline",
+          "resolutions": [
+            {
+              "alias": "space.field.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.padding-inline",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "font-size",
+          "resolutions": [
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.font-size",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "radius",
+          "resolutions": [
+            {
+              "alias": "measure.field-kamod",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "0.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.field-kamod",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "0.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.radius"
+        },
+        {
+          "property": "invalid-border",
+          "resolutions": [
+            {
+              "alias": "color.red.700",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "oklch(0.505 0.213 27.518)",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/semantic/kamod/light.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.red.800",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "oklch(0.444 0.177 26.899)",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/semantic/kamod/dark.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.watson.red",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "#ff0f00",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/semantic/watson/light.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.watson.red",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "#ff0f00",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/semantic/watson/dark.json",
+              "status": "defined"
+            }
+          ],
+          "token": "color.error.fill",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "cssStates": [
+        "focus-visible",
+        "disabled",
+        "aria-invalid"
+      ],
+      "designNames": [
+        "size",
+        "label",
+        "error"
+      ],
+      "domAttributes": [
+        "data-slot",
+        "data-disabled"
+      ],
+      "id": "kamod.textarea",
+      "internalFlags": [],
+      "parts": [
+        {
+          "dataSlot": "textarea",
+          "element": "textarea",
+          "export": "Textarea",
+          "id": "kamod.textarea",
+          "parents": []
+        }
+      ],
+      "publicProps": [
+        "size",
+        "class",
+        "disabled"
+      ],
+      "recipe": {
+        "export": "textarea",
+        "file": "packages/core/src/components/textarea/Textarea.tsx"
+      },
+      "relations": [
+        {
+          "from": "instance.label",
+          "id": "label",
+          "ids": "instance",
+          "kind": "label-for",
+          "to": "kamod.textarea"
+        },
+        {
+          "from": "kamod.textarea",
+          "id": "error",
+          "ids": "instance",
+          "kind": "aria-describedby",
+          "to": "instance.error",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "semantics": [
+        {
+          "id": "size-md",
+          "summary": "Die reguläre Größe heißt md. Default und die übrigen Größen liefert das Rezept, nicht dieser Vertrag."
+        },
+        {
+          "id": "min-height",
+          "summary": "Bei size md setzt das Rezept field.height als min-height, damit ein mehrzeiliger Wert über die Feldhöhe hinauswachsen kann. size lg ersetzt diese Mindesthöhe durch min-h-24."
+        },
+        {
+          "id": "instance-ids",
+          "summary": "Label, Textarea und Fehlertext hängen über for/id und aria-describedby zusammen. Die Komponente erzeugt diese IDs nicht selbst. Die Instanz setzt sie."
+        }
+      ],
+      "states": [
+        {
+          "css": "focus-visible",
+          "id": "focus-visible",
+          "kind": "css"
+        },
+        {
+          "css": "disabled",
+          "id": "disabled",
+          "kind": "css"
+        },
+        {
+          "attribute": "aria-invalid",
+          "id": "invalid",
+          "kind": "attribute"
+        }
+      ],
+      "variants": [
+        {
+          "default": "md",
+          "name": "size",
+          "source": "api",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        }
+      ]
     }
   ],
   "packages": {
@@ -2384,5 +2788,5 @@
     "@kamod-ch/ui": "2.2.0"
   },
   "schemaVersion": 1,
-  "sourceHash": "9bea30a216bd692a5efd6c26f1eedaee4edccc4956c5e1c69cf128f4d1b90d90"
+  "sourceHash": "535eb3c6df7648b750919bfc299e6512c8f985a57c2b3201737f9d4178eb312c"
 }

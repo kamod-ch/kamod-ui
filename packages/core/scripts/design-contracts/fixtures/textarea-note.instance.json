@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../src/design/instance.schema.json",
+  "id": "textarea-note",
+  "exportName": "TextareaNote",
+  "root": "field",
+  "nodes": [
+    {
+      "id": "field",
+      "component": "native.layout",
+      "className": "textarea-note",
+      "children": ["label", "note", "error"]
+    },
+    {
+      "id": "label",
+      "component": "native.label",
+      "parent": "field",
+      "text": "Notes",
+      "props": { "for": { "$ref": "note" } }
+    },
+    {
+      "id": "note",
+      "component": "kamod.textarea",
+      "parent": "field",
+      "props": {
+        "size": "md",
+        "defaultValue": "First line\nSecond line",
+        "aria-invalid": "true",
+        "aria-describedby": { "$ref": "error" }
+      }
+    },
+    {
+      "id": "error",
+      "component": "native.text",
+      "parent": "field",
+      "element": "p",
+      "text": "Add a second line.",
+      "props": { "role": "alert" }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   aliasOf,
   formatResolvedCss,
@@ -26,13 +28,29 @@ const walkTokens = (node, prefix, visit) => {
 
 const entryKey = (entry) => `${entry.brand}/${entry.mode}/${entry.path}`;
 
+const NUMERIC_BODY = "-?(?:\\d+|\\d*\\.\\d+)";
+const NUMERIC = new RegExp(`^${NUMERIC_BODY}$`);
+
+const finiteNumber = (text) => {
+  if (typeof text !== "string" || !NUMERIC.test(text)) return null;
+  const value = Number(text);
+  return Number.isFinite(value) ? value : null;
+};
+
 const leafAfter = (leafValue, literal) => {
-  if (leafValue && typeof leafValue.value === "number" && typeof leafValue.unit === "string") {
-    const match = new RegExp(`^(-?\\d*\\.?\\d+)${leafValue.unit}$`).exec(literal);
-    if (!match) return null;
-    return { value: Number(match[1]), unit: leafValue.unit };
+  if (
+    leafValue &&
+    typeof leafValue === "object" &&
+    typeof leafValue.value === "number" &&
+    typeof leafValue.unit === "string"
+  ) {
+    const unit = leafValue.unit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = new RegExp(`^(${NUMERIC_BODY})${unit}$`).exec(literal);
+    const value = match ? finiteNumber(match[1]) : null;
+    if (value === null) return null;
+    return { value, unit: leafValue.unit };
   }
-  if (typeof leafValue === "number" && /^-?\d*(\.\d+)?$/.test(literal)) return Number(literal);
+  if (typeof leafValue === "number") return finiteNumber(literal);
   return null;
 };
 
@@ -125,6 +143,25 @@ export const diffTokenViews = ({ base, repo, tool, complete = false }) => {
   if (complete) {
     for (const current of repo) {
       if (current.status !== "defined" || toolMap.has(entryKey(current))) continue;
+      const previous = baseMap.get(entryKey(current));
+      if (!previous) continue;
+      const diverged =
+        previous.literal !== current.literal ||
+        (previous.alias ?? null) !== (current.alias ?? null) ||
+        (previous.alpha ?? null) !== (current.alpha ?? null);
+      if (diverged) {
+        review.push({
+          kind: "removed-conflict",
+          path: current.path,
+          brand: current.brand,
+          mode: current.mode,
+          base: previous.literal,
+          repo: current.literal,
+          alias: current.alias,
+          source: current.source,
+        });
+        continue;
+      }
       removed.push({
         path: current.path,
         brand: current.brand,
@@ -291,7 +328,7 @@ const patchesFor = (proposals, repo) => {
     if (shares.every((entry) => entry.literal === afterLiteral)) continue;
     const sample = group[0];
     const after = leafAfter(sample.leafValue, afterLiteral);
-    if (!after) continue;
+    if (after == null) continue;
     patches.push({
       file: sample.leafFile,
       pointer: leafPath.split("."),
@@ -396,15 +433,235 @@ export const penpotToToolEntries = ({ document, trace }) => {
   return entries;
 };
 
-export const figmaToToolEntries = (payload) =>
-  Object.entries(payload.sidecar ?? {}).map(([key, side]) => {
-    const match = /^(kamod|watson)\/(light|dark)\/(.+)$/.exec(key);
+const tokenPathOf = (variableName) => variableName.replaceAll("/", ".");
+
+const modeKey = (modeName, tokenPath) => `${modeName}/${tokenPath}`;
+
+const sameJson = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+
+const isSrgbValue = (value) =>
+  value !== null &&
+  typeof value === "object" &&
+  typeof value.r === "number" &&
+  typeof value.g === "number" &&
+  typeof value.b === "number";
+
+const aliasValue = (value) => {
+  if (!value || typeof value !== "object") return null;
+  if (value.type === "VARIABLE_ALIAS") return value;
+  if (value.color?.type === "VARIABLE_ALIAS") return value;
+  return null;
+};
+
+const close = (left, right) => Math.abs(left - right) < 1e-6;
+
+const sameComponents = (side, color) =>
+  Array.isArray(side?.components) &&
+  side.components.length >= 3 &&
+  close(side.components[0], color.r) &&
+  close(side.components[1], color.g) &&
+  close(side.components[2], color.b);
+
+const hexChannel = (channel) =>
+  Math.round(channel * 255)
+    .toString(16)
+    .padStart(2, "0");
+
+const formatSrgbLiteral = (color, side) => {
+  if (color.a === 0) return "transparent";
+  const opaque = color.a === undefined || color.a === 1;
+  if (opaque && sameComponents(side, color) && side.hex) return side.hex;
+  if (opaque) return `#${hexChannel(color.r)}${hexChannel(color.g)}${hexChannel(color.b)}`;
+  return null;
+};
+
+const formatAlphaPercent = (alpha) => {
+  const percent = alpha * 100;
+  const nearest = Math.round(percent);
+  if (Math.abs(percent - nearest) < 1e-6) return `${nearest}%`;
+  return String(alpha);
+};
+
+const paintLiteralAlpha = (css, alpha) => {
+  if (alpha === 0) return "transparent";
+  if (alpha === 1 || alpha == null) return css;
+  const match = /^(oklch\([^/]+)\)/.exec(css);
+  if (!match) return null;
+  return `${match[1]} / ${formatAlphaPercent(alpha)})`;
+};
+
+const toolAlpha = (value, side) => {
+  if (typeof value?.opacity === "number") return value.opacity / 100;
+  if (side?.[ALPHA] != null) return side[ALPHA];
+  return null;
+};
+
+// variableModeValues is the authoritative per-mode tool record.
+// valuesByMode is the nested copy and is used only when that list is absent.
+const collectToolValues = (payload, errors) => {
+  const listed = new Map();
+  const nested = new Map();
+  for (const row of payload.variableModeValues ?? []) {
+    if (!row?.variableName || !row.modeName) continue;
+    const key = modeKey(row.modeName, tokenPathOf(row.variableName));
+    if (!listed.has(key)) {
+      listed.set(key, row.value);
+      continue;
+    }
+    if (listed.get(key) !== undefined && !sameJson(listed.get(key), row.value)) {
+      errors.push(`${key}: variableModeValues nennt widersprüchliche Werte`);
+      listed.set(key, undefined);
+    }
+  }
+  for (const variable of payload.variables ?? []) {
+    if (!variable?.name) continue;
+    for (const [modeName, value] of Object.entries(variable.valuesByMode ?? {})) {
+      nested.set(modeKey(modeName, tokenPathOf(variable.name)), value);
+    }
+  }
+  const values = new Map();
+  const authoritative = payload.variableModeValues ? listed : nested;
+  for (const [key, value] of authoritative) {
+    if (value === undefined) continue;
+    if (payload.variableModeValues && nested.has(key) && !sameJson(nested.get(key), value)) {
+      errors.push(`${key}: variableModeValues und valuesByMode widersprechen sich`);
+      continue;
+    }
+    values.set(key, value);
+  }
+  return values;
+};
+
+const resolveToolLiteral = (key, values, sidecar, stack) => {
+  if (stack.includes(key)) return { error: `${key}: Aliaszyklus` };
+  if (!values.has(key)) return { error: `${key}: fehlt im Werkzeug` };
+  const value = values.get(key);
+  const side = sidecar[key];
+  if (typeof value === "string") return { literal: value };
+  if (typeof value === "number") {
+    if (!side?.unit) return { error: `${key}: Zahl ohne Einheit` };
+    return { literal: `${value}${side.unit}` };
+  }
+  if (isSrgbValue(value)) {
+    const literal = formatSrgbLiteral(value, side);
+    if (literal === null) return { error: `${key}: sRGB-Alpha ist nicht auflösbar` };
+    return { literal };
+  }
+  const alias = aliasValue(value);
+  if (!alias) return { error: `${key}: Wert ist nicht auflösbar` };
+  if (!side?.alias) return { error: `${key}: Alias ohne Herkunft` };
+  const match = /^(kamod|watson)\/(light|dark)\//.exec(key);
+  const next = modeKey(`${match[1]}/${match[2]}`, side.alias);
+  const resolved = resolveToolLiteral(next, values, sidecar, [...stack, key]);
+  if (resolved.error) return { error: `${key}: ${resolved.error}` };
+  if (
+    typeof alias.opacity === "number" &&
+    side[ALPHA] != null &&
+    !close(alias.opacity / 100, side[ALPHA])
+  ) {
     return {
+      error: `${key}: Deckkraft ${alias.opacity / 100} widerspricht ${ALPHA} ${side[ALPHA]}`,
+    };
+  }
+  const alpha = toolAlpha(alias, side);
+  const literal = paintLiteralAlpha(resolved.literal, alpha);
+  if (literal === null) return { error: `${key}: Alias-Alpha ist nicht auflösbar` };
+  return { literal };
+};
+
+export const figmaToToolEntries = (payload) => {
+  const errors = [];
+  const sidecar = payload.sidecar ?? {};
+  const values = collectToolValues(payload, errors);
+  const entries = [];
+  for (const key of values.keys()) {
+    const match = /^(kamod|watson)\/(light|dark)\/(.+)$/.exec(key);
+    if (!match) {
+      errors.push(`${key}: Modus ist nicht kamod oder watson`);
+      continue;
+    }
+    const side = sidecar[key];
+    const resolved = resolveToolLiteral(key, values, sidecar, []);
+    if (resolved.error) {
+      errors.push(resolved.error);
+      continue;
+    }
+    entries.push({
       path: match[3],
       brand: match[1],
       mode: match[2],
-      alias: side.alias,
-      literal: side.visible,
-      alpha: side[ALPHA],
-    };
+      alias: side?.alias ?? null,
+      literal: resolved.literal,
+      alpha: side?.[ALPHA] ?? null,
+    });
+  }
+  return { entries, errors };
+};
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+const diffUsage = () => {
+  throw new Error(
+    "Verwendung: node scripts/token-diff.mjs diff penpot <tokens.json> <trace.json> <bericht.json> | diff figma <payload.json> <bericht.json> | apply <bericht.json> <arbeitsbaum>",
+  );
+};
+
+const writeDiff = (tool, reportFile) => {
+  const snapshot = readTokenSnapshot();
+  const diff = diffTokenViews({
+    base: snapshot.entries,
+    repo: snapshot.entries,
+    tool,
+    complete: true,
   });
+  writeFileSync(reportFile, `${JSON.stringify(diff, null, 2)}\n`);
+  console.log(
+    `geschrieben: ${reportFile} proposals=${diff.proposals.length} conflicts=${diff.conflicts.length} removed=${diff.removed.length} review=${diff.review.length} patches=${diff.patches.length}`,
+  );
+};
+
+if (isMain) {
+  const [command, ...args] = process.argv.slice(2);
+  try {
+    if (command === "diff" && args[0] === "penpot" && args.length === 4) {
+      const document = JSON.parse(readFileSync(path.resolve(args[1]), "utf8"));
+      const sidecar = JSON.parse(readFileSync(path.resolve(args[2]), "utf8"));
+      writeDiff(
+        penpotToToolEntries({ document, trace: sidecar.trace ?? sidecar }),
+        path.resolve(args[3]),
+      );
+    } else if (command === "diff" && args[0] === "figma" && args.length === 3) {
+      const payload = JSON.parse(readFileSync(path.resolve(args[1]), "utf8"));
+      const normalized = figmaToToolEntries(payload);
+      if (normalized.errors.length > 0) throw new Error(normalized.errors.join("\n"));
+      writeDiff(normalized.entries, path.resolve(args[2]));
+    } else if (command === "apply" && args.length === 2) {
+      const report = JSON.parse(readFileSync(path.resolve(args[0]), "utf8"));
+      const blocked = (report.review ?? []).filter((item) =>
+        ["shared-leaf", "removed-conflict"].includes(item.kind),
+      );
+      if ((report.conflicts ?? []).length > 0 || blocked.length > 0) {
+        throw new Error("Diff ist nicht eindeutig anwendbar");
+      }
+      if ((report.patches ?? []).length === 0) {
+        console.log("kein Patch");
+      } else {
+        const worktree = path.resolve(args[1]);
+        execFileSync("git", ["worktree", "add", "--detach", worktree], {
+          cwd: repoRoot(),
+          stdio: "inherit",
+        });
+        for (const patch of report.patches) {
+          const file = path.join(worktree, patch.file);
+          const data = JSON.parse(readFileSync(file, "utf8"));
+          applyTokenPatchToDocument(data, patch);
+          writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+        }
+        console.log(`Patch angewendet: ${worktree}`);
+      }
+    } else diffUsage();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

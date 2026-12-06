@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
 import {
   aliasOf,
@@ -7,7 +8,8 @@ import {
   mergeTokenDocuments,
   resolveToken,
 } from "../packages/themes/scripts/tokens/build-tokens.mjs";
-import { repoRoot } from "./design-manifest.mjs";
+import { ARTIFACT, repoRoot } from "./design-manifest.mjs";
+import { assignSchemaIds } from "./instance-ids.mjs";
 
 const ALPHA = "com.kamod.color-alpha";
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
@@ -199,6 +201,24 @@ export const selectionToInstance = (snapshot, mapping) => {
   const fail = (pointer, message) => errors.push(`${pointer}: ${message}`);
   const selected = snapshot?.selection?.[0];
   if (!selected) fail("/selection", "keine Auswahl");
+  const records = [];
+  const collect = (shape, indexes) => {
+    const pointer = shapePath(indexes);
+    if (typeof shape?.id !== "string" || records.some((record) => record.toolId === shape.id)) {
+      fail(`${pointer}/id`, "Werkzeugidentität fehlt oder ist doppelt");
+    }
+    records.push({
+      shape,
+      toolId: typeof shape?.id === "string" ? shape.id : pointer,
+      storedId: pluginValue(shape?.pluginData, "kamod.id"),
+    });
+    for (const [index, child] of (shape?.children ?? []).entries()) {
+      collect(child, [...indexes, index]);
+    }
+  };
+  if (selected) collect(selected, []);
+  const schemaIds = assignSchemaIds(records);
+  const idByShape = new Map(records.map((record, index) => [record.shape, schemaIds[index]]));
   const byShape = new Map();
   const nodes = [];
   const visit = (shape, parentId, indexes) => {
@@ -213,7 +233,7 @@ export const selectionToInstance = (snapshot, mapping) => {
     if (shape.componentId && !mapping.components?.[component]?.penpotComponentId) {
       fail(`${pointer}/componentId`, `fehlende Zuordnung für ${shape.componentId}`);
     }
-    const id = shape.name;
+    const id = idByShape.get(shape);
     const node = { id, component };
     if (parentId) node.parent = parentId;
     const variant = pluginValue(data, "kamod.variant");
@@ -229,7 +249,7 @@ export const selectionToInstance = (snapshot, mapping) => {
     const describedBy = pluginValue(data, "kamod.describedBy");
     node.refs = { for: refFor, describedBy };
     if (Array.isArray(shape.children) && shape.children.length > 0) {
-      node.children = shape.children.map((child) => child.name);
+      node.children = shape.children.map((child) => idByShape.get(child));
     }
     nodes.push(node);
     byShape.set(shape.id, node);
@@ -270,3 +290,55 @@ export const selectionToInstance = (snapshot, mapping) => {
 
 export const readPenpotMapping = (root = repoRoot()) =>
   readJson(path.join(root, "packages/core/src/design/penpot-mapping.json"));
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+const usage = () => {
+  throw new Error(
+    "Verwendung: node scripts/penpot-adapter.mjs export <verzeichnis> | instance <auswahl.json> <datei.tsx>",
+  );
+};
+
+if (isMain) {
+  const [command, source, target] = process.argv.slice(2);
+  try {
+    if (command === "export" && source && !target) {
+      const directory = path.resolve(source);
+      mkdirSync(directory, { recursive: true });
+      const built = buildPenpotTokens();
+      const jsonFile = path.join(directory, "penpot-tokens.json");
+      const zipFile = path.join(directory, "penpot-tokens.zip");
+      const traceFile = path.join(directory, "penpot-trace.json");
+      writeFileSync(jsonFile, `${JSON.stringify(built.document, null, 2)}\n`);
+      writeFileSync(zipFile, penpotTokenZip(built.document));
+      writeFileSync(
+        traceFile,
+        `${JSON.stringify({ trace: built.trace, visible: built.visible }, null, 2)}\n`,
+      );
+      console.log(`geschrieben: ${jsonFile}`);
+      console.log(`geschrieben: ${zipFile}`);
+      console.log(`geschrieben: ${traceFile}`);
+    } else if (command === "instance" && source && target) {
+      const snapshot = JSON.parse(readFileSync(path.resolve(source), "utf8"));
+      const { instance, errors } = selectionToInstance(snapshot, readPenpotMapping());
+      if (errors.length > 0) throw new Error(errors.join("\n"));
+      const { formatGenerated, renderInstance } = await import("./design-instance.mjs");
+      const root = repoRoot();
+      const out = path.resolve(target);
+      const schemaPath = path.join(root, "packages/core/src/design/instance.schema.json");
+      instance.$schema = path.relative(path.dirname(out), schemaPath);
+      const text = formatGenerated(
+        renderInstance(instance, readJson(path.join(root, ARTIFACT)), {
+          schemaPath,
+          instancePath: out,
+        }),
+        root,
+      );
+      writeFileSync(out, text);
+      console.log(`geschrieben: ${out}`);
+    } else usage();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

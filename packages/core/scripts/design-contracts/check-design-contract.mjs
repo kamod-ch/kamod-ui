@@ -9,10 +9,11 @@ export const PILOT_CONTRACTS = [
   "packages/core/src/components/input/design-contract.json",
   "packages/core/src/components/badge/design-contract.json",
   "packages/core/src/components/card/design-contract.json",
+  "packages/core/src/components/textarea/design-contract.json",
 ];
 
 const SCHEMA_FILE = "packages/core/src/design/design-contract.schema.json";
-const PILOT_IDS = ["kamod.button", "kamod.input", "kamod.badge", "kamod.card"];
+const PILOT_IDS = ["kamod.button", "kamod.input", "kamod.badge", "kamod.card", "kamod.textarea"];
 
 export class DesignContractError extends Error {
   constructor(errors) {

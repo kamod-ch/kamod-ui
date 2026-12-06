@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -42,6 +42,9 @@ export const withArtifactText = async (text, run) => {
 
 export const SCHEMA_VERSION = 1;
 export const ARTIFACT = "packages/core/src/design/design-system.manifest.json";
+export const BASE_REVISION_ENV = "DESIGN_MANIFEST_BASE";
+const GITHUB_PUSH_WITHOUT_BEFORE = "0000000000000000000000000000000000000000";
+const LOCAL_BASE_REFS = ["origin/main", "main", "origin/master", "master"];
 const THEME_ENTRY = "packages/themes/src/theme.css";
 const ALPHA_EXTENSION = "com.kamod.color-alpha";
 
@@ -422,17 +425,109 @@ export const compatibilityDiff = (previous, next) => {
   };
 };
 
-const committedManifest = (root) => {
-  try {
-    const text = execSync(`git show HEAD:${ARTIFACT}`, {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-    return JSON.parse(text);
-  } catch {
-    return null;
+export const compatibilityMessages = (previous, next) => {
+  const diff = compatibilityDiff(previous, next);
+  if (
+    (diff.removedIds.length > 0 || diff.removedVariants.length > 0) &&
+    !diff.schemaVersionBumped
+  ) {
+    const removed = [
+      ...diff.removedIds.map((id) => `ID ${id}`),
+      ...diff.removedVariants.map((value) => `Variante ${value}`),
+    ];
+    return [
+      `inkompatibel ohne schemaVersion-Erhöhung: ${removed.join(", ")}. Entfernte öffentliche IDs und Variantenwerte erhöhen schemaVersion.`,
+    ];
   }
+  return [];
+};
+
+const gitDetail = (error) => `${error.stderr ?? ""}`.trim();
+
+const gitOutput = (root, args) =>
+  execFileSync("git", args, {
+    cwd: root,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+
+const localBaseRevision = (root) => {
+  for (const ref of LOCAL_BASE_REFS) {
+    try {
+      gitOutput(root, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]);
+    } catch {
+      continue;
+    }
+    try {
+      return { revision: gitOutput(root, ["merge-base", "HEAD", ref]).trim() };
+    } catch (error) {
+      const detail = gitDetail(error);
+      return {
+        error: `Basisrevision nicht bestimmbar: merge-base HEAD ${ref} fehlgeschlagen${detail ? `: ${detail}` : ""}.`,
+      };
+    }
+  }
+  return {
+    error: `Basisrevision nicht bestimmbar: ${BASE_REVISION_ENV} fehlt und weder main noch master ist erreichbar.`,
+  };
+};
+
+// Pull request: DESIGN_MANIFEST_BASE is pull_request.base.sha.
+// Push: github.event.before. Forty zeros mean the ref has no parent and the manifest is introduced.
+// Local, variable empty: merge-base with origin/main, main, origin/master, or master.
+// An explicit revision that Git cannot resolve is an error. A resolved commit without the artifact is an introduction.
+export const resolveBaseRevision = (root, explicit = process.env[BASE_REVISION_ENV]) => {
+  const revision = typeof explicit === "string" ? explicit.trim() : "";
+  if (revision === "") return localBaseRevision(root);
+  if (revision === GITHUB_PUSH_WITHOUT_BEFORE) return { introduction: true };
+  return { revision };
+};
+
+export const readManifestAtRevision = (root, revision) => {
+  let commit;
+  try {
+    commit = gitOutput(root, ["rev-parse", "--verify", `${revision}^{commit}`]).trim();
+  } catch (error) {
+    const detail = gitDetail(error);
+    return {
+      error: `Basisrevision ${revision} ist nicht erreichbar${detail ? `: ${detail}` : ""}.`,
+    };
+  }
+  const spec = `${commit}:${ARTIFACT}`;
+  let listed;
+  try {
+    listed = gitOutput(root, ["ls-tree", "-r", "--name-only", commit, "--", ARTIFACT]);
+  } catch (error) {
+    const detail = gitDetail(error);
+    return {
+      error: `Basisrevision ${revision}: ${ARTIFACT} konnte nicht gelesen werden${detail ? `: ${detail}` : ""}.`,
+    };
+  }
+  if (!listed.split("\n").includes(ARTIFACT)) return { absent: true, revision: commit };
+  let text;
+  try {
+    text = gitOutput(root, ["show", spec]);
+  } catch (error) {
+    const detail = gitDetail(error);
+    return {
+      error: `Basisrevision ${revision}: ${ARTIFACT} konnte nicht gelesen werden${detail ? `: ${detail}` : ""}.`,
+    };
+  }
+  try {
+    return { manifest: JSON.parse(text), revision: commit };
+  } catch (error) {
+    return { error: `Basisrevision ${revision}: ${ARTIFACT} ist kein JSON: ${error.message}.` };
+  }
+};
+
+export const compatibilityAgainstBase = (root, nextManifest, explicit) => {
+  const base = resolveBaseRevision(root, explicit);
+  if (base.error) return [base.error];
+  if (base.introduction) return [];
+  const previous = readManifestAtRevision(root, base.revision);
+  if (previous.error) return [previous.error];
+  if (previous.absent) return [];
+  return compatibilityMessages(previous.manifest, nextManifest);
 };
 
 export const buildDesignManifest = async (root = repoRoot(), contracts = null) => {
@@ -545,7 +640,7 @@ export const buildDesignManifest = async (root = repoRoot(), contracts = null) =
   return { text, manifest: JSON.parse(text), revision: gitRevision(root) };
 };
 
-export const checkDesignManifest = async (root = repoRoot()) => {
+export const checkDesignManifest = async (root = repoRoot(), options = {}) => {
   const { text, manifest } = await buildDesignManifest(root);
   const messages = [];
   const artifact = path.join(root, ARTIFACT);
@@ -560,22 +655,10 @@ export const checkDesignManifest = async (root = repoRoot()) => {
   }
   if (current === null) messages.push(`fehlend: ${ARTIFACT}`);
   else if (current !== text) messages.push(`veraltet: ${ARTIFACT}`);
-  const committed = committedManifest(root);
-  if (committed) {
-    const diff = compatibilityDiff(committed, manifest);
-    if (
-      (diff.removedIds.length > 0 || diff.removedVariants.length > 0) &&
-      !diff.schemaVersionBumped
-    ) {
-      const removed = [
-        ...diff.removedIds.map((id) => `ID ${id}`),
-        ...diff.removedVariants.map((value) => `Variante ${value}`),
-      ];
-      messages.push(
-        `inkompatibel ohne schemaVersion-Erhöhung: ${removed.join(", ")}. Entfernte öffentliche IDs und Variantenwerte erhöhen schemaVersion.`,
-      );
-    }
-  }
+  const explicit = Object.hasOwn(options, "baseRevision")
+    ? options.baseRevision
+    : process.env[BASE_REVISION_ENV];
+  messages.push(...compatibilityAgainstBase(root, manifest, explicit));
   return messages;
 };
 

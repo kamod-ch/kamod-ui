@@ -1,12 +1,14 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   aliasOf,
   formatResolvedCss,
   mergeTokenDocuments,
   resolveToken,
 } from "../packages/themes/scripts/tokens/build-tokens.mjs";
-import { repoRoot } from "./design-manifest.mjs";
+import { ARTIFACT, repoRoot } from "./design-manifest.mjs";
+import { assignSchemaIds } from "./instance-ids.mjs";
 
 const ALPHA = "com.kamod.color-alpha";
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
@@ -32,11 +34,17 @@ const resolvedType = (token, resolved) => {
   return "STRING";
 };
 
-const srgbColor = (value, alpha) => ({
+const literalAlpha = (value, extension) => {
+  if (extension !== undefined) return extension;
+  if (typeof value?.alpha === "number") return value.alpha;
+  return 1;
+};
+
+const srgbColor = (value, extension) => ({
   r: value.components[0],
   g: value.components[1],
   b: value.components[2],
-  a: alpha ?? 1,
+  a: literalAlpha(value, extension),
 });
 
 const modeValue = (token, resolved) => {
@@ -104,6 +112,10 @@ export const buildFigmaVariables = (root = repoRoot()) => {
           source: `packages/themes/tokens/${raw.file}`,
           alias: aliasOf(raw.value),
           colorSpace: resolved.value?.colorSpace ?? null,
+          components: Array.isArray(resolved.value?.components) ? resolved.value.components : null,
+          hex: resolved.value?.hex ?? null,
+          valueAlpha: typeof resolved.value?.alpha === "number" ? resolved.value.alpha : null,
+          unit: typeof resolved.value?.unit === "string" ? resolved.value.unit : null,
           [ALPHA]: raw.alpha ?? null,
           visible: formatResolvedCss(resolved),
         };
@@ -165,6 +177,25 @@ export const selectionToInstance = (snapshot, mapping) => {
   const fail = (pointer, message) => errors.push(`${pointer}: ${message}`);
   const selected = snapshot?.selection?.[0];
   if (!selected) fail("/selection", "keine Auswahl");
+  const records = [];
+  const collect = (shape, indexes) => {
+    const pointer = shapePath(indexes);
+    const data = shape?.sharedPluginData?.kamod ?? {};
+    if (typeof shape?.id !== "string" || records.some((record) => record.toolId === shape.id)) {
+      fail(`${pointer}/id`, "Werkzeugidentität fehlt oder ist doppelt");
+    }
+    records.push({
+      shape,
+      toolId: typeof shape?.id === "string" ? shape.id : pointer,
+      storedId: pluginValue(data, "id"),
+    });
+    for (const [index, child] of (shape?.children ?? []).entries()) {
+      collect(child, [...indexes, index]);
+    }
+  };
+  if (selected) collect(selected, []);
+  const schemaIds = assignSchemaIds(records);
+  const idByShape = new Map(records.map((record, index) => [record.shape, schemaIds[index]]));
   const byShape = new Map();
   const nodes = [];
   const visit = (shape, parentId, indexes) => {
@@ -190,7 +221,7 @@ export const selectionToInstance = (snapshot, mapping) => {
     }
     const extra = pluginValue(data, "props");
     if (extra && typeof extra === "object") Object.assign(props, extra);
-    const id = shape.name;
+    const id = idByShape.get(shape);
     const node = { id, component };
     if (parentId) node.parent = parentId;
     const className = pluginValue(data, "className");
@@ -204,7 +235,7 @@ export const selectionToInstance = (snapshot, mapping) => {
       describedBy: pluginValue(data, "describedBy"),
     };
     if (Array.isArray(shape.children) && shape.children.length > 0) {
-      node.children = shape.children.map((child) => child.name);
+      node.children = shape.children.map((child) => idByShape.get(child));
     }
     nodes.push(node);
     byShape.set(shape.id, node);
@@ -247,3 +278,44 @@ export const selectionToInstance = (snapshot, mapping) => {
 
 export const readFigmaMapping = (root = repoRoot()) =>
   readJson(path.join(root, "packages/core/src/design/figma-mapping.json"));
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+const usage = () => {
+  throw new Error(
+    "Verwendung: node scripts/figma-adapter.mjs export <datei.json> | instance <auswahl.json> <datei.tsx>",
+  );
+};
+
+if (isMain) {
+  const [command, source, target] = process.argv.slice(2);
+  try {
+    if (command === "export" && source && !target) {
+      const file = path.resolve(source);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, `${JSON.stringify(buildFigmaVariables(), null, 2)}\n`);
+      console.log(`geschrieben: ${file}`);
+    } else if (command === "instance" && source && target) {
+      const snapshot = JSON.parse(readFileSync(path.resolve(source), "utf8"));
+      const { instance, errors } = selectionToInstance(snapshot, readFigmaMapping());
+      if (errors.length > 0) throw new Error(errors.join("\n"));
+      const { formatGenerated, renderInstance } = await import("./design-instance.mjs");
+      const root = repoRoot();
+      const out = path.resolve(target);
+      const schemaPath = path.join(root, "packages/core/src/design/instance.schema.json");
+      instance.$schema = path.relative(path.dirname(out), schemaPath);
+      const text = formatGenerated(
+        renderInstance(instance, readJson(path.join(root, ARTIFACT)), {
+          schemaPath,
+          instancePath: out,
+        }),
+        root,
+      );
+      writeFileSync(out, text);
+      console.log(`geschrieben: ${out}`);
+    } else usage();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

@@ -32,6 +32,7 @@ Fünf Schichten. Ein Wert wandert nur in die Schicht, die ihn besitzt.
 - `kamod.input`
 - `kamod.badge`
 - `kamod.card`
+- `kamod.textarea`
 
 Jeder öffentlich referenzierte Card-Teil hängt an `kamod.card`, zum Beispiel `kamod.card.title`. Interne Rezeptflags wie `isLink` beim Badge sind keine öffentlichen Props und bekommen keine eigene Familien-ID.
 
@@ -49,7 +50,7 @@ Jede Bindung wird je Marke und Modus an den ausgelieferten Regeln von `packages/
 
 Die eingecheckte Datei trägt `sourceHash`, den SHA-256 der kanonischen Ausgabe ohne dieses Feld. Sie trägt keine Git-Revision. `build:design-manifest` gibt die Revision nur auf der Konsole aus, damit der Commit die Prüfsumme nicht verschiebt.
 
-`schemaVersion` steigt, wenn eine öffentliche ID oder ein öffentlicher Variantenwert entfernt wird. Neue IDs, Teile und Variantenwerte bleiben auf derselben Version. Der Check nennt entfernte IDs und Varianten. Ohne höhere `schemaVersion` gegenüber `HEAD` schlägt er fehl.
+`schemaVersion` steigt, wenn eine öffentliche ID oder ein öffentlicher Variantenwert entfernt wird. Neue IDs, Teile und Variantenwerte bleiben auf derselben Version. Der Drift-Check vergleicht die neu erzeugte Datei mit dem eingecheckten Artefakt. Die Kompatibilität liest das Manifest der Basisrevision aus `DESIGN_MANIFEST_BASE`: im Pull Request `pull_request.base.sha`, beim Push `github.event.before`. CI holt diese Revision mit `git fetch --depth=1`, auch wenn der Checkout flach ist. Ein Push ohne Vorgänger, nur Nullen, und eine erreichbare Basis ohne Artefaktdatei gelten als Einführung. Lokal ohne Variable ist die Basis `merge-base` mit `origin/main`, `main`, `origin/master` oder `master`. Eine unerreichbare angegebene Revision ist ein Fehler und wird nicht als Einführung gewertet.
 
 Die Release-note-Card hat ein eigenes Instanzschema, `packages/core/src/design/instance.schema.json`. `pnpm build:design-instance` schreibt daraus `ReleaseNoteCard.tsx`. Das ist nicht das Katalogschema.
 

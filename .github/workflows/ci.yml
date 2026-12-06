@@ -58,7 +58,13 @@ jobs:
         run: pnpm --filter @kamod-ch/themes check:tokens
 
       - name: Check design manifest
-        run: pnpm check:design-manifest
+        env:
+          DESIGN_MANIFEST_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$DESIGN_MANIFEST_BASE" ] && [ "$DESIGN_MANIFEST_BASE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$DESIGN_MANIFEST_BASE"
+          fi
+          pnpm check:design-manifest
 
       - name: Check design instance
         run: pnpm check:design-instance

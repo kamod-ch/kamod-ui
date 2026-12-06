@@ -2,6 +2,7 @@ import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
 import { ARTIFACT as MANIFEST_FILE, repoRoot } from "./design-manifest.mjs";
 
 export const formatGenerated = (source, root) => {
@@ -36,18 +37,6 @@ const PASSTHROUGH = new Set([
   "role",
 ]);
 
-const ROOT_KEYS = new Set(["$schema", "id", "exportName", "root", "nodes"]);
-const NODE_KEYS = new Set([
-  "id",
-  "component",
-  "parent",
-  "children",
-  "text",
-  "className",
-  "element",
-  "props",
-]);
-
 export class DesignInstanceError extends Error {
   constructor(messages) {
     super([].concat(messages).join("\n"));
@@ -75,18 +64,52 @@ const partIndex = (manifest) => {
 
 const idName = (nodeId) => `${nodeId.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())}Id`;
 
+let compiledSchema;
+
+const instanceSchema = () => {
+  if (!compiledSchema) {
+    const document = JSON.parse(readFileSync(path.join(repoRoot(), SCHEMA_FILE), "utf8"));
+    compiledSchema = z.fromJSONSchema(document);
+  }
+  return compiledSchema;
+};
+
+const pointerOf = (segments) => (segments.length === 0 ? "/" : `/${segments.join("/")}`);
+
+const describeIssue = (issue) => {
+  if (issue.code === "invalid_type") {
+    if (issue.message?.includes("received undefined")) return "fehlt";
+    if (issue.expected === "array") return "ist kein Array";
+    if (issue.expected === "object") return "ist kein Objekt";
+    if (issue.expected === "string") return "ist kein Text";
+    if (issue.expected === "number") return "ist keine Zahl";
+    if (issue.expected === "boolean") return "ist kein Wahrheitswert";
+    return "hat den falschen Typ";
+  }
+  if (issue.code === "invalid_format") return `entspricht nicht dem Muster ${issue.pattern}`;
+  if (issue.code === "invalid_value") return "ist kein erlaubter Wert";
+  if (issue.code === "too_small") return "ist zu kurz";
+  return issue.message;
+};
+
+const structuralErrors = (instance) => {
+  const result = instanceSchema().safeParse(instance);
+  if (result.success) return [];
+  return result.error.issues.flatMap((issue) => {
+    if (issue.path.length === 0 && issue.code === "invalid_type") {
+      return ["/: Instanzdokument ist kein Objekt"];
+    }
+    if (issue.code === "unrecognized_keys") {
+      return issue.keys.map((key) => `${pointerOf([...issue.path, key])}: ist nicht erlaubt`);
+    }
+    return [`${pointerOf(issue.path)}: ${describeIssue(issue)}`];
+  });
+};
+
 export const validateInstance = (instance, manifest, { schemaPath, instancePath } = {}) => {
-  const errors = [];
+  const errors = structuralErrors(instance);
   const fail = (pointer, message) => errors.push(`${pointer}: ${message}`);
-  if (!instance || typeof instance !== "object" || Array.isArray(instance)) {
-    return ["/ : Instanzdokument ist kein Objekt"];
-  }
-  for (const key of Object.keys(instance)) {
-    if (!ROOT_KEYS.has(key)) fail(`/${key}`, "ist nicht erlaubt");
-  }
-  for (const key of ["id", "exportName", "root", "nodes"]) {
-    if (!Object.hasOwn(instance, key)) fail(`/${key}`, "fehlt");
-  }
+  if (!instance || typeof instance !== "object" || Array.isArray(instance)) return errors;
   if (schemaPath && instance.$schema && instancePath) {
     const declared = path.resolve(path.dirname(instancePath), instance.$schema);
     if (path.resolve(declared) !== path.resolve(schemaPath)) {
@@ -98,17 +121,10 @@ export const validateInstance = (instance, manifest, { schemaPath, instancePath 
   const nodes = new Map();
   for (const [index, node] of instance.nodes.entries()) {
     const pointer = `/nodes/${node?.id ?? index}`;
-    if (!node || typeof node !== "object" || Array.isArray(node)) {
-      fail(`/nodes/${index}`, "ist kein Objekt");
-      continue;
-    }
-    for (const key of Object.keys(node)) {
-      if (!NODE_KEYS.has(key)) fail(`${pointer}/${key}`, "ist nicht erlaubt");
-    }
-    if (typeof node.id !== "string") fail(`${pointer}/id`, "fehlt");
-    else if (nodes.has(node.id)) fail(`${pointer}/id`, `${node.id} ist doppelt`);
+    if (!node || typeof node !== "object" || Array.isArray(node)) continue;
+    if (typeof node.id !== "string" || typeof node.component !== "string") continue;
+    if (nodes.has(node.id)) fail(`${pointer}/id`, `${node.id} ist doppelt`);
     else nodes.set(node.id, node);
-    if (typeof node.component !== "string") fail(`${pointer}/component`, "fehlt");
     if (node.props !== undefined) {
       if (!node.props || typeof node.props !== "object" || Array.isArray(node.props)) {
         fail(`${pointer}/props`, "ist kein Objekt");
@@ -181,7 +197,7 @@ export const validateInstance = (instance, manifest, { schemaPath, instancePath 
         fail(propPointer, `ungültiger Wert ${JSON.stringify(value)}`);
       }
     }
-    for (const [index, childId] of (node.children ?? []).entries()) {
+    for (const [index, childId] of (Array.isArray(node.children) ? node.children : []).entries()) {
       const child = nodes.get(childId);
       if (!child) fail(`${pointer}/children/${index}`, `unbekannter Knoten ${childId}`);
       else if (child.parent !== node.id) {
@@ -193,7 +209,7 @@ export const validateInstance = (instance, manifest, { schemaPath, instancePath 
   for (const node of nodes.values()) {
     if (!node.parent) continue;
     const parent = nodes.get(node.parent);
-    if (parent && !(parent.children ?? []).includes(node.id)) {
+    if (parent && Array.isArray(parent.children) && !parent.children.includes(node.id)) {
       fail(`/nodes/${node.id}/parent`, `${node.parent} führt ${node.id} nicht als Kind`);
     }
   }
@@ -206,7 +222,7 @@ export const validateInstance = (instance, manifest, { schemaPath, instancePath 
         return;
       }
       seen.add(node.id);
-      for (const childId of node.children ?? []) {
+      for (const childId of Array.isArray(node.children) ? node.children : []) {
         const child = nodes.get(childId);
         if (child) visit(child, [...stack, node.id]);
       }
@@ -219,14 +235,20 @@ export const validateInstance = (instance, manifest, { schemaPath, instancePath 
   return errors;
 };
 
-const textExpression = (text) => {
-  if (/["'(){}<>\n]/.test(text)) return `{${JSON.stringify(text)}}`;
-  return text;
-};
+const jsStringExpression = (value) => `{${JSON.stringify(value)}}`;
+
+const attributeNeedsExpression = (value) => /["&\\\n\r\u2028\u2029]/.test(value);
+
+const textNeedsExpression = (value) => /["'(){}<>&\\\n\r\u2028\u2029]/.test(value);
+
+const formatStringAttribute = (name, value) =>
+  `${name}=${attributeNeedsExpression(value) ? jsStringExpression(value) : JSON.stringify(value)}`;
+
+const textExpression = (text) => (textNeedsExpression(text) ? jsStringExpression(text) : text);
 
 const formatProp = (name, value) => {
   if (isRef(value)) return `${name}={${idName(value.$ref)}}`;
-  if (typeof value === "string") return `${name}=${JSON.stringify(value)}`;
+  if (typeof value === "string") return formatStringAttribute(name, value);
   if (typeof value === "number") return `${name}={${value}}`;
   if (value === true) return name;
   return `${name}={false}`;
@@ -247,7 +269,7 @@ const emitNode = (node, nodes, parts, depth) => {
   const tag = native ? (node.element ?? native.tag) : parts.get(node.component).part.export;
   const props = [];
   if (referencedIds(nodes).has(node.id)) props.push(`id={${idName(node.id)}}`);
-  if (node.className) props.push(`class=${JSON.stringify(node.className)}`);
+  if (node.className) props.push(formatStringAttribute("class", node.className));
   for (const [name, value] of Object.entries(node.props ?? {})) props.push(formatProp(name, value));
   const pad = "  ".repeat(depth);
   const open = props.length > 0 ? `${tag} ${props.join(" ")}` : tag;
@@ -262,8 +284,8 @@ const emitNode = (node, nodes, parts, depth) => {
   return `${pad}<${open}>\n${children.map((child) => (child.startsWith(" ") || child.startsWith("<") || child.startsWith("{") ? child : `${"  ".repeat(depth + 1)}${child}`)).join("\n")}\n${pad}</${tag}>`;
 };
 
-export const renderInstance = (instance, manifest) => {
-  const errors = validateInstance(instance, manifest);
+export const renderInstance = (instance, manifest, options) => {
+  const errors = validateInstance(instance, manifest, options);
   if (errors.length > 0) throw new DesignInstanceError(errors);
   const nodes = new Map(instance.nodes.map((node) => [node.id, node]));
   const parts = partIndex(manifest);
@@ -277,7 +299,7 @@ export const renderInstance = (instance, manifest) => {
     ),
   ].sort();
   const lines = [
-    "/* Generated from release-note.instance.json by scripts/design-instance.mjs. Do not edit. */",
+    `/* Generated from ${options?.sourceName ?? "release-note.instance.json"} by scripts/design-instance.mjs. Do not edit. */`,
     `import { ${imports.join(", ")} } from "@kamod-ch/ui";`,
   ];
   if (refs.length > 0) lines.push('import { useId } from "preact/hooks";');
@@ -294,12 +316,14 @@ export const buildDesignInstance = (root = repoRoot()) => {
   const instancePath = path.join(root, INSTANCE_FILE);
   const instance = readJson(instancePath);
   const manifest = readJson(path.join(root, MANIFEST_FILE));
-  const errors = validateInstance(instance, manifest, {
-    schemaPath: path.join(root, SCHEMA_FILE),
-    instancePath,
-  });
-  if (errors.length > 0) throw new DesignInstanceError(errors);
-  return { text: formatGenerated(renderInstance(instance, manifest), root), instance, manifest };
+  const text = formatGenerated(
+    renderInstance(instance, manifest, {
+      schemaPath: path.join(root, SCHEMA_FILE),
+      instancePath,
+    }),
+    root,
+  );
+  return { text, instance, manifest };
 };
 
 export const checkDesignInstance = (root = repoRoot()) => {

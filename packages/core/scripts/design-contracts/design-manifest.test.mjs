@@ -1,11 +1,15 @@
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ARTIFACT,
   buildDesignManifest,
   checkDesignManifest,
+  compatibilityAgainstBase,
   compatibilityDiff,
+  readManifestAtRevision,
   repoRoot,
 } from "../../../../scripts/design-manifest.mjs";
 import { checkPilotContracts } from "./check-design-contract.mjs";
@@ -42,6 +46,26 @@ describe("design manifest", () => {
       cssValue: "46px",
       alias: "space.button.height-watson",
       source: "packages/themes/tokens/components/watson.json",
+    });
+    expect(resolution(manifest, "kamod.textarea", "height", "kamod", "light")).toMatchObject({
+      status: "defined",
+      cssValue: "2rem",
+      alias: "space.field.height",
+      cssName: "--field-height",
+    });
+    expect(resolution(manifest, "kamod.textarea", "height", "kamod", "dark")).toMatchObject({
+      status: "defined",
+      cssValue: "2rem",
+    });
+    expect(resolution(manifest, "kamod.textarea", "height", "watson", "light")).toMatchObject({
+      status: "defined",
+      cssValue: "50px",
+      alias: "space.field.height-watson",
+    });
+    expect(resolution(manifest, "kamod.textarea", "height", "watson", "dark")).toMatchObject({
+      status: "defined",
+      cssValue: "50px",
+      alias: "space.field.height-watson",
     });
     expect(resolution(manifest, "kamod.button", "gap", "watson", "light")).toMatchObject({
       status: "inherited",
@@ -105,6 +129,85 @@ describe("design manifest", () => {
 
     removedPart.schemaVersion = manifest.schemaVersion + 1;
     expect(compatibilityDiff(manifest, removedPart).schemaVersionBumped).toBe(true);
+  });
+
+  it("compares removed public variants with the manifest at the base revision", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "design-manifest-base-"));
+    const clone = mkdtempSync(path.join(tmpdir(), "design-manifest-shallow-"));
+    const intro = mkdtempSync(path.join(tmpdir(), "design-manifest-intro-"));
+    const git = (cwd, args) =>
+      execFileSync("git", args, {
+        cwd,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          GIT_AUTHOR_NAME: "manifest-test",
+          GIT_AUTHOR_EMAIL: "manifest-test@example.com",
+          GIT_COMMITTER_NAME: "manifest-test",
+          GIT_COMMITTER_EMAIL: "manifest-test@example.com",
+        },
+      });
+    const writeManifest = (root, manifest) => {
+      const file = path.join(root, ARTIFACT);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
+    };
+    const manifest = (schemaVersion, values) => ({
+      schemaVersion,
+      families: [
+        {
+          id: "kamod.button",
+          parts: [],
+          variants: [{ name: "size", values }],
+        },
+      ],
+    });
+    const commit = (root, message) => {
+      git(root, ["add", "."]);
+      git(root, ["commit", "-m", message]);
+      return git(root, ["rev-parse", "HEAD"]).trim();
+    };
+    try {
+      git(dir, ["init", "-b", "main"]);
+      writeManifest(dir, manifest(1, ["default", "lg"]));
+      const base = commit(dir, "A");
+      writeManifest(dir, manifest(1, ["default"]));
+      commit(dir, "B");
+      const removed = manifest(1, ["default"]);
+      expect(compatibilityAgainstBase(dir, removed, base).join("\n")).toMatch(
+        /inkompatibel ohne schemaVersion-Erhöhung: Variante kamod\.button\.size=lg/,
+      );
+      expect(compatibilityAgainstBase(dir, manifest(2, ["default"]), base)).toEqual([]);
+      expect(
+        compatibilityAgainstBase(dir, removed, "0000000000000000000000000000000000000000"),
+      ).toEqual([]);
+
+      const missing = "0123456789abcdef0123456789abcdef01234567";
+      const diagnosed = compatibilityAgainstBase(dir, removed, missing).join("\n");
+      expect(diagnosed).toMatch(/nicht erreichbar/);
+      expect(diagnosed).toContain(missing);
+      expect(readManifestAtRevision(dir, missing).absent).toBeUndefined();
+
+      git(dir, ["config", "uploadpack.allowReachableSHA1InWant", "true"]);
+      git(clone, ["clone", "--depth", "1", "--no-local", dir, "."]);
+      expect(compatibilityAgainstBase(clone, removed, base).join("\n")).toMatch(/nicht erreichbar/);
+      git(clone, ["fetch", "--no-tags", "--depth=1", "origin", base]);
+      expect(compatibilityAgainstBase(clone, removed, base).join("\n")).toMatch(
+        /inkompatibel ohne schemaVersion-Erhöhung: Variante kamod\.button\.size=lg/,
+      );
+
+      git(intro, ["init", "-b", "main"]);
+      writeFileSync(path.join(intro, "README.md"), "intro\n");
+      const introBase = commit(intro, "A");
+      writeManifest(intro, manifest(1, ["default", "lg"]));
+      commit(intro, "B");
+      expect(readManifestAtRevision(intro, introBase)).toMatchObject({ absent: true });
+      expect(compatibilityAgainstBase(intro, manifest(1, ["lg"]), introBase)).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+      rmSync(clone, { recursive: true, force: true });
+      rmSync(intro, { recursive: true, force: true });
+    }
   });
 
   it("does not load the manifest from the public button entry", () => {

@@ -53,7 +53,16 @@ const emptyDiff = (tool) => {
 describe("token diff", () => {
   it("reimports the Penpot and Figma exports without a diff", () => {
     emptyDiff(penpotToToolEntries(buildPenpotTokens(root)));
-    emptyDiff(figmaToToolEntries(buildFigmaVariables(root)));
+    const figma = figmaToToolEntries(buildFigmaVariables(root));
+    expect(figma.errors).toEqual([]);
+    emptyDiff(figma.entries);
+    const literal = (path, brand, mode) =>
+      figma.entries.find(
+        (entry) => entry.path === path && entry.brand === brand && entry.mode === mode,
+      ).literal;
+    expect(literal("card.footer-background", "watson", "light")).toBe("transparent");
+    expect(literal("color.white", "kamod", "light")).toBe("#ffffff");
+    expect(literal("button.hover-background", "kamod", "light")).toContain("/ 90%");
     const penpot = buildPenpotTokens(root);
     const stripped = {
       ...penpot,
@@ -99,6 +108,79 @@ describe("token diff", () => {
     expect(gap.literal).toBe("0.375rem");
   });
 
+  it("uses the Watson tool value when the sidecar still says 46px", () => {
+    const payload = buildFigmaVariables(root);
+    for (const modeName of ["kamod/light", "kamod/dark", "watson/light", "watson/dark"]) {
+      const variable = payload.variables.find((item) => item.name === "space/button/height-watson");
+      variable.valuesByMode[modeName] = "48px";
+      const row = payload.variableModeValues.find(
+        (item) => item.variableName === "space/button/height-watson" && item.modeName === modeName,
+      );
+      row.value = "48px";
+      payload.sidecar[`${modeName}/space.button.height-watson`].visible = "46px";
+    }
+    for (const modeName of ["watson/light", "watson/dark"]) {
+      payload.sidecar[`${modeName}/button.height`].visible = "46px";
+    }
+    payload.sidecar["watson/light/button.removed"] = {
+      alias: null,
+      visible: "12px",
+      unit: "px",
+      "com.kamod.color-alpha": null,
+    };
+    const normalized = figmaToToolEntries(payload);
+    expect(normalized.errors).toEqual([]);
+    expect(normalized.entries.some((entry) => entry.path === "button.removed")).toBe(false);
+    for (const mode of ["light", "dark"]) {
+      const leaf = normalized.entries.find(
+        (entry) =>
+          entry.path === "space.button.height-watson" &&
+          entry.brand === "watson" &&
+          entry.mode === mode,
+      );
+      const button = normalized.entries.find(
+        (entry) =>
+          entry.path === "button.height" && entry.brand === "watson" && entry.mode === mode,
+      );
+      expect(leaf.literal).toBe("48px");
+      expect(button.literal).toBe("48px");
+      expect(button.alias).toBe("space.button.height-watson");
+    }
+    const diff = diffTokenViews({
+      base: snapshot.entries,
+      repo: snapshot.entries,
+      tool: normalized.entries,
+      complete: true,
+    });
+    expect(diff.patches).toHaveLength(1);
+    expect(diff.patches[0].pointer).toEqual(["space", "button", "height-watson"]);
+    expect(diff.patches[0].after).toEqual({ value: 48, unit: "px" });
+    const buttonAffects = diff.patches[0].affects.filter((item) => item.path === "button.height");
+    expect(buttonAffects.map((item) => item.mode).sort()).toEqual(["dark", "light"]);
+
+    const conflicted = buildFigmaVariables(root);
+    const light = conflicted.variableModeValues.find(
+      (item) =>
+        item.variableName === "space/button/height-watson" && item.modeName === "watson/light",
+    );
+    light.value = "48px";
+    conflicted.variables.find((item) => item.name === "space/button/height-watson").valuesByMode[
+      "watson/light"
+    ] = "47px";
+    const conflict = figmaToToolEntries(conflicted);
+    expect(conflict.errors.join("\n")).toMatch(
+      /watson\/light\/space\.button\.height-watson: variableModeValues und valuesByMode widersprechen sich/,
+    );
+    expect(
+      conflict.entries.some(
+        (entry) =>
+          entry.path === "space.button.height-watson" &&
+          entry.brand === "watson" &&
+          entry.mode === "light",
+      ),
+    ).toBe(false);
+  });
+
   it("patches a Watson height change without touching the Kamod button height", () => {
     const tool = heightUsers(clone(snapshot.entries), "48px");
     const diff = diffTokenViews({
@@ -126,6 +208,128 @@ describe("token diff", () => {
         (proposal) => proposal.path === "button.height" && proposal.mode === "light",
       ).affectedAliases,
     ).toContain("space.button.height-watson");
+  });
+
+  it("patches a numeric zero and judges removals against the export base", () => {
+    const defined = (tokenPath, literal, leafValue) => ({
+      path: tokenPath,
+      brand: "kamod",
+      mode: "light",
+      status: "defined",
+      alias: null,
+      literal,
+      alpha: null,
+      source: "packages/themes/tokens/primitives/number.json",
+      inheritedFrom: null,
+      leafPath: tokenPath,
+      leafFile: "packages/themes/tokens/primitives/number.json",
+      leafValue,
+    });
+    const level = defined("opacity.level", "1", 1);
+    const zero = diffTokenViews({
+      base: [level],
+      repo: [level],
+      tool: [defined("opacity.level", "0", 1)],
+    });
+    expect(zero.patches).toEqual([
+      {
+        file: "packages/themes/tokens/primitives/number.json",
+        pointer: ["opacity", "level"],
+        before: 1,
+        after: 0,
+        affects: [{ path: "opacity.level", brand: "kamod", mode: "light", alias: null }],
+        source: "packages/themes/tokens/primitives/number.json",
+      },
+    ]);
+    const document = { opacity: { level: { $type: "number", $value: 1 } } };
+    applyTokenPatchToDocument(document, zero.patches[0]);
+    expect(document.opacity.level.$value).toBe(0);
+    for (const literal of ["", "-", ".", "px"]) {
+      const invalid = diffTokenViews({
+        base: [level],
+        repo: [level],
+        tool: [defined("opacity.level", literal, 1)],
+      });
+      expect(invalid.patches).toEqual([]);
+    }
+    const gap = defined("space.gap", "1px", { value: 1, unit: "px" });
+    const zeroGap = diffTokenViews({
+      base: [gap],
+      repo: [gap],
+      tool: [{ ...gap, literal: "0px" }],
+    });
+    expect(zeroGap.patches[0].after).toEqual({ value: 0, unit: "px" });
+    const blankGap = diffTokenViews({
+      base: [gap],
+      repo: [gap],
+      tool: [{ ...gap, literal: "px" }],
+    });
+    expect(blankGap.patches).toEqual([]);
+
+    const kept = defined("button.kept", "4px", { value: 4, unit: "px" });
+    const added = defined("button.added", "12px", { value: 12, unit: "px" });
+    const introduced = diffTokenViews({
+      base: [kept],
+      repo: [kept, added],
+      tool: [kept],
+      complete: true,
+    });
+    expect(introduced).toMatchObject({
+      proposals: [],
+      conflicts: [],
+      lossy: [],
+      unknown: [],
+      removed: [],
+      review: [],
+      patches: [],
+    });
+    expect(introduced.removed.some((entry) => entry.path === "button.added")).toBe(false);
+
+    const present = defined("button.present", "8px", { value: 8, unit: "px" });
+    const deleted = diffTokenViews({
+      base: [present],
+      repo: [present],
+      tool: [],
+      complete: true,
+    });
+    expect(deleted.removed).toEqual([
+      {
+        path: "button.present",
+        brand: "kamod",
+        mode: "light",
+        alias: null,
+        source: present.source,
+      },
+    ]);
+    expect(deleted.patches).toEqual([]);
+
+    const partial = diffTokenViews({
+      base: [present],
+      repo: [present],
+      tool: [],
+    });
+    expect(partial.removed).toEqual([]);
+
+    const parallel = diffTokenViews({
+      base: [present],
+      repo: [{ ...present, literal: "9px" }],
+      tool: [],
+      complete: true,
+    });
+    expect(parallel.removed).toEqual([]);
+    expect(parallel.patches).toEqual([]);
+    expect(parallel.review).toEqual([
+      {
+        kind: "removed-conflict",
+        path: "button.present",
+        brand: "kamod",
+        mode: "light",
+        base: "8px",
+        repo: "9px",
+        alias: null,
+        source: present.source,
+      },
+    ]);
   });
 
   it("holds a partial mode change because the Watson height alias is shared", () => {
