@@ -207,6 +207,188 @@
       }
     ]
   },
+  "auth/auth-mfa": {
+    "light": [
+      {
+        "src": "/block-previews/auth--auth-mfa-light-480-daebca0b63.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-mfa-light-960-712f9905c5.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/auth--auth-mfa-dark-480-110aaf13a7.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-mfa-dark-960-941f50a353.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "auth/auth-password-reset": {
+    "light": [
+      {
+        "src": "/block-previews/auth--auth-password-reset-light-480-2f8d2747f1.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-password-reset-light-960-9a01452755.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/auth--auth-password-reset-dark-480-d288b98376.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-password-reset-dark-960-bde8c544f5.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "auth/auth-sign-in": {
+    "light": [
+      {
+        "src": "/block-previews/auth--auth-sign-in-light-480-d746619716.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-sign-in-light-960-a6001f09b4.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/auth--auth-sign-in-dark-480-fa1e7af073.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-sign-in-dark-960-d5a45c333d.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "auth/auth-sign-up": {
+    "light": [
+      {
+        "src": "/block-previews/auth--auth-sign-up-light-480-ea891a0937.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-sign-up-light-960-787ac18ce6.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/auth--auth-sign-up-dark-480-1b6704c92c.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--auth-sign-up-dark-960-7bc398aba0.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "auth/login-01": {
+    "light": [
+      {
+        "src": "/block-previews/auth--login-01-light-480-ebdf65753c.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--login-01-light-960-98e6112bbc.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/auth--login-01-dark-480-d2450c4641.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--login-01-dark-960-d161c9468a.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "auth/login-02": {
+    "light": [
+      {
+        "src": "/block-previews/auth--login-02-light-480-b6c7811666.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--login-02-light-960-075140a284.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/auth--login-02-dark-480-c4b9083931.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--login-02-dark-960-3f0a13591e.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "auth/register-01": {
+    "light": [
+      {
+        "src": "/block-previews/auth--register-01-light-480-20ceff1152.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--register-01-light-960-2c14f42cc9.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/auth--register-01-dark-480-c04958722b.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/auth--register-01-dark-960-cc60990d24.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "login/login-01": {
     "light": [
       {
@@ -332,6 +514,370 @@
       },
       {
         "src": "/block-previews/login--login-05-dark-960-ed3a0f0f96.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/bento-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--bento-01-light-480-d8ecee658a.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--bento-01-light-960-0420bbe59a.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--bento-01-dark-480-11a0a4ee54.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--bento-01-dark-960-d669f62fee.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/contact-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--contact-01-light-480-a780a05014.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--contact-01-light-960-be40f9bbf7.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--contact-01-dark-480-1f41468b51.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--contact-01-dark-960-a4dbdc4893.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/contact-us": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--contact-us-light-480-bd082e389f.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--contact-us-light-960-f6d8fd6d87.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--contact-us-dark-480-63e3fc4ffa.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--contact-us-dark-960-1c3893c155.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/cta-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--cta-01-light-480-f1426c00d6.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--cta-01-light-960-c761eb883e.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--cta-01-dark-480-33133cf465.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--cta-01-dark-960-1ec5a956f9.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/faq-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--faq-01-light-480-bff8936013.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--faq-01-light-960-18be3a9d0e.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--faq-01-dark-480-9bdafc1781.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--faq-01-dark-960-50c3bca7eb.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/features-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--features-01-light-480-72ced9dfa3.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--features-01-light-960-a714989078.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--features-01-dark-480-7939f96778.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--features-01-dark-960-d06ea783d8.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/footer-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--footer-01-light-480-1bf2d9defa.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--footer-01-light-960-55287f6707.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--footer-01-dark-480-2323f521bd.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--footer-01-dark-960-a613a5ce09.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/header-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--header-01-light-480-558f8a51f4.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--header-01-light-960-64af990a3e.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--header-01-dark-480-0b23068329.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--header-01-dark-960-f0c5f2ae78.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/hero-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--hero-01-light-480-7082871927.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--hero-01-light-960-eb19583c68.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--hero-01-dark-480-65ad0c8f08.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--hero-01-dark-960-53dd055038.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/logos-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--logos-01-light-480-80e9584d22.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--logos-01-light-960-81d8c0d0d4.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--logos-01-dark-480-3609fbc899.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--logos-01-dark-960-6768d9dd6f.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/logos-02": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--logos-02-light-480-6019b3a6ef.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--logos-02-light-960-d64095b88f.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--logos-02-dark-480-fca25d119a.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--logos-02-dark-960-6c148de5d3.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/logos-03": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--logos-03-light-480-6cf262ed0f.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--logos-03-light-960-e11671d468.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--logos-03-dark-480-878ebf499c.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--logos-03-dark-960-ca1c82f89d.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/pricing-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--pricing-01-light-480-d242bad35b.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--pricing-01-light-960-3ff7139960.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--pricing-01-dark-480-6f3bcdc561.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--pricing-01-dark-960-179d9fa717.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing/testimonials-01": {
+    "light": [
+      {
+        "src": "/block-previews/marketing--testimonials-01-light-480-d2df9aeeba.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--testimonials-01-light-960-93aa6fdd6e.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/marketing--testimonials-01-dark-480-475f2740be.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/marketing--testimonials-01-dark-960-e4546632f0.webp",
         "width": 960,
         "height": 600
       }

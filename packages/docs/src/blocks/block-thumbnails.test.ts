@@ -1,13 +1,21 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { blockCategories, catalogBlockCategories } from "./block-categories";
+import { type BlockCategory, blockCategories } from "./block-categories";
 import thumbnails from "./generated/block-thumbnails.json";
 
+/** Hidden catalog collections still show the card fallback until they are captured. */
+const thumbnailFallbackCategories = new Set<BlockCategory>([
+  "app-sidebar",
+  "commerce",
+  "communication",
+  "dashboard",
+]);
+
 describe("generated block thumbnails", () => {
-  it("covers registry variants that have generated captures (catalog blocks use card fallbacks)", () => {
+  it("covers published variants, including auth and marketing screenshots", () => {
     const keys = Object.entries(blockCategories).flatMap(([category, { blocks }]) =>
-      catalogBlockCategories.includes(category as (typeof catalogBlockCategories)[number])
+      thumbnailFallbackCategories.has(category as BlockCategory)
         ? []
         : blocks.map((block) => `${category}/${block.id}`),
     );

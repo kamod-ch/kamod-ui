@@ -3,10 +3,7 @@ import { applicationShellBlockMetadata } from "../../blocks/src/application-shel
 import { SHOW_CATEGORY_PREVIEW } from "../src/blocks/block-display-options";
 import { assertNoBlockingA11yViolations } from "./a11y-utils";
 
-for (const [category, count] of [
-  ["marketing", 14],
-  ["dashboard", 15],
-] as const) {
+for (const [category, count] of [["dashboard", 15]] as const) {
   test(`${category}: catalog cards link to variant detail pages`, async ({ page }) => {
     await page.goto(`./blocks/${category}`);
     const cards = page.locator("a.blocks-overview-card");
@@ -22,6 +19,8 @@ for (const [category, count] of [
   ["application-shell", applicationShellBlockMetadata.length],
   ["login", 5],
   ["signup", 5],
+  ["auth", 7],
+  ["marketing", 14],
 ] as const) {
   test(`${category}: lightweight image cards link to every variant`, async ({ page }) => {
     const scripts: string[] = [];
