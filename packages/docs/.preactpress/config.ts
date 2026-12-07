@@ -196,6 +196,14 @@ export default defineConfig({
     resolve: {
       alias: [
         {
+          find: /^@kamod-ch\/blocks\/about\/(.+)$/,
+          replacement: `${blocksSrc}/about/$1/index.ts`,
+        },
+        {
+          find: /^@kamod-ch\/blocks\/about$/,
+          replacement: resolve(blocksSrc, "about/index.ts"),
+        },
+        {
           find: /^@kamod-ch\/blocks\/application-shell$/,
           replacement: resolve(blocksSrc, "application-shell/index.ts"),
         },

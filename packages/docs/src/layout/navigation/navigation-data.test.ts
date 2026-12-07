@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { blockCategories } from "../../blocks/block-categories";
@@ -116,6 +116,7 @@ describe("site navigation", () => {
     const links = navigationGroups.find((group) => group.kind === "blocks")!.links;
     expect(links.filter((link) => link.added).map((link) => link.href)).toEqual([
       "/blocks/application-shell",
+      "/blocks/about",
     ]);
     expect(links.filter((link) => link.updated).map((link) => link.href)).toEqual([
       "/blocks/sidebar",
@@ -130,6 +131,24 @@ describe("site navigation", () => {
         [link.added, link.updated, link.planned].filter(Boolean).length,
         link.href,
       ).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("loads the About collection from metadata without its preview or source reader", () => {
+    const about = navigationGroups
+      .find((group) => group.kind === "blocks")!
+      .links.find((link) => link.href === "/blocks/about");
+    expect(about).toMatchObject({ variantCount: 1, added: true });
+    expect(about).not.toHaveProperty("planned");
+    const files = [
+      "src/blocks/block-categories.ts",
+      "src/blocks/block-nav-config.ts",
+      "src/layout/navigation/navigation-data.ts",
+      "src/blocks/block-overview-items.ts",
+    ];
+    for (const file of files) {
+      const source = readFileSync(resolve(import.meta.dirname, "../../..", file), "utf8");
+      expect(source, file).not.toMatch(/about\/registry|About01Preview|about-source/);
     }
   });
 

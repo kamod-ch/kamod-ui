@@ -1,3 +1,4 @@
+export * from "./about";
 export * from "./app-sidebar";
 export * from "./application-shell";
 export * from "./auth";

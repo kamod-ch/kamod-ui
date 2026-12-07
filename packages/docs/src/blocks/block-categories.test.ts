@@ -34,7 +34,7 @@ describe("block category documentation", () => {
   it("keeps planned navigation categories separate from implemented routes and variants", () => {
     const keys = [...visibleBlockNavItems, ...PLACEHOLDER_BLOCK_CATEGORIES].map((item) => item.key);
     expect(new Set(keys).size).toBe(keys.length);
-    expect(PLACEHOLDER_BLOCK_CATEGORIES).toHaveLength(20);
+    expect(PLACEHOLDER_BLOCK_CATEGORIES).toHaveLength(19);
     for (const { key } of PLACEHOLDER_BLOCK_CATEGORIES) {
       expect(blockCategories).not.toHaveProperty(key);
       expect(existsSync(resolve(import.meta.dirname, "../../blocks", `${key}.md`))).toBe(false);

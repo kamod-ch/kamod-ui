@@ -3,6 +3,7 @@ import { PLACEHOLDER_BLOCK_CATEGORIES } from "../src/blocks/block-nav-config";
 import { assertNoBlockingA11yViolations } from "./a11y-utils";
 
 const categories = [
+  ["About", "about", 1],
   ["Application Shell", "application-shell", 8],
   ["Auth", "auth", 7],
   ["Login", "login", 5],
@@ -61,7 +62,7 @@ test("the Blocks directory lists published collections and links through the sit
       level: 1,
     }),
   ).toBeVisible();
-  await expect(page.getByText(/Browse 55 reusable/)).toBeVisible();
+  await expect(page.getByText(/Browse 56 reusable/)).toBeVisible();
   await expect(page.getByText("Straight Talk", { exact: true })).toBeVisible();
   await expect(
     page.locator(".docs-topbar-links").getByRole("link", { name: "Blocks" }),
@@ -80,7 +81,7 @@ test("the Blocks directory lists published collections and links through the sit
     ).toHaveAttribute("href", new RegExp(`/blocks/${slug}$`));
   }
   const planned = page.getByRole("navigation", { name: "Planned Block Categories" });
-  await expect(planned.getByRole("link")).toHaveCount(20);
+  await expect(planned.getByRole("link")).toHaveCount(PLACEHOLDER_BLOCK_CATEGORIES.length);
   const placeholderPaths = PLACEHOLDER_BLOCK_CATEGORIES.map(({ key }) => `/blocks/${key}`).sort();
   expect(
     await planned
@@ -93,7 +94,9 @@ test("the Blocks directory lists published collections and links through the sit
   await expect(page.locator("iframe, article.blocks-card")).toHaveCount(0);
   expect(
     scripts.filter((url) =>
-      /Blocks\w+Content-|(?:auth|sidebar|application-shell)-source-/.test(url),
+      /Blocks\w+Content-|(?:auth|sidebar|application-shell|about)-source-|about\/registry|About01Preview/.test(
+        url,
+      ),
     ),
   ).toEqual([]);
 

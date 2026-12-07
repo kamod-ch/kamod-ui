@@ -74,6 +74,11 @@ const BlocksCatalogDetailContent = blockPage(
   "BlocksCatalogDetailContent",
   "BlocksCatalogDetailContent",
 );
+const BlocksAboutDetailContent = blockPage("BlocksAboutContent", "BlocksAboutDetailContent");
+const AboutBlocksPreviewContent = blockPage(
+  "BlocksAboutPreviewContent",
+  "AboutBlocksPreviewContent",
+);
 
 if (typeof window !== "undefined") {
   syncThemeFromStorage();
@@ -99,6 +104,8 @@ type DemoPageKind =
   | "component-preview"
   | "blocks-sidebar"
   | "blocks-sidebar-detail"
+  | "blocks-about"
+  | "about-block-preview"
   | "blocks-application-shell"
   | "blocks-application-shell-detail"
   | "application-shell-block-preview"
@@ -195,6 +202,16 @@ const PageContent: FunctionalComponent<LayoutProps> = ({ page }) => {
 
   if (meta.pageKind === "blocks-sidebar") {
     return <BlockCategoryPage category="sidebar" />;
+  }
+
+  if (meta.pageKind === "blocks-about") {
+    return <BlockCategoryPage category="about" />;
+  }
+  if (meta.pageKind === "about-block-preview") {
+    return <AboutBlocksPreviewContent id={meta.blockId} />;
+  }
+  if (meta.pageKind === "blocks-detail" && meta.blockCategory === "about") {
+    return <BlocksAboutDetailContent blockId={meta.blockId} />;
   }
 
   if (meta.pageKind === "blocks-application-shell") {

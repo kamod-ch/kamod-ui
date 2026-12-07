@@ -34,6 +34,8 @@ type BlockModules = {
   BlocksDashboardContent: typeof import("../../src/blocks/BlocksDashboardContent");
   BlocksMarketingContent: typeof import("../../src/blocks/BlocksMarketingContent");
   BlocksCatalogDetailContent: typeof import("../../src/blocks/BlocksCatalogDetailContent");
+  BlocksAboutContent: typeof import("../../src/blocks/BlocksAboutContent");
+  BlocksAboutPreviewContent: typeof import("../../src/blocks/BlocksAboutPreviewContent");
 };
 type PropsOf<T> = T extends ComponentType<infer Props> ? Props & object : never;
 

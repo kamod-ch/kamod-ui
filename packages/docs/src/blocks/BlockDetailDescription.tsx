@@ -13,6 +13,13 @@ const guidance: Record<BlockCategory, ComponentChildren> = {
       and setup steps show which files belong to this variant.
     </>
   ),
+  about: (
+    <>
+      Pass <code>heading</code>, <code>stories</code> and, when you have them, <code>intro</code>{" "}
+      and <code>image</code>. The section stays static. An empty story list or a missing image
+      leaves no extra gap, and an empty <code>alt</code> marks the image as decorative.
+    </>
+  ),
   "application-shell": (
     <>
       Supply <code>navigationGroups</code> and <code>breadcrumbs</code>, then render your pages

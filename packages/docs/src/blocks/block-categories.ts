@@ -1,5 +1,6 @@
 /** Overview metadata comes from the block registries without importing their demo components. */
 
+import { aboutBlockMetadata } from "../../../blocks/src/about/metadata.ts";
 import { appSidebarBlockMetadata } from "../../../blocks/src/app-sidebar/metadata.ts";
 import { applicationShellBlockMetadata } from "../../../blocks/src/application-shell/metadata.ts";
 import { catalogAuthBlockMetadata } from "../../../blocks/src/auth/catalog-metadata.ts";
@@ -34,6 +35,13 @@ export const blockCategories = {
       "Choose a navigation layout that fits your application, from **Grouped Links and Nested Menus** to icon-only collapse, floating panels and inset sidebars. Each variant composes `Sidebar` primitives from `@kamod-ch/ui`, so you can adapt the navigation, branding and surrounding content together. Open a block to explore its **Responsive Behavior**, review the source and setup steps, then replace the sample destinations with your own routes.",
     label: "Sidebar",
     blocks: sidebarBlockMetadata,
+  },
+  about: {
+    title: "About Sections for a Product Story",
+    description:
+      "Introduce a product or team with a **Short Heading**, an optional wide image and titled story columns. Pass the copy and image URL as **Typed Props**; the preview fixtures stay out of the component. Use one section under a page heading, then add or remove stories without leaving empty regions behind.",
+    label: "About",
+    blocks: aboutBlockMetadata,
   },
   "application-shell": {
     title: "Application Shells for Your Workspace",

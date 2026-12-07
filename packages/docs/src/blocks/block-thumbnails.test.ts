@@ -13,7 +13,7 @@ const thumbnailFallbackCategories = new Set<BlockCategory>([
 ]);
 
 describe("generated block thumbnails", () => {
-  it("covers published variants, including auth and marketing screenshots", () => {
+  it("covers published variants, including about, auth and marketing screenshots", () => {
     const keys = Object.entries(blockCategories).flatMap(([category, { blocks }]) =>
       thumbnailFallbackCategories.has(category as BlockCategory)
         ? []

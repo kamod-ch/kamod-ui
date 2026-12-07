@@ -4,6 +4,7 @@ import { codeLanguageForFile } from "../docs/components/code-language";
 import type { ShowcaseBlock } from "./BlockShowcase";
 import { repositoryUrl } from "./block-links";
 import { getBlockOverviewDetails } from "./block-overview-details";
+import { aboutIntegrationText } from "./detail/about-example";
 
 export type BlockPromptMode = "setup" | "adapt";
 export type PromptSource = { destination: string; code: string };
@@ -40,7 +41,9 @@ export function createBlockPrompt(
         ? block.id === "application-shell-1"
           ? "Import `ApplicationShell1` from `./components/application-shell-1` (relative to `src/App.tsx`). Supply its typed `navigationGroups`, `breadcrumbs`, `user` data and `children` as needed. `preview.tsx`, `demo-data.tsx` and `assets/kamod-ui-logo.svg` are optional demo references; `index.ts` exports the reusable component and types."
           : `Import ApplicationShell${block.id.split("-").at(-1)} from ./components/application-shell/${block.id} (relative to src/App.tsx). Keep its variant folder, shared helpers and application-shell-1 navigation helpers in the supplied relative locations. Preview files are optional demo references. Supply brand, navigationGroups, breadcrumbs, user and children; connect onNavigate and onUserAction to your application. ${block.id === "application-shell-6" ? "Supply inspector and inspectorTitle for contextual details." : block.id === "application-shell-7" ? "Use sectionLinks and sectionLabel for contextual native navigation; derive active state from the route." : block.id === "application-shell-8" ? "Use footerStatus and footerActions for persistent page controls. Associate submit/reset buttons with a unique form id; keep validation, pending state and persistence in the app." : ""}`
-        : `Import the page's named export from ./components/blocks/${block.category}/${block.id}/page (relative to src/App.tsx), or integrate its ${block.category}-form directly. Inspect that form's actual props before wiring supported submission/provider callbacks. Preserve shared helpers and SVG assets, including ?url imports where the bundler supports them. Demo success does not create a session or an account.`;
+        : block.category === "about"
+          ? aboutIntegrationText
+          : `Import the page's named export from ./components/blocks/${block.category}/${block.id}/page (relative to src/App.tsx), or integrate its ${block.category}-form directly. Inspect that form's actual props before wiring supported submission/provider callbacks. Preserve shared helpers and SVG assets, including ?url imports where the bundler supports them. Demo success does not create a session or an account.`;
   const task =
     mode === "setup"
       ? `Set up and integrate **Kamod UI's ${displayName}** (\`${block.title}\`) in my current project. Use the complete reference source below and preserve the preview's layout and behavior unless the app needs an integration adjustment.
