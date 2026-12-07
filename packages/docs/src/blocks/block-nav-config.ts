@@ -9,6 +9,7 @@ export const HIDDEN_BLOCK_NAV_KEYS = new Set<string>([
 export const BLOCK_NAV_ITEMS = [
   { key: "sidebar", label: "Sidebar", href: "/blocks/sidebar" },
   { key: "application-shell", label: "Application Shell", href: "/blocks/application-shell" },
+  { key: "about", label: "About", href: "/blocks/about" },
   { key: "app-sidebar", label: "App Sidebar", href: "/blocks/app-sidebar" },
   { key: "login", label: "Login", href: "/blocks/login" },
   { key: "signup", label: "Signup", href: "/blocks/signup" },
@@ -29,6 +30,8 @@ export type BlockNavKey = (typeof BLOCK_NAV_ITEMS)[number]["key"];
 export const blockCategoryStatuses: Partial<Record<BlockNavKey, "added" | "updated">> = {
   // New contributor collection, including additional local shell variants.
   "application-shell": "added",
+  // First About variant: typed story section with an optional image.
+  about: "added",
   // ec1e8af3: replace mode-based AppSidebar; require explicit navigation/team data props.
   sidebar: "updated",
 };
@@ -39,7 +42,6 @@ export const visibleBlockNavItems = BLOCK_NAV_ITEMS.filter(
 
 /** Planned categories: navigation-only links to unimplemented pages, with no variants. */
 export const PLACEHOLDER_BLOCK_CATEGORIES = [
-  { key: "about", label: "About" },
   { key: "accept-invite", label: "Accept Invite" },
   { key: "address-book", label: "Address Book" },
   { key: "awards", label: "Awards" },

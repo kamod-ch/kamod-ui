@@ -1,4 +1,30 @@
 {
+  "about/about-01": {
+    "light": [
+      {
+        "src": "/block-previews/about--about-01-light-480-ccb0d52783.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/about--about-01-light-960-31f7f9f845.webp",
+        "width": 960,
+        "height": 600
+      }
+    ],
+    "dark": [
+      {
+        "src": "/block-previews/about--about-01-dark-480-24f970961f.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "src": "/block-previews/about--about-01-dark-960-0f56fd3a82.webp",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "application-shell/application-shell-1": {
     "light": [
       {

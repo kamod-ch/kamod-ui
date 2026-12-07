@@ -199,7 +199,7 @@ Generated 4 WebP assets (... KiB). Rebuild docs to publish the updated images.
 ```
 
 Each variant produces **four files**: two image widths × two color schemes. The
-current 55-variant catalog therefore has 220 assets. Counts will change as the
+current 56-variant catalog therefore has 224 assets. Counts will change as the
 visible catalog grows.
 
 ## 6. Review, validate and commit

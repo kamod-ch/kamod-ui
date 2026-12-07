@@ -21,6 +21,7 @@ for (const [category, count] of [
   ["signup", 5],
   ["auth", 7],
   ["marketing", 14],
+  ["about", 1],
 ] as const) {
   test(`${category}: lightweight image cards link to every variant`, async ({ page }) => {
     const scripts: string[] = [];
@@ -178,11 +179,11 @@ test("shared sidebar includes available and planned categories", async ({ page }
     "href",
     /\/blocks\/about$/,
   );
-  await expect(navigation.locator("a[data-block-placeholder]")).toHaveCount(20);
+  await expect(navigation.locator("a[data-block-placeholder]")).toHaveCount(19);
   await navigation.getByRole("link", { name: "Blocks Overview" }).click();
   await expect(
     page.getByRole("navigation", { name: "Planned Block Categories" }).getByRole("link"),
-  ).toHaveCount(20);
+  ).toHaveCount(19);
 });
 
 for (const width of [320, 768]) {

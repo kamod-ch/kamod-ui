@@ -83,6 +83,8 @@
       "@kamod-ch/ui/tree": ["../core/src/components/tree/index.ts"],
       "@kamod-ch/ui/kbd": ["../core/src/components/kbd/index.ts"],
       "@kamod-ch/ui": ["../core/src/index.ts"],
+      "@kamod-ch/blocks/about/about-01": ["../blocks/src/about/about-01/index.ts"],
+      "@kamod-ch/blocks/about": ["../blocks/src/about/index.ts"],
       "@kamod-ch/blocks/application-shell": ["../blocks/src/application-shell/index.ts"],
       "@kamod-ch/blocks": ["../blocks/src/index.ts"],
       "@kamod-ch/blocks/sidebar": ["../blocks/src/sidebar/index.ts"],

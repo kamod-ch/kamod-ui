@@ -18,6 +18,8 @@ const ownedPageKinds = new Set([
   "component-preview",
   "blocks-sidebar",
   "blocks-sidebar-detail",
+  "blocks-about",
+  "about-block-preview",
   "blocks-application-shell",
   "blocks-application-shell-detail",
   "application-shell-block-preview",

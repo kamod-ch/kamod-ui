@@ -6,6 +6,8 @@ import { blockSourceUrl } from "./block-links.ts";
 const notes: Record<BlockCategory, string> = {
   sidebar:
     "Adapt the sample navigation and page content to your own routes. The source includes the shared sidebar components used by this variant.",
+  about:
+    "Pass the heading, introduction, image and stories as typed props. The component renders only the regions you supply, and the image URL stays yours.",
   "application-shell":
     "Supply your navigation, breadcrumbs and account data, then render your pages inside the shell. Routing and user actions stay under your control.",
   login:

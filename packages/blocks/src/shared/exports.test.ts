@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  aboutBlocks,
   appSidebarBlocks,
   authBlocks,
   canUseDOM,
@@ -35,6 +36,12 @@ describe("root barrel includes shared foundations", () => {
 
   it("exposes the commerce registry", () => {
     expect(commerceBlocks).toHaveLength(3);
+  });
+
+  it("exposes the about registry", () => {
+    expect(aboutBlocks).toHaveLength(1);
+    expect(aboutBlocks[0]?.id).toBe("about-01");
+    expect(aboutBlocks[0]?.installCommand).toBe("@kamod-ch/blocks/about/about-01");
   });
 
   it("exposes the app-sidebar registry without replacing the existing sidebar catalog", () => {

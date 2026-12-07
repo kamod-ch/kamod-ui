@@ -13,6 +13,8 @@ export default defineConfig({
     "src/application-shell/application-shell-6/index.ts",
     "src/application-shell/application-shell-7/index.ts",
     "src/application-shell/application-shell-8/index.ts",
+    "src/about/index.ts",
+    "src/about/about-01/index.ts",
     "src/shared/index.ts",
     "src/sidebar/index.ts",
     "src/login/index.ts",
