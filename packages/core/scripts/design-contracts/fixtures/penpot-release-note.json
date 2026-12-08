@@ -1,0 +1,113 @@
+{
+  "source": "fixture",
+  "readPath": "penpot.selection",
+  "selection": [
+    {
+      "id": "fixture-card",
+      "type": "board",
+      "name": "card",
+      "pluginData": { "kamod.component": "kamod.card" },
+      "children": [
+        {
+          "id": "fixture-header",
+          "type": "board",
+          "name": "header",
+          "pluginData": { "kamod.component": "kamod.card.header" },
+          "children": [
+            {
+              "id": "fixture-badge",
+              "type": "text",
+              "name": "badge",
+              "characters": "Draft",
+              "pluginData": { "kamod.component": "kamod.badge" }
+            },
+            {
+              "id": "fixture-title",
+              "type": "text",
+              "name": "title",
+              "characters": "Release note",
+              "pluginData": { "kamod.component": "kamod.card.title" }
+            },
+            {
+              "id": "fixture-description",
+              "type": "text",
+              "name": "description",
+              "characters": "Button, field, badge, and card use the preset selected above.",
+              "pluginData": { "kamod.component": "kamod.card.description" }
+            }
+          ]
+        },
+        {
+          "id": "fixture-content",
+          "type": "board",
+          "name": "content",
+          "pluginData": { "kamod.component": "kamod.card.content" },
+          "children": [
+            {
+              "id": "fixture-field",
+              "type": "board",
+              "name": "field",
+              "pluginData": {
+                "kamod.component": "native.layout",
+                "kamod.className": "token-pilot-field"
+              },
+              "children": [
+                {
+                  "id": "fixture-label",
+                  "type": "text",
+                  "name": "label",
+                  "characters": "Title",
+                  "pluginData": { "kamod.component": "native.label", "kamod.for": "fixture-input" }
+                },
+                {
+                  "id": "fixture-input",
+                  "type": "board",
+                  "name": "input",
+                  "pluginData": {
+                    "kamod.component": "kamod.input",
+                    "kamod.variant": { "size": "md" },
+                    "kamod.props": {
+                      "defaultValue": "Spring launch",
+                      "aria-invalid": "true"
+                    },
+                    "kamod.describedBy": "fixture-error"
+                  }
+                },
+                {
+                  "id": "fixture-error",
+                  "type": "text",
+                  "name": "error",
+                  "characters": "This title is already used.",
+                  "pluginData": {
+                    "kamod.component": "native.text",
+                    "kamod.element": "p",
+                    "kamod.className": "token-pilot-error",
+                    "kamod.props": { "role": "alert" }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fixture-footer",
+          "type": "board",
+          "name": "footer",
+          "pluginData": { "kamod.component": "kamod.card.footer" },
+          "children": [
+            {
+              "id": "fixture-save",
+              "type": "text",
+              "name": "save",
+              "characters": "Save",
+              "pluginData": {
+                "kamod.component": "kamod.button",
+                "kamod.props": { "type": "button" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

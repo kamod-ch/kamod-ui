@@ -1,0 +1,90 @@
+{
+  "$schema": "../../design/design-contract.schema.json",
+  "id": "kamod.badge",
+  "recipe": {
+    "file": "packages/core/src/components/badge/Badge.tsx",
+    "export": "badge"
+  },
+  "api": {
+    "package": "@kamod-ch/ui",
+    "subpath": "./badge",
+    "export": "Badge"
+  },
+  "parts": [
+    {
+      "id": "kamod.badge",
+      "export": "Badge",
+      "element": "span",
+      "parents": [],
+      "dataSlot": "badge",
+      "elementWhen": [
+        {
+          "when": "href",
+          "element": "a"
+        },
+        {
+          "when": "asChild",
+          "element": "slot"
+        }
+      ]
+    }
+  ],
+  "publicProps": ["variant", "size", "asChild", "href", "class"],
+  "domAttributes": ["data-slot", "data-variant"],
+  "cssStates": ["hover", "focus-visible", "aria-invalid"],
+  "designNames": ["variant", "size", "href", "asChild", "isLink"],
+  "internalFlags": ["isLink"],
+  "variants": {
+    "source": "recipe",
+    "axes": ["variant", "size"]
+  },
+  "states": [
+    { "id": "hover", "kind": "css", "css": "hover" },
+    { "id": "focus-visible", "kind": "css", "css": "focus-visible" },
+    { "id": "invalid", "kind": "attribute", "attribute": "aria-invalid" }
+  ],
+  "bindings": [
+    {
+      "property": "padding-inline",
+      "token": "badge.padding-inline",
+      "when": { "size": "md" }
+    },
+    {
+      "property": "padding-block",
+      "token": "badge.padding-block",
+      "when": { "size": "md" }
+    },
+    {
+      "property": "font-size",
+      "token": "badge.font-size",
+      "when": { "size": "md" }
+    },
+    { "property": "radius", "token": "badge.radius" },
+    { "property": "font-weight", "token": "badge.font-weight" },
+    {
+      "property": "secondary-background",
+      "token": "badge.secondary-background",
+      "when": { "variant": "secondary" }
+    },
+    {
+      "property": "secondary-foreground",
+      "token": "badge.secondary-foreground",
+      "when": { "variant": "secondary" }
+    }
+  ],
+  "accessibility": [],
+  "semantics": [
+    {
+      "id": "href",
+      "summary": "Ein gesetztes href rendert einen Anker. Das Rezept setzt dabei intern isLink. isLink ist keine öffentliche Prop."
+    },
+    {
+      "id": "aschild-anchor",
+      "summary": "asChild mit einem Anker-Kind setzt isLink. Ein anderes Kind bleibt ohne Link-Semantik."
+    },
+    {
+      "id": "variant-link",
+      "summary": "variant link ist die Link-Darstellung und hängt nicht an href."
+    }
+  ]
+}

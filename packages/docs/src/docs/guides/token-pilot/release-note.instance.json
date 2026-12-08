@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../../../core/src/design/instance.schema.json",
+  "id": "release-note",
+  "exportName": "ReleaseNoteCard",
+  "root": "card",
+  "nodes": [
+    {
+      "id": "card",
+      "component": "kamod.card",
+      "children": ["header", "content", "footer"]
+    },
+    {
+      "id": "header",
+      "component": "kamod.card.header",
+      "parent": "card",
+      "children": ["badge", "title", "description"]
+    },
+    {
+      "id": "badge",
+      "component": "kamod.badge",
+      "parent": "header",
+      "text": "Draft"
+    },
+    {
+      "id": "title",
+      "component": "kamod.card.title",
+      "parent": "header",
+      "text": "Release note"
+    },
+    {
+      "id": "description",
+      "component": "kamod.card.description",
+      "parent": "header",
+      "text": "Button, field, badge, and card use the preset selected above."
+    },
+    {
+      "id": "content",
+      "component": "kamod.card.content",
+      "parent": "card",
+      "children": ["field"]
+    },
+    {
+      "id": "field",
+      "component": "native.layout",
+      "parent": "content",
+      "className": "token-pilot-field",
+      "children": ["label", "input", "error"]
+    },
+    {
+      "id": "label",
+      "component": "native.label",
+      "parent": "field",
+      "text": "Title",
+      "props": { "for": { "$ref": "input" } }
+    },
+    {
+      "id": "input",
+      "component": "kamod.input",
+      "parent": "field",
+      "props": {
+        "size": "md",
+        "defaultValue": "Spring launch",
+        "aria-invalid": "true",
+        "aria-describedby": { "$ref": "error" }
+      }
+    },
+    {
+      "id": "error",
+      "component": "native.text",
+      "element": "p",
+      "parent": "field",
+      "className": "token-pilot-error",
+      "props": { "role": "alert" },
+      "text": "This title is already used."
+    },
+    {
+      "id": "footer",
+      "component": "kamod.card.footer",
+      "parent": "card",
+      "children": ["save"]
+    },
+    {
+      "id": "save",
+      "component": "kamod.button",
+      "parent": "footer",
+      "props": { "type": "button" },
+      "text": "Save"
+    }
+  ]
+}

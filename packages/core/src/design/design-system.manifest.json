@@ -1,0 +1,2792 @@
+{
+  "contexts": [
+    {
+      "brand": "kamod",
+      "dark": false,
+      "mode": "light",
+      "scope": true
+    },
+    {
+      "brand": "kamod",
+      "dark": true,
+      "mode": "dark",
+      "scope": true
+    },
+    {
+      "brand": "watson",
+      "dark": false,
+      "mode": "light",
+      "scope": true
+    },
+    {
+      "brand": "watson",
+      "dark": true,
+      "mode": "dark",
+      "scope": true
+    }
+  ],
+  "cssEntry": "packages/themes/src/theme.css",
+  "families": [
+    {
+      "accessibility": [
+        {
+          "assertion": "accessible-name",
+          "id": "icon-only-name",
+          "when": {
+            "state": "icon-only"
+          }
+        }
+      ],
+      "api": {
+        "export": "Button",
+        "package": "@kamod-ch/ui",
+        "specifier": "@kamod-ch/ui/button",
+        "subpath": "./button"
+      },
+      "apiEnforced": true,
+      "bindings": [
+        {
+          "property": "height",
+          "resolutions": [
+            {
+              "alias": "space.button.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-height",
+              "cssValue": "46px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-height",
+              "cssValue": "46px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.height",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "property": "gap",
+          "resolutions": [
+            {
+              "alias": "space.button.gap",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-gap",
+              "cssValue": "0.375rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.gap",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-gap",
+              "cssValue": "0.375rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.gap",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-gap",
+              "cssValue": "0.375rem",
+              "extension": null,
+              "inheritedFrom": {
+                "brand": "kamod",
+                "mode": "light",
+                "selector": "[data-theme-scope]"
+              },
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "inherited"
+            },
+            {
+              "alias": "space.button.gap",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-gap",
+              "cssValue": "0.375rem",
+              "extension": null,
+              "inheritedFrom": {
+                "brand": "kamod",
+                "mode": "dark",
+                "selector": ".dark"
+              },
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "inherited"
+            }
+          ],
+          "token": "button.gap",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "property": "padding-inline",
+          "resolutions": [
+            {
+              "alias": "space.button.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-padding-inline",
+              "cssValue": "0.625rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-padding-inline",
+              "cssValue": "0.625rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-padding-inline",
+              "cssValue": "32px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.button.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-padding-inline",
+              "cssValue": "32px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.padding-inline",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "property": "font-size",
+          "resolutions": [
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.font-size",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "property": "line-height",
+          "resolutions": [
+            {
+              "alias": "font.line-height.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-line-height",
+              "cssValue": "1.25rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.line-height.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-line-height",
+              "cssValue": "1.25rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.line-height.button-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-line-height",
+              "cssValue": "24px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.line-height.button-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-line-height",
+              "cssValue": "24px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.line-height",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "property": "radius",
+          "resolutions": [
+            {
+              "alias": "radius.base",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--button-radius",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "radius.base",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--button-radius",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.radius"
+        },
+        {
+          "property": "font-weight",
+          "resolutions": [
+            {
+              "alias": "font.weight.medium",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-font-weight",
+              "cssValue": "500",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.medium",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-font-weight",
+              "cssValue": "500",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.bold",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-font-weight",
+              "cssValue": "700",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.bold",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-font-weight",
+              "cssValue": "700",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.font-weight"
+        },
+        {
+          "property": "disabled-opacity",
+          "resolutions": [
+            {
+              "alias": "opacity.disabled",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-disabled-opacity",
+              "cssValue": "0.5",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "opacity.disabled",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--button-disabled-opacity",
+              "cssValue": "0.5",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "opacity.disabled",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-disabled-opacity",
+              "cssValue": "0.5",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "opacity.disabled",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--button-disabled-opacity",
+              "cssValue": "0.5",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.disabled-opacity"
+        },
+        {
+          "property": "foreground",
+          "resolutions": [
+            {
+              "alias": "color.background",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--button-foreground",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.background",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--button-foreground",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.action.on-primary",
+              "brand": "watson",
+              "cssEmitted": false,
+              "cssName": "--button-foreground",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.action.on-primary",
+              "brand": "watson",
+              "cssEmitted": false,
+              "cssName": "--button-foreground",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.foreground",
+          "when": {
+            "variant": "default"
+          }
+        },
+        {
+          "property": "hover-background",
+          "resolutions": [
+            {
+              "alias": "color.foreground",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--button-hover-background",
+              "cssValue": null,
+              "extension": {
+                "com.kamod.color-alpha": 0.9
+              },
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.foreground",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--button-hover-background",
+              "cssValue": null,
+              "extension": {
+                "com.kamod.color-alpha": 0.9
+              },
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.action.primary-accent",
+              "brand": "watson",
+              "cssEmitted": false,
+              "cssName": "--button-hover-background",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.action.primary-accent",
+              "brand": "watson",
+              "cssEmitted": false,
+              "cssName": "--button-hover-background",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "button.hover-background",
+          "when": {
+            "state": "hover",
+            "variant": "default"
+          }
+        }
+      ],
+      "cssStates": [
+        "hover",
+        "focus-visible",
+        "active",
+        "disabled",
+        "aria-invalid"
+      ],
+      "designNames": [
+        "variant",
+        "size",
+        "href",
+        "asChild",
+        "icon-only"
+      ],
+      "domAttributes": [
+        "data-slot",
+        "data-variant",
+        "data-size",
+        "data-disabled"
+      ],
+      "id": "kamod.button",
+      "internalFlags": [],
+      "parts": [
+        {
+          "dataSlot": "button",
+          "element": "button",
+          "elementWhen": [
+            {
+              "element": "a",
+              "when": "href"
+            },
+            {
+              "element": "slot",
+              "when": "asChild"
+            }
+          ],
+          "export": "Button",
+          "id": "kamod.button",
+          "parents": []
+        }
+      ],
+      "publicProps": [
+        "variant",
+        "size",
+        "asChild",
+        "href",
+        "class",
+        "type",
+        "disabled"
+      ],
+      "recipe": {
+        "export": "button",
+        "file": "packages/core/src/components/button/Button.tsx"
+      },
+      "relations": [],
+      "semantics": [
+        {
+          "id": "href",
+          "summary": "Ein gesetztes href rendert einen Anker. Die Variante bleibt unverändert."
+        },
+        {
+          "id": "aschild",
+          "summary": "asChild schreibt Variante und Datenattribute auf das Kind. Das Kind bestimmt das Element."
+        },
+        {
+          "id": "variant-link",
+          "summary": "variant link ist nur die Darstellung. Sie erzeugt keinen Anker und setzt asChild nicht."
+        }
+      ],
+      "states": [
+        {
+          "css": "hover",
+          "id": "hover",
+          "kind": "css"
+        },
+        {
+          "css": "focus-visible",
+          "id": "focus-visible",
+          "kind": "css"
+        },
+        {
+          "css": "disabled",
+          "id": "disabled",
+          "kind": "css"
+        },
+        {
+          "attribute": "aria-invalid",
+          "id": "invalid",
+          "kind": "attribute"
+        },
+        {
+          "id": "icon-only",
+          "kind": "size",
+          "sizes": [
+            "icon",
+            "icon-xs",
+            "icon-sm",
+            "icon-lg"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "default": "default",
+          "name": "variant",
+          "source": "api",
+          "values": [
+            "default",
+            "secondary",
+            "inverse",
+            "outline",
+            "ghost",
+            "destructive",
+            "link"
+          ]
+        },
+        {
+          "default": "default",
+          "name": "size",
+          "source": "api",
+          "values": [
+            "xxs",
+            "xs",
+            "sm",
+            "default",
+            "lg",
+            "icon",
+            "icon-xs",
+            "icon-sm",
+            "icon-lg"
+          ]
+        }
+      ]
+    },
+    {
+      "accessibility": [
+        {
+          "assertion": "accessible-name",
+          "id": "name",
+          "relation": "label"
+        },
+        {
+          "assertion": "described-by",
+          "id": "error-text",
+          "relation": "error",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "api": {
+        "export": "Input",
+        "package": "@kamod-ch/ui",
+        "specifier": "@kamod-ch/ui/input",
+        "subpath": "./input"
+      },
+      "apiEnforced": true,
+      "bindings": [
+        {
+          "property": "height",
+          "resolutions": [
+            {
+              "alias": "space.field.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "50px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "50px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.height",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "padding-inline",
+          "resolutions": [
+            {
+              "alias": "space.field.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.padding-inline",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "font-size",
+          "resolutions": [
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.font-size",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "invalid-border",
+          "resolutions": [
+            {
+              "alias": "color.red.700",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "oklch(0.505 0.213 27.518)",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/semantic/kamod/light.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.red.800",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "oklch(0.444 0.177 26.899)",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/semantic/kamod/dark.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.watson.red",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "#ff0f00",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/semantic/watson/light.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.watson.red",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "#ff0f00",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/semantic/watson/dark.json",
+              "status": "defined"
+            }
+          ],
+          "token": "color.error.fill",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "cssStates": [
+        "hover",
+        "focus-visible",
+        "disabled",
+        "aria-invalid"
+      ],
+      "designNames": [
+        "size",
+        "label",
+        "error"
+      ],
+      "domAttributes": [
+        "data-slot",
+        "data-disabled"
+      ],
+      "id": "kamod.input",
+      "internalFlags": [],
+      "parts": [
+        {
+          "dataSlot": "input",
+          "element": "input",
+          "export": "Input",
+          "id": "kamod.input",
+          "parents": []
+        }
+      ],
+      "publicProps": [
+        "size",
+        "class",
+        "disabled"
+      ],
+      "recipe": {
+        "export": "input",
+        "file": "packages/core/src/components/input/Input.tsx"
+      },
+      "relations": [
+        {
+          "from": "instance.label",
+          "id": "label",
+          "ids": "instance",
+          "kind": "label-for",
+          "to": "kamod.input"
+        },
+        {
+          "from": "kamod.input",
+          "id": "error",
+          "ids": "instance",
+          "kind": "aria-describedby",
+          "to": "instance.error",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "semantics": [
+        {
+          "id": "size-md",
+          "summary": "Die reguläre Größe heißt md. Default und die übrigen Größen liefert das Rezept, nicht dieser Vertrag."
+        },
+        {
+          "id": "instance-ids",
+          "summary": "Label, Input und Fehlertext hängen über for/id und aria-describedby zusammen. Die konkreten IDs setzt die Instanz."
+        }
+      ],
+      "states": [
+        {
+          "css": "focus-visible",
+          "id": "focus-visible",
+          "kind": "css"
+        },
+        {
+          "css": "disabled",
+          "id": "disabled",
+          "kind": "css"
+        },
+        {
+          "attribute": "aria-invalid",
+          "id": "invalid",
+          "kind": "attribute"
+        }
+      ],
+      "variants": [
+        {
+          "default": "md",
+          "name": "size",
+          "source": "api",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        }
+      ]
+    },
+    {
+      "accessibility": [],
+      "api": {
+        "export": "Badge",
+        "package": "@kamod-ch/ui",
+        "specifier": "@kamod-ch/ui/badge",
+        "subpath": "./badge"
+      },
+      "apiEnforced": true,
+      "bindings": [
+        {
+          "property": "padding-inline",
+          "resolutions": [
+            {
+              "alias": "space.badge.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.badge.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.badge.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-inline",
+              "cssValue": "8px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.badge.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-inline",
+              "cssValue": "8px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "badge.padding-inline",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "padding-block",
+          "resolutions": [
+            {
+              "alias": "space.badge.padding-block",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-block",
+              "cssValue": "0.125rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.badge.padding-block",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-block",
+              "cssValue": "0.125rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.badge.padding-block-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-block",
+              "cssValue": "6px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.badge.padding-block-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-padding-block",
+              "cssValue": "6px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "badge.padding-block",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "font-size",
+          "resolutions": [
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.badge-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-font-size",
+              "cssValue": "12px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.badge-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-font-size",
+              "cssValue": "12px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "badge.font-size",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "radius",
+          "resolutions": [
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--badge-radius",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--badge-radius",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "badge.radius"
+        },
+        {
+          "property": "font-weight",
+          "resolutions": [
+            {
+              "alias": "font.weight.medium",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-font-weight",
+              "cssValue": "500",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.medium",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--badge-font-weight",
+              "cssValue": "500",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.extrabold",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-font-weight",
+              "cssValue": "800",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.extrabold",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-font-weight",
+              "cssValue": "800",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "badge.font-weight"
+        },
+        {
+          "property": "secondary-background",
+          "resolutions": [
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--badge-secondary-background",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--badge-secondary-background",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": "color.black",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-secondary-background",
+              "cssValue": "#000000",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.black",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-secondary-background",
+              "cssValue": "#000000",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "badge.secondary-background",
+          "when": {
+            "variant": "secondary"
+          }
+        },
+        {
+          "property": "secondary-foreground",
+          "resolutions": [
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--badge-secondary-foreground",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--badge-secondary-foreground",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": "color.white",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-secondary-foreground",
+              "cssValue": "#ffffff",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.white",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--badge-secondary-foreground",
+              "cssValue": "#ffffff",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "badge.secondary-foreground",
+          "when": {
+            "variant": "secondary"
+          }
+        }
+      ],
+      "cssStates": [
+        "hover",
+        "focus-visible",
+        "aria-invalid"
+      ],
+      "designNames": [
+        "variant",
+        "size",
+        "href",
+        "asChild",
+        "isLink"
+      ],
+      "domAttributes": [
+        "data-slot",
+        "data-variant"
+      ],
+      "id": "kamod.badge",
+      "internalFlags": [
+        "isLink"
+      ],
+      "parts": [
+        {
+          "dataSlot": "badge",
+          "element": "span",
+          "elementWhen": [
+            {
+              "element": "a",
+              "when": "href"
+            },
+            {
+              "element": "slot",
+              "when": "asChild"
+            }
+          ],
+          "export": "Badge",
+          "id": "kamod.badge",
+          "parents": []
+        }
+      ],
+      "publicProps": [
+        "variant",
+        "size",
+        "asChild",
+        "href",
+        "class"
+      ],
+      "recipe": {
+        "export": "badge",
+        "file": "packages/core/src/components/badge/Badge.tsx"
+      },
+      "relations": [],
+      "semantics": [
+        {
+          "id": "href",
+          "summary": "Ein gesetztes href rendert einen Anker. Das Rezept setzt dabei intern isLink. isLink ist keine öffentliche Prop."
+        },
+        {
+          "id": "aschild-anchor",
+          "summary": "asChild mit einem Anker-Kind setzt isLink. Ein anderes Kind bleibt ohne Link-Semantik."
+        },
+        {
+          "id": "variant-link",
+          "summary": "variant link ist die Link-Darstellung und hängt nicht an href."
+        }
+      ],
+      "states": [
+        {
+          "css": "hover",
+          "id": "hover",
+          "kind": "css"
+        },
+        {
+          "css": "focus-visible",
+          "id": "focus-visible",
+          "kind": "css"
+        },
+        {
+          "attribute": "aria-invalid",
+          "id": "invalid",
+          "kind": "attribute"
+        }
+      ],
+      "variants": [
+        {
+          "default": "default",
+          "name": "variant",
+          "source": "api",
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "destructive",
+            "outline",
+            "ghost",
+            "link",
+            "info",
+            "success",
+            "warning",
+            "error"
+          ]
+        },
+        {
+          "default": "md",
+          "name": "size",
+          "source": "api",
+          "values": [
+            "xxs",
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        }
+      ]
+    },
+    {
+      "accessibility": [],
+      "api": {
+        "export": "Card",
+        "package": "@kamod-ch/ui",
+        "specifier": "@kamod-ch/ui/card",
+        "subpath": "./card"
+      },
+      "apiEnforced": false,
+      "bindings": [
+        {
+          "part": "kamod.card",
+          "property": "gap",
+          "resolutions": [
+            {
+              "alias": "space.card.gap",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-gap",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.gap",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-gap",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.gap",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-gap",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.gap",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-gap",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.gap",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "part": "kamod.card",
+          "property": "padding",
+          "resolutions": [
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.padding",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "part": "kamod.card.header",
+          "property": "padding",
+          "resolutions": [
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.padding",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "part": "kamod.card.content",
+          "property": "padding",
+          "resolutions": [
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.padding",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "part": "kamod.card.footer",
+          "property": "padding",
+          "resolutions": [
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.card.padding",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-padding",
+              "cssValue": "1.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.padding",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "part": "kamod.card.title",
+          "property": "title-size",
+          "resolutions": [
+            {
+              "alias": "font.size.xl",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-title-size",
+              "cssValue": "1.25rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.xl",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-title-size",
+              "cssValue": "1.25rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.xl",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-title-size",
+              "cssValue": "1.25rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.xl",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-title-size",
+              "cssValue": "1.25rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.title-size",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "part": "kamod.card.title",
+          "property": "title-weight",
+          "resolutions": [
+            {
+              "alias": "font.weight.semibold",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-title-weight",
+              "cssValue": "600",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.semibold",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-title-weight",
+              "cssValue": "600",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.black",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-title-weight",
+              "cssValue": "900",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.weight.black",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-title-weight",
+              "cssValue": "900",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.title-weight"
+        },
+        {
+          "part": "kamod.card.title",
+          "property": "title-line-height",
+          "resolutions": [
+            {
+              "alias": "font.line-height.title",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-title-line-height",
+              "cssValue": "1.375",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.line-height.title",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-title-line-height",
+              "cssValue": "1.375",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.line-height.title",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-title-line-height",
+              "cssValue": "1.375",
+              "extension": null,
+              "inheritedFrom": {
+                "brand": "kamod",
+                "mode": "light",
+                "selector": "[data-theme-scope]"
+              },
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "inherited"
+            },
+            {
+              "alias": "font.line-height.title",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-title-line-height",
+              "cssValue": "1.375",
+              "extension": null,
+              "inheritedFrom": {
+                "brand": "kamod",
+                "mode": "dark",
+                "selector": ".dark"
+              },
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "inherited"
+            }
+          ],
+          "token": "card.title-line-height"
+        },
+        {
+          "part": "kamod.card.description",
+          "property": "description-size",
+          "resolutions": [
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-description-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--card-description-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-description-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-description-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.description-size",
+          "when": {
+            "size": "default"
+          }
+        },
+        {
+          "part": "kamod.card.description",
+          "property": "description-line-height",
+          "resolutions": [
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--card-description-line-height",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": null,
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--card-description-line-height",
+              "cssValue": null,
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": null,
+              "status": "notApplicable"
+            },
+            {
+              "alias": "font.line-height.card-description-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-description-line-height",
+              "cssValue": "24px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.line-height.card-description-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-description-line-height",
+              "cssValue": "24px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.description-line-height"
+        },
+        {
+          "part": "kamod.card.footer",
+          "property": "footer-background",
+          "resolutions": [
+            {
+              "alias": "color.muted.fill",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--card-footer-background",
+              "cssValue": null,
+              "extension": {
+                "com.kamod.color-alpha": 0.5
+              },
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.muted.fill",
+              "brand": "kamod",
+              "cssEmitted": false,
+              "cssName": "--card-footer-background",
+              "cssValue": null,
+              "extension": {
+                "com.kamod.color-alpha": 0.5
+              },
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": null,
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-footer-background",
+              "cssValue": "transparent",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": null,
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--card-footer-background",
+              "cssValue": "transparent",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "card.footer-background"
+        }
+      ],
+      "cssStates": [],
+      "designNames": [
+        "size"
+      ],
+      "domAttributes": [
+        "data-slot",
+        "data-size"
+      ],
+      "id": "kamod.card",
+      "internalFlags": [],
+      "parts": [
+        {
+          "dataSlot": "card",
+          "element": "div",
+          "export": "Card",
+          "id": "kamod.card",
+          "parents": []
+        },
+        {
+          "dataSlot": "card-header",
+          "element": "div",
+          "export": "CardHeader",
+          "id": "kamod.card.header",
+          "parents": [
+            "kamod.card"
+          ]
+        },
+        {
+          "dataSlot": "card-title",
+          "element": "div",
+          "export": "CardTitle",
+          "id": "kamod.card.title",
+          "parents": [
+            "kamod.card.header"
+          ]
+        },
+        {
+          "dataSlot": "card-description",
+          "element": "div",
+          "export": "CardDescription",
+          "id": "kamod.card.description",
+          "parents": [
+            "kamod.card.header"
+          ]
+        },
+        {
+          "dataSlot": "card-content",
+          "element": "div",
+          "export": "CardContent",
+          "id": "kamod.card.content",
+          "parents": [
+            "kamod.card"
+          ]
+        },
+        {
+          "dataSlot": "card-footer",
+          "element": "div",
+          "export": "CardFooter",
+          "id": "kamod.card.footer",
+          "parents": [
+            "kamod.card"
+          ]
+        },
+        {
+          "dataSlot": "card-action",
+          "element": "div",
+          "export": "CardAction",
+          "id": "kamod.card.action",
+          "parents": [
+            "kamod.card.header"
+          ]
+        }
+      ],
+      "publicProps": [
+        "size",
+        "class"
+      ],
+      "recipe": {
+        "export": "card",
+        "file": "packages/core/src/components/card/Card.tsx"
+      },
+      "relations": [],
+      "semantics": [
+        {
+          "id": "composition",
+          "summary": "Header, Title, Description, Content, Footer und Action sind die vorgesehene Struktur. Die öffentliche API erzwingt diese Verschachtelung nicht."
+        },
+        {
+          "id": "title-element",
+          "summary": "CardTitle rendert ein div, keine Überschrift. Die Überschriftenstufe kommt nicht aus der Komponente."
+        },
+        {
+          "id": "size-sm",
+          "summary": "size sm ersetzt Abstand, Innenabstand, Titelgröße und Beschreibungsgröße durch feste Utilities. Die Achse gehört zu Card."
+        }
+      ],
+      "states": [],
+      "variants": [
+        {
+          "default": "default",
+          "name": "size",
+          "source": "api",
+          "values": [
+            "default",
+            "sm"
+          ]
+        }
+      ]
+    },
+    {
+      "accessibility": [
+        {
+          "assertion": "accessible-name",
+          "id": "name",
+          "relation": "label"
+        },
+        {
+          "assertion": "described-by",
+          "id": "error-text",
+          "relation": "error",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "api": {
+        "export": "Textarea",
+        "package": "@kamod-ch/ui",
+        "specifier": "@kamod-ch/ui/textarea",
+        "subpath": "./textarea"
+      },
+      "apiEnforced": true,
+      "bindings": [
+        {
+          "property": "height",
+          "resolutions": [
+            {
+              "alias": "space.field.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "2rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "50px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.height-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-height",
+              "cssValue": "50px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.height",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "padding-inline",
+          "resolutions": [
+            {
+              "alias": "space.field.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "0.75rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "space.field.padding-inline-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-padding-inline",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.padding-inline",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "font-size",
+          "resolutions": [
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.sm",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "0.875rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "font.size.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-font-size",
+              "cssValue": "16px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.font-size",
+          "when": {
+            "size": "md"
+          }
+        },
+        {
+          "property": "radius",
+          "resolutions": [
+            {
+              "alias": "measure.field-kamod",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "0.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.field-kamod",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "0.5rem",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/kamod.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            },
+            {
+              "alias": "measure.control-watson",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--field-radius",
+              "cssValue": "4px",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/components/watson.json",
+              "status": "defined"
+            }
+          ],
+          "token": "field.radius"
+        },
+        {
+          "property": "invalid-border",
+          "resolutions": [
+            {
+              "alias": "color.red.700",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "oklch(0.505 0.213 27.518)",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/semantic/kamod/light.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.red.800",
+              "brand": "kamod",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "oklch(0.444 0.177 26.899)",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/semantic/kamod/dark.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.watson.red",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "#ff0f00",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "light",
+              "source": "packages/themes/tokens/semantic/watson/light.json",
+              "status": "defined"
+            },
+            {
+              "alias": "color.watson.red",
+              "brand": "watson",
+              "cssEmitted": true,
+              "cssName": "--error",
+              "cssValue": "#ff0f00",
+              "extension": null,
+              "inheritedFrom": null,
+              "mode": "dark",
+              "source": "packages/themes/tokens/semantic/watson/dark.json",
+              "status": "defined"
+            }
+          ],
+          "token": "color.error.fill",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "cssStates": [
+        "focus-visible",
+        "disabled",
+        "aria-invalid"
+      ],
+      "designNames": [
+        "size",
+        "label",
+        "error"
+      ],
+      "domAttributes": [
+        "data-slot",
+        "data-disabled"
+      ],
+      "id": "kamod.textarea",
+      "internalFlags": [],
+      "parts": [
+        {
+          "dataSlot": "textarea",
+          "element": "textarea",
+          "export": "Textarea",
+          "id": "kamod.textarea",
+          "parents": []
+        }
+      ],
+      "publicProps": [
+        "size",
+        "class",
+        "disabled"
+      ],
+      "recipe": {
+        "export": "textarea",
+        "file": "packages/core/src/components/textarea/Textarea.tsx"
+      },
+      "relations": [
+        {
+          "from": "instance.label",
+          "id": "label",
+          "ids": "instance",
+          "kind": "label-for",
+          "to": "kamod.textarea"
+        },
+        {
+          "from": "kamod.textarea",
+          "id": "error",
+          "ids": "instance",
+          "kind": "aria-describedby",
+          "to": "instance.error",
+          "when": {
+            "state": "invalid"
+          }
+        }
+      ],
+      "semantics": [
+        {
+          "id": "size-md",
+          "summary": "Die reguläre Größe heißt md. Default und die übrigen Größen liefert das Rezept, nicht dieser Vertrag."
+        },
+        {
+          "id": "min-height",
+          "summary": "Bei size md setzt das Rezept field.height als min-height, damit ein mehrzeiliger Wert über die Feldhöhe hinauswachsen kann. size lg ersetzt diese Mindesthöhe durch min-h-24."
+        },
+        {
+          "id": "instance-ids",
+          "summary": "Label, Textarea und Fehlertext hängen über for/id und aria-describedby zusammen. Die Komponente erzeugt diese IDs nicht selbst. Die Instanz setzt sie."
+        }
+      ],
+      "states": [
+        {
+          "css": "focus-visible",
+          "id": "focus-visible",
+          "kind": "css"
+        },
+        {
+          "css": "disabled",
+          "id": "disabled",
+          "kind": "css"
+        },
+        {
+          "attribute": "aria-invalid",
+          "id": "invalid",
+          "kind": "attribute"
+        }
+      ],
+      "variants": [
+        {
+          "default": "md",
+          "name": "size",
+          "source": "api",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        }
+      ]
+    }
+  ],
+  "packages": {
+    "@kamod-ch/themes": "0.2.2",
+    "@kamod-ch/ui": "2.2.0"
+  },
+  "schemaVersion": 1,
+  "sourceHash": "535eb3c6df7648b750919bfc299e6512c8f985a57c2b3201737f9d4178eb312c"
+}

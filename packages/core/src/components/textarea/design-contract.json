@@ -1,0 +1,105 @@
+{
+  "$schema": "../../design/design-contract.schema.json",
+  "id": "kamod.textarea",
+  "recipe": {
+    "file": "packages/core/src/components/textarea/Textarea.tsx",
+    "export": "textarea"
+  },
+  "api": {
+    "package": "@kamod-ch/ui",
+    "subpath": "./textarea",
+    "export": "Textarea"
+  },
+  "parts": [
+    {
+      "id": "kamod.textarea",
+      "export": "Textarea",
+      "element": "textarea",
+      "parents": [],
+      "dataSlot": "textarea"
+    }
+  ],
+  "publicProps": ["size", "class", "disabled"],
+  "domAttributes": ["data-slot", "data-disabled"],
+  "cssStates": ["focus-visible", "disabled", "aria-invalid"],
+  "designNames": ["size", "label", "error"],
+  "variants": {
+    "source": "recipe",
+    "axes": ["size"]
+  },
+  "states": [
+    { "id": "focus-visible", "kind": "css", "css": "focus-visible" },
+    { "id": "disabled", "kind": "css", "css": "disabled" },
+    { "id": "invalid", "kind": "attribute", "attribute": "aria-invalid" }
+  ],
+  "bindings": [
+    {
+      "property": "height",
+      "token": "field.height",
+      "when": { "size": "md" }
+    },
+    {
+      "property": "padding-inline",
+      "token": "field.padding-inline",
+      "when": { "size": "md" }
+    },
+    {
+      "property": "font-size",
+      "token": "field.font-size",
+      "when": { "size": "md" }
+    },
+    {
+      "property": "radius",
+      "token": "field.radius"
+    },
+    {
+      "property": "invalid-border",
+      "token": "color.error.fill",
+      "when": { "state": "invalid" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "label",
+      "kind": "label-for",
+      "from": "instance.label",
+      "to": "kamod.textarea",
+      "ids": "instance"
+    },
+    {
+      "id": "error",
+      "kind": "aria-describedby",
+      "from": "kamod.textarea",
+      "to": "instance.error",
+      "ids": "instance",
+      "when": { "state": "invalid" }
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "name",
+      "assertion": "accessible-name",
+      "relation": "label"
+    },
+    {
+      "id": "error-text",
+      "assertion": "described-by",
+      "relation": "error",
+      "when": { "state": "invalid" }
+    }
+  ],
+  "semantics": [
+    {
+      "id": "size-md",
+      "summary": "Die reguläre Größe heißt md. Default und die übrigen Größen liefert das Rezept, nicht dieser Vertrag."
+    },
+    {
+      "id": "min-height",
+      "summary": "Bei size md setzt das Rezept field.height als min-height, damit ein mehrzeiliger Wert über die Feldhöhe hinauswachsen kann. size lg ersetzt diese Mindesthöhe durch min-h-24."
+    },
+    {
+      "id": "instance-ids",
+      "summary": "Label, Textarea und Fehlertext hängen über for/id und aria-describedby zusammen. Die Komponente erzeugt diese IDs nicht selbst. Die Instanz setzt sie."
+    }
+  ]
+}

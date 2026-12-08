@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kamod://design/instance.schema.json",
+  "title": "Kamod design instance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "id", "exportName", "root", "nodes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "exportName": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "root": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    }
+  },
+  "$defs": {
+    "prop": {
+      "type": ["string", "boolean", "number", "object"]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "component": { "type": "string" },
+        "parent": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "children": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+        },
+        "text": { "type": "string" },
+        "className": { "type": "string" },
+        "element": { "enum": ["p"] },
+        "props": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/prop" }
+        }
+      }
+    }
+  }
+}
