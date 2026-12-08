@@ -99,7 +99,10 @@ export const TreeItemContext = createContext<TreeItemContextValue | null>(null);
 
 export const useTreeItemContext = () => useContext(TreeItemContext);
 
-export type TreeProviderProps = Omit<HTMLAttributes<HTMLDivElement>, "class"> &
+export type TreeProviderProps = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "class" | "onSelectionChange"
+> &
   VariantProps<typeof treeVariants> & {
     class?: string;
     expandedIds?: readonly string[];

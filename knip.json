@@ -37,7 +37,6 @@
       "entry": [
         ".preactpress/config.ts",
         ".preactpress/theme/Layout.tsx",
-        "index.html",
         "src/main.tsx",
         "src/kitchen-sink/KitchenSinkPage.tsx",
         "src/kitchen-sink/KitchenSinkShowcase.tsx",
@@ -59,7 +58,7 @@
         "src/styles/themes.css",
         "src/styles/themes/*.css"
       ],
-      "ignoreDependencies": ["@preact/preset-vite", "@kamod-ch/signals"]
+      "ignoreDependencies": ["@preact/preset-vite", "@kamod-ch/signals", "preactpress"]
     },
     "packages/blocks": {
       "entry": [
