@@ -82,7 +82,7 @@
     "@typescript/typescript6": "^6.0.2",
     "knip": "^6.53.0",
     "lefthook": "^2.3.2",
-    "oxfmt": "^0.78.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.97.0",
     "preact": "^11.3.0",
     "syncpack": "^15.5.0",
