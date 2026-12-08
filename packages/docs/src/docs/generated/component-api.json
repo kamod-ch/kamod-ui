@@ -9,7 +9,7 @@
       "signalsVia": null,
       "size": {
         "min": 591045,
-        "gzip": 121480
+        "gzip": 121478
       },
       "peers": [
         "@kamod-ch/themes",
@@ -22501,7 +22501,7 @@
       "signalsVia": null,
       "size": {
         "min": 36872,
-        "gzip": 8079
+        "gzip": 8078
       },
       "peers": [
         "@preact/signals"
