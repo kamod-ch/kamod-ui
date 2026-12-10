@@ -19,6 +19,22 @@ export type KamodOpenUIRendererProps = {
   library?: Library | KamodOpenUILibrary;
   isStreaming?: boolean;
   onAction?: (action: KamodOpenUIAction | ActionEvent, event: ActionEvent) => void;
+  /**
+   * Fires after the browser accepts a real form submit.
+   * `formState` is keyed by the form name. Each field is `{ value, componentType }`.
+   * `componentType` stays the control name until the field is edited, then it is `undefined`.
+   *
+   * ```ts
+   * onSubmit={({ formName, formState }) => {
+   *   // formName === "contact"
+   *   // formState === {
+   *   //   contact: {
+   *   //     email: { value: "ada@example.com", componentType: undefined },
+   *   //   },
+   *   // }
+   * }}
+   * ```
+   */
   onSubmit?: (submission: {
     formName?: string;
     formState?: Record<string, unknown>;
@@ -33,7 +49,7 @@ export type KamodOpenUIRendererProps = {
 };
 
 function normalizeHostAction(event: ActionEvent): KamodOpenUIAction | null {
-  if (event.type === "submit" || event.type === BuiltinActionType.ContinueConversation) {
+  if (event.type === "submit") {
     return {
       type: "submit",
       name: event.formName ?? event.type,
@@ -70,7 +86,9 @@ export function KamodOpenUIRenderer({
   fallback = <p class="text-muted-foreground text-sm">Unable to render this interface.</p>,
   navigation,
 }: KamodOpenUIRendererProps) {
-  const [hasFatalError, setHasFatalError] = useState(false);
+  // `undefined` means the current document is showable. A string or null is the
+  // exact response that failed, so a later correction mounts the tree again.
+  const [failedContent, setFailedContent] = useState<string | null | undefined>(undefined);
   const navPolicy: NavigationPolicy =
     navigation ??
     ("navigation" in library
@@ -87,14 +105,14 @@ export function KamodOpenUIRenderer({
           error.code === "parse-exception" ||
           error.code === "render-error",
       );
-      if (critical && errorMode === "fallback") {
-        setHasFatalError(true);
-      }
       if (critical && errorMode === "throw") {
         throw new Error(errors.map((error) => error.message).join("; "));
       }
+      if (errorMode !== "fallback") return;
+      const next = critical ? content : undefined;
+      setFailedContent((current) => (Object.is(current, next) ? current : next));
     },
-    [errorMode, onError],
+    [content, errorMode, onError],
   );
 
   const handleAction = useCallback(
@@ -118,7 +136,7 @@ export function KamodOpenUIRenderer({
         return;
       }
 
-      if (event.type === "submit" || normalized?.type === "submit") {
+      if (event.type === "submit") {
         onSubmit?.({
           formName: event.formName,
           formState: event.formState,
@@ -135,21 +153,24 @@ export function KamodOpenUIRenderer({
     [navPolicy, onAction, onError, onSubmit],
   );
 
-  if (hasFatalError && errorMode === "fallback") {
-    return <>{fallback}</>;
-  }
+  const showFallback =
+    errorMode === "fallback" && failedContent !== undefined && failedContent === content;
 
   return (
     <div data-slot="kamod-openui-renderer">
-      <Renderer
-        response={content}
-        library={library}
-        isStreaming={isStreaming}
-        onAction={handleAction}
-        onStateUpdate={onStateUpdate}
-        initialState={initialState}
-        onError={handleError}
-      />
+      {showFallback ? (
+        fallback
+      ) : (
+        <Renderer
+          response={content}
+          library={library}
+          isStreaming={isStreaming}
+          onAction={handleAction}
+          onStateUpdate={onStateUpdate}
+          initialState={initialState}
+          onError={handleError}
+        />
+      )}
     </div>
   );
 }

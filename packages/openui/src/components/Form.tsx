@@ -13,6 +13,7 @@ import {
   useCreateFormValidation,
   useFormName,
   useFormValidation,
+  useGetFieldValue,
   useSetDefaultValue,
   useStateField,
   useTriggerAction,
@@ -29,6 +30,13 @@ import { alertComponent } from "./Alert";
 import { textComponent } from "./Text";
 
 const inputTypeSchema = z.enum(["text", "email", "password", "number"]).default("text");
+
+/** Value already stored for this field. Unlike `useStateField`, this does not fall back to the prop default. */
+function useStoredField(name: string): unknown {
+  const formName = useFormName();
+  const readField = useGetFieldValue();
+  return readField(formName, name);
+}
 
 export const inputComponent = defineComponent({
   name: "Input",
@@ -47,12 +55,13 @@ export const inputComponent = defineComponent({
   component: ({ props }) => {
     const formName = useFormName();
     const field = useStateField(props.name, props.defaultValue);
+    const storedValue = useStoredField(props.name);
     const validation = useFormValidation();
     useSetDefaultValue({
       formName,
       componentType: "Input",
       name: props.name,
-      existingValue: field.value,
+      existingValue: storedValue,
       defaultValue: typeof props.defaultValue === "string" ? props.defaultValue : "",
     });
     const error = validation?.getFieldError(props.name);
@@ -106,12 +115,13 @@ export const textareaComponent = defineComponent({
   component: ({ props }) => {
     const formName = useFormName();
     const field = useStateField(props.name, props.defaultValue);
+    const storedValue = useStoredField(props.name);
     const validation = useFormValidation();
     useSetDefaultValue({
       formName,
       componentType: "Textarea",
       name: props.name,
-      existingValue: field.value,
+      existingValue: storedValue,
       defaultValue: typeof props.defaultValue === "string" ? props.defaultValue : "",
     });
     const error = validation?.getFieldError(props.name);
@@ -167,12 +177,13 @@ export const selectComponent = defineComponent({
   component: ({ props }) => {
     const formName = useFormName();
     const field = useStateField(props.name, props.defaultValue);
+    const storedValue = useStoredField(props.name);
     const validation = useFormValidation();
     useSetDefaultValue({
       formName,
       componentType: "Select",
       name: props.name,
-      existingValue: field.value,
+      existingValue: storedValue,
       defaultValue: typeof props.defaultValue === "string" ? props.defaultValue : "",
     });
     const error = validation?.getFieldError(props.name);
@@ -230,11 +241,12 @@ export const checkboxComponent = defineComponent({
   component: ({ props }) => {
     const formName = useFormName();
     const field = useStateField(props.name, props.defaultChecked);
+    const storedValue = useStoredField(props.name);
     useSetDefaultValue({
       formName,
       componentType: "Checkbox",
       name: props.name,
-      existingValue: field.value,
+      existingValue: storedValue,
       defaultValue: Boolean(props.defaultChecked),
     });
     return (
@@ -267,23 +279,23 @@ export const switchComponent = defineComponent({
   component: ({ props }) => {
     const formName = useFormName();
     const field = useStateField(props.name, props.defaultChecked);
+    const storedValue = useStoredField(props.name);
     useSetDefaultValue({
       formName,
       componentType: "Switch",
       name: props.name,
-      existingValue: field.value,
+      existingValue: storedValue,
       defaultValue: Boolean(props.defaultChecked),
     });
     return (
       <Field description={props.description} disabled={props.disabled}>
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-sm font-medium">{props.label}</span>
-          <Switch
-            disabled={props.disabled}
-            checked={Boolean(field.value)}
-            onCheckedChange={(checked) => field.setValue(checked)}
-          />
-        </div>
+        <Switch
+          disabled={props.disabled}
+          checked={Boolean(field.value)}
+          onCheckedChange={(checked) => field.setValue(checked)}
+        >
+          {props.label}
+        </Switch>
       </Field>
     );
   },
@@ -327,22 +339,8 @@ export const submitButtonComponent = defineComponent({
   }),
   component: ({ props }) => {
     const formName = useFormName();
-    const triggerAction = useTriggerAction();
-    const validation = useFormValidation();
     return (
-      <Button
-        type="submit"
-        variant={props.variant}
-        disabled={props.disabled}
-        onClick={(event) => {
-          event.preventDefault();
-          if (validation && !validation.validateForm()) return;
-          triggerAction(props.label, formName, {
-            type: "submit",
-            params: { name: formName ?? "form" },
-          });
-        }}
-      >
+      <Button type="submit" form={formName} variant={props.variant} disabled={props.disabled}>
         {props.label}
       </Button>
     );
@@ -384,14 +382,29 @@ export const formComponent = defineComponent({
   }),
   component: ({ props, renderNode }) => {
     const validation = useCreateFormValidation();
+    const triggerAction = useTriggerAction();
     return (
       <FormNameContext.Provider value={props.name}>
         <form
           data-slot="openui-form"
+          id={props.name}
           name={props.name}
           class="flex flex-col gap-4"
           onSubmit={(event) => {
             event.preventDefault();
+            // validateForm() only sees fields registered with registerField and
+            // dropped with unregisterField. react-lang 1.3.0 does not register
+            // useStateField values, so that call would accept every submit.
+            // Constraint validation (required, email, disabled) runs before this event.
+            const submitter = "submitter" in event ? event.submitter : null;
+            const message =
+              submitter instanceof HTMLElement
+                ? submitter.textContent?.replace(/\s+/g, " ").trim() || props.name
+                : props.name;
+            triggerAction(message, props.name, {
+              type: "submit",
+              params: { name: props.name },
+            });
           }}
         >
           <FormValidationBridge value={validation}>

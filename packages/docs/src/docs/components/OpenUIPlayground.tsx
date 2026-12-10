@@ -19,6 +19,38 @@ type FixtureKey = keyof typeof FIXTURES;
 
 const STREAM_CHUNK_MS = 40;
 
+function formFieldNames(formState: Record<string, unknown> | undefined): string[] {
+  if (!formState) return [];
+  const names: string[] = [];
+  for (const entry of Object.values(formState)) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+    names.push(...Object.keys(entry));
+  }
+  return names;
+}
+
+/** Visible demo line. Event type, form name, and field names only. */
+function formatHostAction(action: { type?: string; name?: string }): string {
+  if (action.type === "event" && action.name) return `event ${action.name}`;
+  if (action.type === "submit" && action.name) return `submit ${action.name}`;
+  if (action.type === "navigate") return "navigate";
+  return action.type ?? "action";
+}
+
+function formatHostSubmit(
+  formName: string | undefined,
+  formState: Record<string, unknown> | undefined,
+): string {
+  const fields = formFieldNames(formState);
+  const name = formName ?? "form";
+  return fields.length > 0 ? `submit ${name} ${fields.join(" ")}` : `submit ${name}`;
+}
+
+function formatHostErrors(errors: readonly { code?: string }[]): string {
+  const codes = errors.flatMap((error) => (error.code ? [error.code] : []));
+  return codes.length > 0 ? `error ${codes.join(" ")}` : "error";
+}
+
 export const OpenUIPlayground = () => {
   const [fixtureKey, setFixtureKey] = useState<FixtureKey>("Status card");
   const [draftContent, setDraftContent] = useState<string>(FIXTURES["Status card"]);
@@ -134,13 +166,11 @@ export const OpenUIPlayground = () => {
             <KamodOpenUIRenderer
               content={renderContent}
               isStreaming={isStreaming}
-              onAction={(action) => appendLog(`action: ${JSON.stringify(action)}`)}
+              onAction={(action) => appendLog(formatHostAction(action))}
               onSubmit={({ formName, formState }) =>
-                appendLog(`submit: ${formName ?? "form"} ${JSON.stringify(formState ?? {})}`)
+                appendLog(formatHostSubmit(formName, formState))
               }
-              onError={(errors) =>
-                appendLog(`error: ${errors.map((error) => error.message).join("; ")}`)
-              }
+              onError={(errors) => appendLog(formatHostErrors(errors))}
             />
           </div>
         </div>

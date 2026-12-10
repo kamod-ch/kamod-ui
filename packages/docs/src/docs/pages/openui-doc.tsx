@@ -102,7 +102,7 @@ function renderSectionBody(sectionId: string): ComponentChildren {
       return (
         <div class="grid gap-4">
           <CodeBlock
-            code={`onAction={(action) => {\n  // Host-controlled execution\n}}\nonSubmit={({ formName, formState }) => {\n  // Validate and process form data\n}}`}
+            code={`onAction={(action) => {\n  // Host-controlled execution\n}}\nonSubmit={({ formName, formState }) => {\n  // formName === "contact"\n  // formState === {\n  //   contact: {\n  //     email: { value: "ada@example.com", componentType: undefined },\n  //   },\n  // }\n}}`}
             language="tsx"
             className="docs-tab-code"
           />

@@ -119,6 +119,21 @@ Models may only emit declarative actions (`event`, `submit`, `navigate`). The ho
 
 Form fields bind through OpenUI’s `useStateField` / form context APIs. Supported MVP controls: `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `SubmitButton`, wrapped by `Form` / `Field`.
 
+`SubmitButton` submits its named form through the browser. Required fields, `email` inputs, and disabled controls follow native constraint validation. The host still checks business rules in `onSubmit`.
+
+`formState` is keyed by the form name. Each field is `{ value, componentType }`. `componentType` is the control name until the field changes; after an edit it is `undefined`.
+
+```tsx
+onSubmit={({ formName, formState }) => {
+  // formName === "contact"
+  // formState === {
+  //   contact: {
+  //     email: { value: "ada@example.com", componentType: undefined },
+  //   },
+  // }
+}}
+```
+
 Rules:
 
 - no model-supplied regex or function validators

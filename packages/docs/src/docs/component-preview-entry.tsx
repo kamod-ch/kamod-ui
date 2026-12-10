@@ -20,6 +20,16 @@ const rawIndex = params.get("example") ?? "";
 const index = /^\d+$/.test(rawIndex) ? Number(rawIndex) : -1;
 
 async function loadPreview() {
+  if (slug === "openui-form") {
+    const { OpenUIFormCheck } = await import("./openui-form-check");
+    render(<OpenUIFormCheck />, root);
+    return;
+  }
+  if (slug === "openui-behavior") {
+    const { OpenUIBehaviorCheck } = await import("./openui-behavior-check");
+    render(<OpenUIBehaviorCheck />, root);
+    return;
+  }
   if (slug === "home-workspace" && index === 0) {
     document.documentElement.classList.add("home-workspace-document");
     const { WorkspaceDemo } = await import("../home/WorkspaceDemo");
