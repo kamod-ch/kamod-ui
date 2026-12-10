@@ -32,3 +32,27 @@ note = Text("You can change these preferences anytime.", "muted")`;
 export const SIMPLE_CARD_LANG = `root = Card([heading, text], "Hello", "A simple card")
 heading = Heading("Welcome", "2")
 text = Text("Generated with @kamod-ch/openui.")`;
+
+/** Fixtures a prompt may quote. Each one is valid only for its own root and components. */
+export const PROMPT_EXAMPLES = [
+  {
+    lang: STATUS_CARD_LANG,
+    root: "Stack",
+    components: ["Stack", "Card", "Badge", "Heading", "Text", "Progress", "Inline", "Button"],
+  },
+  {
+    lang: CONTACT_FORM_LANG,
+    root: "Form",
+    components: ["Form", "Input", "Textarea", "Checkbox", "SubmitButton"],
+  },
+  {
+    lang: SETTINGS_UI_LANG,
+    root: "Tabs",
+    components: ["Tabs", "Alert", "Switch", "Button", "Text"],
+  },
+  {
+    lang: SIMPLE_CARD_LANG,
+    root: "Card",
+    components: ["Card", "Heading", "Text"],
+  },
+] as const;

@@ -1,5 +1,6 @@
 import type { Library } from "@openuidev/react-lang";
-import { kamodOpenUILibrary } from "../library/createLibrary";
+import { PROMPT_EXAMPLES } from "../examples/fixtures.js";
+import { kamodOpenUILibrary } from "../library/createLibrary.js";
 
 export type CreateKamodOpenUISystemPromptOptions = {
   library?: Library;
@@ -14,39 +15,51 @@ Only use registered components. Do not invent components, HTML tags, CSS classes
 Prefer simple structures over complex nesting.
 Actions must stay declarative (event/submit/navigate). Never emit executable code.`;
 
-const DEFAULT_EXAMPLES = [
-  `root = Stack([card], "md")
-card = Card([badge, text, progress, btn], "Status")
-badge = Badge("Healthy", "success")
-text = Text("All systems operational.")
-progress = Progress(80)
-btn = Button("Refresh", "default", "md", false, { type: "event", name: "refresh" })`,
-  `root = Form("contact", [email, message, consent, submit])
-email = Input("email", "Email", "email")
-message = Textarea("message", "Message")
-consent = Checkbox("consent", "I agree to be contacted")
-submit = SubmitButton("Send")`,
+const SHARED_RULES = [
+  "Do not use free-form className, style, or arbitrary CSS.",
+  "Prefer relative navigate targets; external URLs may be blocked.",
 ];
+
+function examplesFor(library: Library): string[] | undefined {
+  const names = new Set(Object.keys(library.components));
+  const root = library.root;
+  if (!root) return undefined;
+  const examples = PROMPT_EXAMPLES.filter(
+    (example) => example.root === root && example.components.every((name) => names.has(name)),
+  ).map((example) => example.lang);
+  return examples.length > 0 ? examples : undefined;
+}
+
+function rulesFor(additional?: string[]): string[] {
+  const rules: string[] = [];
+  const seen = new Set<string>();
+  for (const rule of [...SHARED_RULES, ...(additional ?? [])]) {
+    const text = rule.trim();
+    if (!text || seen.has(text)) continue;
+    seen.add(text);
+    rules.push(text);
+  }
+  return rules;
+}
 
 /**
  * Build a system prompt from a Kamod OpenUI library.
  * Delegates to `library.prompt()` from `@openuidev/react-lang`.
+ *
+ * Groups and examples come from that library: an example is included only when
+ * its root is the library root and every component it uses is registered.
+ * `includeExamples: false` omits them. `preamble` and `additionalInstructions`
+ * are preserved; identical rules are listed once.
  */
 export function createKamodOpenUISystemPrompt(
   options: CreateKamodOpenUISystemPromptOptions = {},
 ): string {
   const library = options.library ?? kamodOpenUILibrary;
+  const examples = options.includeExamples === false ? undefined : examplesFor(library);
   return library.prompt({
     preamble: options.preamble ?? DEFAULT_PREAMBLE,
-    additionalRules: [
-      "Do not invent unknown components.",
-      "Do not emit Markdown code blocks.",
-      "Do not use free-form className, style, or arbitrary CSS.",
-      "Prefer relative navigate targets; external URLs may be blocked.",
-      "Keep forms simple: named fields, required flags, and SubmitButton.",
-      ...(options.additionalInstructions ?? []),
-    ],
-    examples: options.includeExamples === false ? undefined : DEFAULT_EXAMPLES,
+    additionalRules: rulesFor(options.additionalInstructions),
+    examples,
     toolCalls: false,
     bindings: true,
   });

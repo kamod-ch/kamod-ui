@@ -1,4 +1,9 @@
-import { createLibrary, type DefinedComponent, type Library } from "@openuidev/react-lang";
+import {
+  type ComponentGroup,
+  createLibrary,
+  type DefinedComponent,
+  type Library,
+} from "@openuidev/react-lang";
 import {
   accordionComponent,
   alertComponent,
@@ -84,12 +89,61 @@ const ALL_COMPONENTS: Record<KamodOpenUIComponentKey, DefinedComponent<any>> = {
 };
 
 export type KamodOpenUIConfig = {
+  /**
+   * `false` leaves a component out. `true` and omitted both register it.
+   * The default library stays unchanged.
+   */
   components?: Partial<Record<KamodOpenUIComponentKey, boolean>>;
   security?: KamodOpenUISecurityPolicy;
   navigation?: NavigationPolicy;
   root?: string;
   extend?: DefinedComponent<any>[];
 };
+
+const COMPONENT_GROUPS: {
+  name: string;
+  components: KamodOpenUIComponentKey[];
+  note?: (present: ReadonlySet<string>) => string | undefined;
+}[] = [
+  {
+    name: "Layout",
+    components: ["stack", "inline", "grid", "card"],
+    note: (present) =>
+      present.has("Stack")
+        ? "Prefer Stack for vertical sections. Avoid deep nesting beyond a few levels."
+        : undefined,
+  },
+  {
+    name: "Content",
+    components: ["heading", "text", "divider"],
+  },
+  {
+    name: "Feedback",
+    components: ["alert", "badge", "progress", "skeleton"],
+  },
+  {
+    name: "Actions",
+    components: ["button", "link", "tabs", "accordion"],
+  },
+  {
+    name: "Forms",
+    components: [
+      "form",
+      "field",
+      "input",
+      "textarea",
+      "select",
+      "checkbox",
+      "switch",
+      "submitButton",
+    ],
+    note: (present) => {
+      if (!present.has("Form")) return undefined;
+      const submit = present.has("SubmitButton") ? " and a SubmitButton" : "";
+      return `Use Form with named fields${submit}. No custom validators or regex.`;
+    },
+  },
+];
 
 export type KamodOpenUILibrary = Library & {
   security: ResolvedSecurityPolicy;
@@ -98,57 +152,75 @@ export type KamodOpenUILibrary = Library & {
 
 function selectComponents(config: KamodOpenUIConfig = {}): DefinedComponent<any>[] {
   const flags = config.components;
-  const selected = (Object.keys(ALL_COMPONENTS) as KamodOpenUIComponentKey[])
+  return (Object.keys(ALL_COMPONENTS) as KamodOpenUIComponentKey[])
     .filter((key) => flags?.[key] !== false)
     .map((key) => ALL_COMPONENTS[key]);
+}
 
-  if (config.extend?.length) {
-    return [...selected, ...config.extend];
+function assertExtendNames(
+  selected: DefinedComponent<any>[],
+  extended: DefinedComponent<any>[],
+): void {
+  const registered = new Set(selected.map((component) => component.name));
+  const seen = new Set<string>();
+  for (const component of extended) {
+    if (registered.has(component.name)) {
+      throw new Error(
+        `extend component "${component.name}" collides with a registered component of the same name. Disable that component or rename the extension.`,
+      );
+    }
+    if (seen.has(component.name)) {
+      throw new Error(
+        `extend contains more than one component named "${component.name}". Component names must be unique.`,
+      );
+    }
+    seen.add(component.name);
   }
-  return selected;
+}
+
+function assertRoot(root: string, names: string[], usedDefault: boolean): void {
+  if (names.includes(root)) return;
+  const available = names.length > 0 ? names.join(", ") : "(none)";
+  const hint = usedDefault
+    ? ' The default root is "Stack". Pass root as one of the available components.'
+    : "";
+  throw new Error(
+    `Invalid root "${root}". Pick a registered component as root. Available components: ${available}.${hint}`,
+  );
+}
+
+function groupsFor(names: ReadonlySet<string>): ComponentGroup[] {
+  const groups: ComponentGroup[] = [];
+  for (const definition of COMPONENT_GROUPS) {
+    const components = definition.components
+      .map((key) => ALL_COMPONENTS[key].name)
+      .filter((name) => names.has(name));
+    if (components.length === 0) continue;
+    const note = definition.note?.(new Set(components));
+    groups.push({
+      name: definition.name,
+      components,
+      ...(note ? { notes: [note] } : {}),
+    });
+  }
+  return groups;
 }
 
 /**
  * Create a Kamod OpenUI library. Does not mutate the default library.
  */
 export function createKamodOpenUILibrary(config: KamodOpenUIConfig = {}): KamodOpenUILibrary {
-  const components = selectComponents(config);
+  const selected = selectComponents(config);
+  const extended = config.extend ?? [];
+  assertExtendNames(selected, extended);
+  const components = extended.length > 0 ? [...selected, ...extended] : selected;
+  const names = components.map((component) => component.name);
+  const root = config.root ?? "Stack";
+  assertRoot(root, names, config.root === undefined);
   const library = createLibrary({
     components,
-    root: config.root ?? "Stack",
-    componentGroups: [
-      {
-        name: "Layout",
-        components: ["Stack", "Inline", "Grid", "Card"],
-        notes: ["Prefer Stack for vertical sections. Avoid deep nesting beyond a few levels."],
-      },
-      {
-        name: "Content",
-        components: ["Heading", "Text", "Divider"],
-      },
-      {
-        name: "Feedback",
-        components: ["Alert", "Badge", "Progress", "Skeleton"],
-      },
-      {
-        name: "Actions",
-        components: ["Button", "Link", "Tabs", "Accordion"],
-      },
-      {
-        name: "Forms",
-        components: [
-          "Form",
-          "Field",
-          "Input",
-          "Textarea",
-          "Select",
-          "Checkbox",
-          "Switch",
-          "SubmitButton",
-        ],
-        notes: ["Use Form with named fields and a SubmitButton. No custom validators or regex."],
-      },
-    ],
+    root,
+    componentGroups: groupsFor(new Set(names)),
   }) as KamodOpenUILibrary;
 
   library.security = resolveSecurityPolicy(config.security);

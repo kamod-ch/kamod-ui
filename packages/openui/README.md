@@ -80,6 +80,8 @@ const systemPrompt = createKamodOpenUISystemPrompt({
 
 A static default prompt is also exported as `kamodOpenUISystemPrompt`.
 
+Groups, rules, and examples follow the library you pass. An example is included only when its root is that library's root and every component it uses is registered. Basic therefore has no form example, and the forms preset has no progress example. `includeExamples: false` omits examples. `preamble` replaces the introduction. `additionalInstructions` are appended, and an identical rule is listed once.
+
 ## Actions
 
 Models may only emit declarative actions (`event`, `submit`, `navigate`). The host decides what runs:
@@ -175,7 +177,7 @@ const library = createKamodOpenUILibrary({
 });
 ```
 
-`extend` is typed and does not mutate `kamodOpenUILibrary`.
+`extend` is typed and does not mutate `kamodOpenUILibrary`. An unknown root throws with the available component names. An `extend` name that matches a registered component, or another extension, throws and leaves the default library unchanged. `components` treats `false` as disabled; omitted and `true` stay enabled.
 
 ## Security model
 

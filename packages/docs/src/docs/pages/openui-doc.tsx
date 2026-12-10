@@ -205,7 +205,7 @@ export const openuiDocPage: DocPageModule = {
     {
       id: "system-prompts",
       title: "System Prompts",
-      text: "Generate a system prompt from kamodOpenUILibrary so the model knows which components and rules apply.",
+      text: "Generate a system prompt from the library you pass. Groups, rules, and examples follow its registered components and root. includeExamples: false omits the examples.",
     },
     {
       id: "api-reference",
