@@ -1,15 +1,22 @@
 import {
   type ActionEvent,
   BuiltinActionType,
+  createStreamingParser,
   type Library,
   type OpenUIError,
   Renderer,
 } from "@openuidev/react-lang";
 import type { ComponentChildren } from "preact";
-import { useCallback, useState } from "preact/hooks";
+import { useCallback, useEffect, useMemo, useState } from "preact/hooks";
 import { type KamodOpenUILibrary, kamodOpenUILibrary } from "../library/createLibrary.js";
 import type { KamodOpenUIAction } from "../security/action.js";
-import { type NavigationPolicy, validateNavigationTarget } from "../security/navigation.js";
+import { KamodOpenUIHostContext } from "../security/host.js";
+import { measureResolvedTree, resolveSecurityPolicy } from "../security/limits.js";
+import {
+  type NavigationPolicy,
+  resolveNavigationBase,
+  validateNavigationTarget,
+} from "../security/navigation.js";
 
 export type ErrorMode = "fallback" | "partial" | "throw";
 
@@ -48,6 +55,24 @@ export type KamodOpenUIRendererProps = {
   navigation?: NavigationPolicy;
 };
 
+function limitFeedback(measurement: ReturnType<typeof measureResolvedTree>): OpenUIError | null {
+  const violation = measurement.violation;
+  if (!violation) return null;
+  const detail =
+    violation.code === "max_depth"
+      ? `max_depth ${violation.depth}/${violation.limit}`
+      : violation.code === "max_children"
+        ? `max_children ${violation.count}/${violation.limit}`
+        : `max_nodes ${violation.count}/${violation.limit}`;
+  return {
+    source: "runtime",
+    code: "runtime-error",
+    component: measurement.component,
+    message: `Tree limit exceeded: ${detail}`,
+    hint: "Shrink the resolved component tree or raise the library security limits.",
+  };
+}
+
 function normalizeHostAction(event: ActionEvent): KamodOpenUIAction | null {
   if (event.type === "submit") {
     return {
@@ -71,7 +96,15 @@ function normalizeHostAction(event: ActionEvent): KamodOpenUIAction | null {
 
 /**
  * Thin Kamod wrapper around the official OpenUI Renderer.
- * Applies navigation policy, error fallback, and host action normalization.
+ * Applies library tree limits, one navigation decision for links and actions,
+ * error fallback, and host action normalization.
+ *
+ * `library.security` is the limit source. The `navigation` prop replaces
+ * `library.navigation` for this instance; omitted, the library policy is used.
+ *
+ * The upstream renderer only publishes its parse result after commit, so the
+ * limit gate parses once with `createStreamingParser` before mount. On the
+ * tabs fixture that `set` is about 0.06 ms after the parser exists.
  */
 export function KamodOpenUIRenderer({
   content,
@@ -89,11 +122,33 @@ export function KamodOpenUIRenderer({
   // `undefined` means the current document is showable. A string or null is the
   // exact response that failed, so a later correction mounts the tree again.
   const [failedContent, setFailedContent] = useState<string | null | undefined>(undefined);
+  const security =
+    "security" in library ? (library as KamodOpenUILibrary).security : resolveSecurityPolicy();
   const navPolicy: NavigationPolicy =
     navigation ??
     ("navigation" in library
       ? (library as KamodOpenUILibrary).navigation
       : { allowExternal: false });
+  const navigationBase = resolveNavigationBase();
+  // Same streaming parser the upstream renderer uses. A second pass is required
+  // because `onParseResult` runs after the tree has already been committed.
+  const parser = useMemo(
+    () => createStreamingParser(library.toJSONSchema(), library.root),
+    [library],
+  );
+  const parsed = useMemo(
+    () => (content == null ? null : parser.set(content, !isStreaming)),
+    [parser, content, isStreaming],
+  );
+  const limitError = useMemo(
+    () => (parsed?.root ? limitFeedback(measureResolvedTree(parsed.root, security)) : null),
+    [parsed, security],
+  );
+
+  useEffect(() => {
+    if (!limitError || errorMode === "throw") return;
+    onError?.([limitError]);
+  }, [errorMode, limitError, onError]);
 
   const handleError = useCallback(
     (errors: OpenUIError[]) => {
@@ -120,7 +175,7 @@ export function KamodOpenUIRenderer({
       const normalized = normalizeHostAction(event);
 
       if (normalized?.type === "navigate") {
-        const decision = validateNavigationTarget(normalized.target, navPolicy);
+        const decision = validateNavigationTarget(normalized.target, navPolicy, navigationBase);
         if (!decision.allowed) {
           onError?.([
             {
@@ -150,27 +205,38 @@ export function KamodOpenUIRenderer({
         onAction?.(event, event);
       }
     },
-    [navPolicy, onAction, onError, onSubmit],
+    [navPolicy, navigationBase, onAction, onError, onSubmit],
   );
+
+  if (limitError) {
+    if (errorMode === "throw") {
+      throw new Error(limitError.message);
+    }
+    return (
+      <div data-slot="kamod-openui-renderer">{errorMode === "fallback" ? fallback : null}</div>
+    );
+  }
 
   const showFallback =
     errorMode === "fallback" && failedContent !== undefined && failedContent === content;
 
   return (
-    <div data-slot="kamod-openui-renderer">
-      {showFallback ? (
-        fallback
-      ) : (
-        <Renderer
-          response={content}
-          library={library}
-          isStreaming={isStreaming}
-          onAction={handleAction}
-          onStateUpdate={onStateUpdate}
-          initialState={initialState}
-          onError={handleError}
-        />
-      )}
-    </div>
+    <KamodOpenUIHostContext.Provider value={{ navigation: navPolicy, base: navigationBase }}>
+      <div data-slot="kamod-openui-renderer">
+        {showFallback ? (
+          fallback
+        ) : (
+          <Renderer
+            response={content}
+            library={library}
+            isStreaming={isStreaming}
+            onAction={handleAction}
+            onStateUpdate={onStateUpdate}
+            initialState={initialState}
+            onError={handleError}
+          />
+        )}
+      </div>
+    </KamodOpenUIHostContext.Provider>
   );
 }

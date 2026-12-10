@@ -1,7 +1,9 @@
 import { Button } from "@kamod-ch/ui/button";
 import { defineComponent } from "@openuidev/react-lang";
+import { useContext } from "preact/hooks";
 import { z } from "zod";
 import { MAX_LABEL_LENGTH } from "../constants";
+import { KamodOpenUIHostContext } from "../security/host";
 import { validateNavigationTarget } from "../security/navigation";
 
 export const linkComponent = defineComponent({
@@ -13,7 +15,12 @@ export const linkComponent = defineComponent({
     href: z.string().min(1).max(200),
   }),
   component: ({ props }) => {
-    const decision = validateNavigationTarget(props.href);
+    const host = useContext(KamodOpenUIHostContext);
+    const decision = validateNavigationTarget(
+      props.href,
+      host?.navigation ?? { allowExternal: false },
+      host?.base,
+    );
     if (!decision.allowed) {
       return (
         <span class="text-muted-foreground text-sm" title={decision.reason}>

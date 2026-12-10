@@ -98,11 +98,14 @@ Models may only emit declarative actions (`event`, `submit`, `navigate`). The ho
 
 ### Navigation policy
 
-`navigate` / `open_url` defaults:
+`Link`, `navigate`, and `open_url` use one decision. The target is resolved with the URL API against the document origin. SSR and any environment without an `http:` or `https:` origin use `https://localhost`. The check uses the resolved protocol and origin, and it does not read `window`.
 
-- relative internal URLs allowed
-- external URLs blocked
-- `javascript:`, `data:`, `blob:` blocked
+- relative and same-origin targets are allowed; a relative target keeps the href the model wrote
+- other origins need `allowExternal`
+- a non-empty `allowedOrigins` list must contain the resolved origin
+- `javascript:`, `data:`, and `blob:` fail the protocol check
+
+A rejected target does not call `onAction`. An allowed `Link` stays a native link. An allowed action is still `{ type: "navigate", target }` with the decided href.
 
 ```tsx
 <KamodOpenUIRenderer
@@ -114,6 +117,8 @@ Models may only emit declarative actions (`event`, `submit`, `navigate`). The ho
   }}
 />
 ```
+
+The `navigation` prop replaces `library.navigation` for that renderer. Omit it to use the library policy. Tree limits always come from `library.security`.
 
 ## Forms
 
@@ -178,8 +183,14 @@ const library = createKamodOpenUILibrary({
 - Zod-validated props (no `z.any()`, no free `className` / `style`)
 - semantic tokens (`spacing`, `tone`, `alignment`, `width`) instead of arbitrary CSS
 - explicit child allow-lists per container
-- tree limits: depth 12, 50 children/node, 300 nodes (configurable)
+- tree limits on the resolved element tree: depth 12, 50 children per child list, 300 nodes (configurable on the library)
 - actions only via host callbacks
+
+The root element counts as one node at depth 1. A statement that appears twice counts twice. Unresolved names are not nodes, so an incomplete streaming fragment that is still inside the limits is rendered and is not a limit error. A materialized tree over a limit is a settled violation and is not rendered, including when streaming has already delivered that tree. Tabs and Accordion count as one node; their item objects do not. Each panel `content` array is its own child list, and those elements are one level deeper.
+
+`errorMode: "fallback"` shows the fallback. `"partial"` shows neither the tree nor that fallback. `"throw"` throws `Tree limit exceeded: ...`. `onError` receives a `runtime-error` with the limit name, the counts, and the component name. The raw OpenUI Lang source is not included.
+
+The upstream renderer publishes its parse result only after commit, so the gate parses with `createStreamingParser` before mount. On the tabs fixture that `set` is about 0.06 ms once the parser exists.
 
 ## SSR and streaming
 

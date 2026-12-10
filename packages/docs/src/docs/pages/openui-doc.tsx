@@ -107,8 +107,15 @@ function renderSectionBody(sectionId: string): ComponentChildren {
             className="docs-tab-code"
           />
           <p class="docs-copy">
-            External navigate targets are blocked by default. Click Go below — the host should not
-            receive onAction and onError reports the blocked navigation.
+            Link, navigate, and open_url share one URL decision against the document origin, or
+            https://localhost during SSR. Relative and same-origin targets stay internal. Any other
+            origin is blocked unless navigation allows it. A rejected target does not call onAction;
+            an allowed link stays a native link. The navigation prop replaces the library policy.
+            Library security limits apply to the resolved tree, including each Tabs or Accordion
+            panel. An unfinished stream that is still inside those limits stays visible. A settled
+            over-limit tree is not rendered, and onError reports the limit without the raw source.
+            Click Go below — the host should not receive onAction and onError reports the blocked
+            navigation.
           </p>
           <KamodOpenUIRenderer content={BLOCKED_NAVIGATE_LANG} />
           <CodeBlock
@@ -193,7 +200,7 @@ export const openuiDocPage: DocPageModule = {
     {
       id: "actions",
       title: "Actions & Navigation",
-      text: "Models emit declarative actions only (event, submit, navigate). External navigation is blocked by default.",
+      text: "Models emit declarative actions only (event, submit, navigate). Links and navigate actions share one origin check. External navigation is blocked unless the renderer or library policy allows it. Tree limits come from the library and hide a settled over-limit tree.",
     },
     {
       id: "system-prompts",
