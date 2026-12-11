@@ -80,6 +80,8 @@ const systemPrompt = createKamodOpenUISystemPrompt({
 
 A static default prompt is also exported as `kamodOpenUISystemPrompt`.
 
+Groups, rules, and examples follow the library you pass. An example is included only when its root is that library's root and every component it uses is registered. Basic therefore has no form example, and the forms preset has no progress example. `includeExamples: false` omits examples. `preamble` replaces the introduction. `additionalInstructions` are appended, and an identical rule is listed once.
+
 ## Actions
 
 Models may only emit declarative actions (`event`, `submit`, `navigate`). The host decides what runs:
@@ -98,11 +100,14 @@ Models may only emit declarative actions (`event`, `submit`, `navigate`). The ho
 
 ### Navigation policy
 
-`navigate` / `open_url` defaults:
+`Link`, `navigate`, and `open_url` use one decision. The target is resolved with the URL API against the document origin. SSR and any environment without an `http:` or `https:` origin use `https://localhost`. The check uses the resolved protocol and origin, and it does not read `window`.
 
-- relative internal URLs allowed
-- external URLs blocked
-- `javascript:`, `data:`, `blob:` blocked
+- relative and same-origin targets are allowed; a relative target keeps the href the model wrote
+- other origins need `allowExternal`
+- a non-empty `allowedOrigins` list must contain the resolved origin
+- `javascript:`, `data:`, and `blob:` fail the protocol check
+
+A rejected target does not call `onAction`. An allowed `Link` stays a native link. An allowed action is still `{ type: "navigate", target }` with the decided href.
 
 ```tsx
 <KamodOpenUIRenderer
@@ -115,9 +120,26 @@ Models may only emit declarative actions (`event`, `submit`, `navigate`). The ho
 />
 ```
 
+The `navigation` prop replaces `library.navigation` for that renderer. Omit it to use the library policy. Tree limits always come from `library.security`.
+
 ## Forms
 
 Form fields bind through OpenUI’s `useStateField` / form context APIs. Supported MVP controls: `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `SubmitButton`, wrapped by `Form` / `Field`.
+
+`SubmitButton` submits its named form through the browser. Required fields, `email` inputs, and disabled controls follow native constraint validation. The host still checks business rules in `onSubmit`.
+
+`formState` is keyed by the form name. Each field is `{ value, componentType }`. `componentType` is the control name until the field changes; after an edit it is `undefined`.
+
+```tsx
+onSubmit={({ formName, formState }) => {
+  // formName === "contact"
+  // formState === {
+  //   contact: {
+  //     email: { value: "ada@example.com", componentType: undefined },
+  //   },
+  // }
+}}
+```
 
 Rules:
 
@@ -155,7 +177,7 @@ const library = createKamodOpenUILibrary({
 });
 ```
 
-`extend` is typed and does not mutate `kamodOpenUILibrary`.
+`extend` is typed and does not mutate `kamodOpenUILibrary`. An unknown root throws with the available component names. An `extend` name that matches a registered component, or another extension, throws and leaves the default library unchanged. `components` treats `false` as disabled; omitted and `true` stay enabled.
 
 ## Security model
 
@@ -163,8 +185,14 @@ const library = createKamodOpenUILibrary({
 - Zod-validated props (no `z.any()`, no free `className` / `style`)
 - semantic tokens (`spacing`, `tone`, `alignment`, `width`) instead of arbitrary CSS
 - explicit child allow-lists per container
-- tree limits: depth 12, 50 children/node, 300 nodes (configurable)
+- tree limits on the resolved element tree: depth 12, 50 children per child list, 300 nodes (configurable on the library)
 - actions only via host callbacks
+
+The root element counts as one node at depth 1. A statement that appears twice counts twice. Unresolved names are not nodes, so an incomplete streaming fragment that is still inside the limits is rendered and is not a limit error. A materialized tree over a limit is a settled violation and is not rendered, including when streaming has already delivered that tree. Tabs and Accordion count as one node; their item objects do not. Each panel `content` array is its own child list, and those elements are one level deeper.
+
+`errorMode: "fallback"` shows the fallback. `"partial"` shows neither the tree nor that fallback. `"throw"` throws `Tree limit exceeded: ...`. `onError` receives a `runtime-error` with the limit name, the counts, and the component name. The raw OpenUI Lang source is not included.
+
+The upstream renderer publishes its parse result only after commit, so the gate parses with `createStreamingParser` before mount. On the tabs fixture that `set` is about 0.06 ms once the parser exists.
 
 ## SSR and streaming
 

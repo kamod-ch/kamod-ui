@@ -1,5 +1,10 @@
-import { KamodOpenUIRenderer } from "@kamod-ch/openui";
-import { CONTACT_FORM_LANG, SETTINGS_UI_LANG, STATUS_CARD_LANG } from "@kamod-ch/openui/examples";
+import { componentReference, KamodOpenUIRenderer } from "@kamod-ch/openui";
+import {
+  CONTACT_FORM_LANG,
+  OVERVIEW_LANG,
+  SETTINGS_UI_LANG,
+  STATUS_CARD_LANG,
+} from "@kamod-ch/openui/examples";
 import { createKamodOpenUISystemPrompt } from "@kamod-ch/openui/prompts";
 import { CopyButton } from "@kamod-ch/ui";
 import type { ComponentChildren } from "preact";
@@ -53,6 +58,54 @@ const API_ROWS = [
   { prop: "navigation", type: "NavigationPolicy", defaultValue: "allowExternal: false" },
 ] as const;
 
+function formatDefault(value: unknown): string {
+  return JSON.stringify(value);
+}
+
+function ComponentReferenceTable() {
+  const rows = componentReference();
+  return (
+    <table class="mt-4 w-full border-collapse text-left text-sm">
+      <caption class="sr-only">OpenUI component arguments, children, and variants</caption>
+      <thead>
+        <tr>
+          <th class="border-b py-2 pr-3 font-medium">Component</th>
+          <th class="border-b py-2 pr-3 font-medium">Arguments</th>
+          <th class="border-b py-2 pr-3 font-medium">Children</th>
+          <th class="border-b py-2 font-medium">Variants</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((component) => (
+          <tr key={component.name}>
+            <th class="border-b py-2 pr-3 align-top font-medium">{component.name}</th>
+            <td class="border-b py-2 pr-3 align-top">
+              {component.args
+                .map((arg) => {
+                  const marker = arg.required ? "" : "?";
+                  const fallback =
+                    arg.defaultValue !== undefined ? ` = ${formatDefault(arg.defaultValue)}` : "";
+                  return `${arg.name}${marker}${fallback}`;
+                })
+                .join(", ")}
+            </td>
+            <td class="border-b py-2 pr-3 align-top">
+              {component.children.length > 0 ? component.children.join(", ") : "—"}
+            </td>
+            <td class="border-b py-2 align-top">
+              {component.variants.length > 0
+                ? component.variants
+                    .map((variant) => `${variant.prop}: ${variant.values.join(" | ")}`)
+                    .join("; ")
+                : "—"}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function LangPreviewBlock({ lang, preview }: { lang: string; preview: ComponentChildren }) {
   return (
     <div class="openui-fixture-block">
@@ -102,13 +155,20 @@ function renderSectionBody(sectionId: string): ComponentChildren {
       return (
         <div class="grid gap-4">
           <CodeBlock
-            code={`onAction={(action) => {\n  // Host-controlled execution\n}}\nonSubmit={({ formName, formState }) => {\n  // Validate and process form data\n}}`}
+            code={`onAction={(action) => {\n  // Host-controlled execution\n}}\nonSubmit={({ formName, formState }) => {\n  // formName === "contact"\n  // formState === {\n  //   contact: {\n  //     email: { value: "ada@example.com", componentType: undefined },\n  //   },\n  // }\n}}`}
             language="tsx"
             className="docs-tab-code"
           />
           <p class="docs-copy">
-            External navigate targets are blocked by default. Click Go below — the host should not
-            receive onAction and onError reports the blocked navigation.
+            Link, navigate, and open_url share one URL decision against the document origin, or
+            https://localhost during SSR. Relative and same-origin targets stay internal. Any other
+            origin is blocked unless navigation allows it. A rejected target does not call onAction;
+            an allowed link stays a native link. The navigation prop replaces the library policy.
+            Library security limits apply to the resolved tree, including each Tabs or Accordion
+            panel. An unfinished stream that is still inside those limits stays visible. A settled
+            over-limit tree is not rendered, and onError reports the limit without the raw source.
+            Click Go below — the host should not receive onAction and onError reports the blocked
+            navigation.
           </p>
           <KamodOpenUIRenderer content={BLOCKED_NAVIGATE_LANG} />
           <CodeBlock
@@ -129,6 +189,16 @@ function renderSectionBody(sectionId: string): ComponentChildren {
             className="docs-tab-code"
           />
           <CodeBlock code={SYSTEM_PROMPT} language="text" className="docs-tab-code" />
+        </div>
+      );
+    case "components":
+      return (
+        <div class="grid gap-4">
+          <LangPreviewBlock
+            lang={OVERVIEW_LANG}
+            preview={<KamodOpenUIRenderer content={OVERVIEW_LANG} />}
+          />
+          <ComponentReferenceTable />
         </div>
       );
     case "api-reference":
@@ -193,12 +263,17 @@ export const openuiDocPage: DocPageModule = {
     {
       id: "actions",
       title: "Actions & Navigation",
-      text: "Models emit declarative actions only (event, submit, navigate). External navigation is blocked by default.",
+      text: "Models emit declarative actions only (event, submit, navigate). Links and navigate actions share one origin check. External navigation is blocked unless the renderer or library policy allows it. Tree limits come from the library and hide a settled over-limit tree.",
     },
     {
       id: "system-prompts",
       title: "System Prompts",
-      text: "Generate a system prompt from kamodOpenUILibrary so the model knows which components and rules apply.",
+      text: "Generate a system prompt from the library you pass. Groups, rules, and examples follow its registered components and root. includeExamples: false omits the examples.",
+    },
+    {
+      id: "components",
+      title: "Component reference",
+      text: "Names, positional arguments, defaults, allowed children, and semantic variants are read from the library schema. Stack may contain a heading, a grid of cards, tabs, and a following form. The status, contact, and settings examples stay handwritten.",
     },
     {
       id: "api-reference",
