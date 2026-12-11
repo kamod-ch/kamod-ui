@@ -1,0 +1,25 @@
+{
+  "readPath": "penpot.selection",
+  "pluginApi": "https://doc.plugins.penpot.app/interfaces/Penpot",
+  "note": "Penpot-Komponenten-IDs bleiben leer, bis eine verbundene Datei sie liefert. Der Pilot liest die Kamod-ID aus Plugin-Daten, weil die Variantenachse in der Plugin-API als Property 1 gemeldet werden kann.",
+  "requiredPluginData": {
+    "component": "kamod.component",
+    "variant": "kamod.variant",
+    "props": "kamod.props",
+    "for": "kamod.for",
+    "describedBy": "kamod.describedBy"
+  },
+  "components": {
+    "kamod.button": { "penpotComponentId": null, "name": "Button" },
+    "kamod.input": { "penpotComponentId": null, "name": "Input" },
+    "kamod.badge": { "penpotComponentId": null, "name": "Badge" },
+    "kamod.card": { "penpotComponentId": null, "name": "Card" },
+    "kamod.card.header": { "penpotComponentId": null, "name": "CardHeader" },
+    "kamod.card.title": { "penpotComponentId": null, "name": "CardTitle" },
+    "kamod.card.description": { "penpotComponentId": null, "name": "CardDescription" },
+    "kamod.card.content": { "penpotComponentId": null, "name": "CardContent" },
+    "kamod.card.footer": { "penpotComponentId": null, "name": "CardFooter" },
+    "kamod.card.action": { "penpotComponentId": null, "name": "CardAction" }
+  },
+  "notCarried": ["aria-invalid", "aria-describedby", "label for", "variant axis"]
+}

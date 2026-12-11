@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kamod://design/design-contract.schema.json",
+  "title": "Kamod design contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "id",
+    "recipe",
+    "api",
+    "parts",
+    "publicProps",
+    "domAttributes",
+    "cssStates",
+    "designNames",
+    "variants",
+    "states",
+    "bindings",
+    "accessibility"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^kamod\\.[a-z]+$" },
+    "apiEnforced": { "type": "boolean" },
+    "recipe": { "$ref": "#/$defs/recipe" },
+    "api": { "$ref": "#/$defs/api" },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/part" }
+    },
+    "publicProps": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9-]*$" }
+    },
+    "domAttributes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    },
+    "cssStates": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    },
+    "designNames": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9-]*$" }
+    },
+    "internalFlags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" }
+    },
+    "variants": { "$ref": "#/$defs/variants" },
+    "states": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/state" }
+    },
+    "bindings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/binding" }
+    },
+    "relations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relation" }
+    },
+    "accessibility": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule" }
+    },
+    "semantics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/semantic" }
+    }
+  },
+  "$defs": {
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "export"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "export": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" }
+      }
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package", "subpath", "export"],
+      "properties": {
+        "package": { "const": "@kamod-ch/ui" },
+        "subpath": { "type": "string", "pattern": "^\\./[a-z]+$" },
+        "export": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "export", "element", "parents"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^kamod\\.[a-z]+(?:\\.[a-z]+)*$" },
+        "export": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "element": { "type": "string", "pattern": "^[a-z]+$" },
+        "parents": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^kamod\\.[a-z]+(?:\\.[a-z]+)*$" }
+        },
+        "dataSlot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "elementWhen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["when", "element"],
+            "properties": {
+              "when": { "enum": ["href", "asChild"] },
+              "element": { "enum": ["a", "slot"] }
+            }
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "axes"],
+      "properties": {
+        "source": { "const": "recipe" },
+        "axes": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" }
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "kind": { "enum": ["css", "attribute", "size"] },
+        "css": { "type": "string", "minLength": 1 },
+        "attribute": { "type": "string", "minLength": 1 },
+        "sizes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "size": { "type": "string", "minLength": 1 },
+        "variant": { "type": "string", "minLength": 1 },
+        "state": { "type": "string", "minLength": 1 }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["property", "token"],
+      "properties": {
+        "part": { "type": "string", "pattern": "^kamod\\.[a-z]+(?:\\.[a-z]+)*$" },
+        "property": {
+          "enum": [
+            "height",
+            "gap",
+            "padding",
+            "padding-inline",
+            "padding-block",
+            "radius",
+            "font-size",
+            "font-weight",
+            "line-height",
+            "foreground",
+            "hover-background",
+            "secondary-background",
+            "secondary-foreground",
+            "footer-background",
+            "title-size",
+            "title-weight",
+            "title-line-height",
+            "description-size",
+            "description-line-height",
+            "invalid-border",
+            "disabled-opacity"
+          ]
+        },
+        "token": { "type": "string", "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$" },
+        "when": { "$ref": "#/$defs/when" }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "from", "to", "ids"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "kind": { "enum": ["label-for", "aria-describedby"] },
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "ids": { "const": "instance" },
+        "when": { "$ref": "#/$defs/when" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "assertion"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "assertion": { "enum": ["accessible-name", "described-by"] },
+        "relation": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "when": { "$ref": "#/$defs/when" }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

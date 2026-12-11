@@ -15,6 +15,7 @@
     ".docs/context/build-with-kamod/**",
     ".docs/context/application-shell-1.md",
     "packages/docs/tsconfig.json",
-    "packages/docs/src/docs/generated/component-api.json"
+    "packages/docs/src/docs/generated/component-api.json",
+    "packages/core/src/design/design-system.manifest.json"
   ]
 }

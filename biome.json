@@ -57,7 +57,11 @@
       "linter": { "enabled": true, "rules": { "preset": "recommended" } }
     },
     {
-      "includes": ["knip.json", "packages/docs/src/docs/generated/component-api.json"],
+      "includes": [
+        "knip.json",
+        "packages/docs/src/docs/generated/component-api.json",
+        "packages/core/src/design/design-system.manifest.json"
+      ],
       "formatter": { "enabled": false },
       "linter": { "enabled": false }
     }

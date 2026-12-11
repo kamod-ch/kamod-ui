@@ -1,0 +1,153 @@
+{
+  "$schema": "../../design/design-contract.schema.json",
+  "id": "kamod.card",
+  "apiEnforced": false,
+  "recipe": {
+    "file": "packages/core/src/components/card/Card.tsx",
+    "export": "card"
+  },
+  "api": {
+    "package": "@kamod-ch/ui",
+    "subpath": "./card",
+    "export": "Card"
+  },
+  "parts": [
+    {
+      "id": "kamod.card",
+      "export": "Card",
+      "element": "div",
+      "parents": [],
+      "dataSlot": "card"
+    },
+    {
+      "id": "kamod.card.header",
+      "export": "CardHeader",
+      "element": "div",
+      "parents": ["kamod.card"],
+      "dataSlot": "card-header"
+    },
+    {
+      "id": "kamod.card.title",
+      "export": "CardTitle",
+      "element": "div",
+      "parents": ["kamod.card.header"],
+      "dataSlot": "card-title"
+    },
+    {
+      "id": "kamod.card.description",
+      "export": "CardDescription",
+      "element": "div",
+      "parents": ["kamod.card.header"],
+      "dataSlot": "card-description"
+    },
+    {
+      "id": "kamod.card.content",
+      "export": "CardContent",
+      "element": "div",
+      "parents": ["kamod.card"],
+      "dataSlot": "card-content"
+    },
+    {
+      "id": "kamod.card.footer",
+      "export": "CardFooter",
+      "element": "div",
+      "parents": ["kamod.card"],
+      "dataSlot": "card-footer"
+    },
+    {
+      "id": "kamod.card.action",
+      "export": "CardAction",
+      "element": "div",
+      "parents": ["kamod.card.header"],
+      "dataSlot": "card-action"
+    }
+  ],
+  "publicProps": ["size", "class"],
+  "domAttributes": ["data-slot", "data-size"],
+  "cssStates": [],
+  "designNames": ["size"],
+  "variants": {
+    "source": "recipe",
+    "axes": ["size"]
+  },
+  "states": [],
+  "bindings": [
+    {
+      "part": "kamod.card",
+      "property": "gap",
+      "token": "card.gap",
+      "when": { "size": "default" }
+    },
+    {
+      "part": "kamod.card",
+      "property": "padding",
+      "token": "card.padding",
+      "when": { "size": "default" }
+    },
+    {
+      "part": "kamod.card.header",
+      "property": "padding",
+      "token": "card.padding",
+      "when": { "size": "default" }
+    },
+    {
+      "part": "kamod.card.content",
+      "property": "padding",
+      "token": "card.padding",
+      "when": { "size": "default" }
+    },
+    {
+      "part": "kamod.card.footer",
+      "property": "padding",
+      "token": "card.padding",
+      "when": { "size": "default" }
+    },
+    {
+      "part": "kamod.card.title",
+      "property": "title-size",
+      "token": "card.title-size",
+      "when": { "size": "default" }
+    },
+    {
+      "part": "kamod.card.title",
+      "property": "title-weight",
+      "token": "card.title-weight"
+    },
+    {
+      "part": "kamod.card.title",
+      "property": "title-line-height",
+      "token": "card.title-line-height"
+    },
+    {
+      "part": "kamod.card.description",
+      "property": "description-size",
+      "token": "card.description-size",
+      "when": { "size": "default" }
+    },
+    {
+      "part": "kamod.card.description",
+      "property": "description-line-height",
+      "token": "card.description-line-height"
+    },
+    {
+      "part": "kamod.card.footer",
+      "property": "footer-background",
+      "token": "card.footer-background"
+    }
+  ],
+  "accessibility": [],
+  "semantics": [
+    {
+      "id": "composition",
+      "summary": "Header, Title, Description, Content, Footer und Action sind die vorgesehene Struktur. Die öffentliche API erzwingt diese Verschachtelung nicht."
+    },
+    {
+      "id": "title-element",
+      "summary": "CardTitle rendert ein div, keine Überschrift. Die Überschriftenstufe kommt nicht aus der Komponente."
+    },
+    {
+      "id": "size-sm",
+      "summary": "size sm ersetzt Abstand, Innenabstand, Titelgröße und Beschreibungsgröße durch feste Utilities. Die Achse gehört zu Card."
+    }
+  ]
+}

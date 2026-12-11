@@ -1,0 +1,23 @@
+{
+  "readPath": "figma.currentPage.selection",
+  "restVariables": "GET und POST /v1/files/:file_key/variables verlangen Enterprise-Vollmitglieder. Dieses Konto hat keinen Enterprise-Sitz. Eine Datei-ID ist nicht vergeben.",
+  "pluginDataNamespace": "kamod",
+  "note": "Komponentenschlüssel bleiben leer, bis eine Datei sie liefert. Bedeutungen, die eine Komponenteneigenschaft nicht trägt, stehen in sharedPluginData.kamod.",
+  "properties": {
+    "Size": "size",
+    "Type": "type"
+  },
+  "components": {
+    "kamod.button": { "componentKey": null, "name": "Button" },
+    "kamod.input": { "componentKey": null, "name": "Input" },
+    "kamod.badge": { "componentKey": null, "name": "Badge" },
+    "kamod.card": { "componentKey": null, "name": "Card" },
+    "kamod.card.header": { "componentKey": null, "name": "CardHeader" },
+    "kamod.card.title": { "componentKey": null, "name": "CardTitle" },
+    "kamod.card.description": { "componentKey": null, "name": "CardDescription" },
+    "kamod.card.content": { "componentKey": null, "name": "CardContent" },
+    "kamod.card.footer": { "componentKey": null, "name": "CardFooter" },
+    "kamod.card.action": { "componentKey": null, "name": "CardAction" }
+  },
+  "notCarried": ["aria-invalid", "aria-describedby", "label for", "OKLCH als nativer COLOR-Typ"]
+}
