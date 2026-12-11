@@ -1,5 +1,10 @@
-import { KamodOpenUIRenderer } from "@kamod-ch/openui";
-import { CONTACT_FORM_LANG, SETTINGS_UI_LANG, STATUS_CARD_LANG } from "@kamod-ch/openui/examples";
+import { componentReference, KamodOpenUIRenderer } from "@kamod-ch/openui";
+import {
+  CONTACT_FORM_LANG,
+  OVERVIEW_LANG,
+  SETTINGS_UI_LANG,
+  STATUS_CARD_LANG,
+} from "@kamod-ch/openui/examples";
 import { createKamodOpenUISystemPrompt } from "@kamod-ch/openui/prompts";
 import { CopyButton } from "@kamod-ch/ui";
 import type { ComponentChildren } from "preact";
@@ -52,6 +57,54 @@ const API_ROWS = [
   { prop: "fallback", type: "ComponentChildren", defaultValue: "muted message" },
   { prop: "navigation", type: "NavigationPolicy", defaultValue: "allowExternal: false" },
 ] as const;
+
+function formatDefault(value: unknown): string {
+  return JSON.stringify(value);
+}
+
+function ComponentReferenceTable() {
+  const rows = componentReference();
+  return (
+    <table class="mt-4 w-full border-collapse text-left text-sm">
+      <caption class="sr-only">OpenUI component arguments, children, and variants</caption>
+      <thead>
+        <tr>
+          <th class="border-b py-2 pr-3 font-medium">Component</th>
+          <th class="border-b py-2 pr-3 font-medium">Arguments</th>
+          <th class="border-b py-2 pr-3 font-medium">Children</th>
+          <th class="border-b py-2 font-medium">Variants</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((component) => (
+          <tr key={component.name}>
+            <th class="border-b py-2 pr-3 align-top font-medium">{component.name}</th>
+            <td class="border-b py-2 pr-3 align-top">
+              {component.args
+                .map((arg) => {
+                  const marker = arg.required ? "" : "?";
+                  const fallback =
+                    arg.defaultValue !== undefined ? ` = ${formatDefault(arg.defaultValue)}` : "";
+                  return `${arg.name}${marker}${fallback}`;
+                })
+                .join(", ")}
+            </td>
+            <td class="border-b py-2 pr-3 align-top">
+              {component.children.length > 0 ? component.children.join(", ") : "—"}
+            </td>
+            <td class="border-b py-2 align-top">
+              {component.variants.length > 0
+                ? component.variants
+                    .map((variant) => `${variant.prop}: ${variant.values.join(" | ")}`)
+                    .join("; ")
+                : "—"}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 function LangPreviewBlock({ lang, preview }: { lang: string; preview: ComponentChildren }) {
   return (
@@ -138,6 +191,16 @@ function renderSectionBody(sectionId: string): ComponentChildren {
           <CodeBlock code={SYSTEM_PROMPT} language="text" className="docs-tab-code" />
         </div>
       );
+    case "components":
+      return (
+        <div class="grid gap-4">
+          <LangPreviewBlock
+            lang={OVERVIEW_LANG}
+            preview={<KamodOpenUIRenderer content={OVERVIEW_LANG} />}
+          />
+          <ComponentReferenceTable />
+        </div>
+      );
     case "api-reference":
       return (
         <ApiReference
@@ -206,6 +269,11 @@ export const openuiDocPage: DocPageModule = {
       id: "system-prompts",
       title: "System Prompts",
       text: "Generate a system prompt from the library you pass. Groups, rules, and examples follow its registered components and root. includeExamples: false omits the examples.",
+    },
+    {
+      id: "components",
+      title: "Component reference",
+      text: "Names, positional arguments, defaults, allowed children, and semantic variants are read from the library schema. Stack may contain a heading, a grid of cards, tabs, and a following form. The status, contact, and settings examples stay handwritten.",
     },
     {
       id: "api-reference",

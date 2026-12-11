@@ -36,6 +36,40 @@ import {
 } from "../security/limits.js";
 import type { NavigationPolicy } from "../security/navigation.js";
 
+type SchemaNode = {
+  def: { type: string; element?: SchemaNode; options?: SchemaNode[] };
+  unwrap?: () => SchemaNode;
+};
+
+/**
+ * Open the Stack child list after every component module has finished.
+ * Tabs already imports Layout, so Layout cannot import Tabs while its schema is created.
+ * The installed parser accepts any element in a `$ref` / `anyOf` slot and then resolves
+ * the call by catalog name. This union is the public allow-list in the schema and prompt.
+ * Grid keeps a separate union, so these children are not also allowed inside Grid.
+ */
+function widenStackChildren(): void {
+  let current = stackComponent.props.shape.children as unknown as SchemaNode;
+  while (
+    current.def.type === "default" ||
+    current.def.type === "optional" ||
+    current.def.type === "nullable"
+  ) {
+    if (!current.unwrap) throw new Error("Stack children wrapper cannot be unwrapped.");
+    current = current.unwrap();
+  }
+  const element = current.def.element;
+  if (current.def.type !== "array" || !element || element.def.type !== "union") {
+    throw new Error("Stack children schema is not a union of components.");
+  }
+  const options = element.def.options as SchemaNode[] | undefined;
+  if (!options) throw new Error("Stack children union has no options.");
+  for (const extra of [gridComponent, formComponent, tabsComponent]) {
+    const ref = extra.ref as unknown as SchemaNode;
+    if (!options.includes(ref)) options.push(ref);
+  }
+}
+
 export type KamodOpenUIComponentKey =
   | "stack"
   | "inline"
@@ -210,6 +244,7 @@ function groupsFor(names: ReadonlySet<string>): ComponentGroup[] {
  * Create a Kamod OpenUI library. Does not mutate the default library.
  */
 export function createKamodOpenUILibrary(config: KamodOpenUIConfig = {}): KamodOpenUILibrary {
+  widenStackChildren();
   const selected = selectComponents(config);
   const extended = config.extend ?? [];
   assertExtendNames(selected, extended);

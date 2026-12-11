@@ -100,12 +100,18 @@ export const cardComponent = defineComponent({
 
 const stackChildUnion = z.union([contentChildUnion, inlineComponent.ref, cardComponent.ref]);
 
+/**
+ * Stack has its own union. Grid keeps `stackChildUnion`, so opening Stack → Grid,
+ * Form, or Tabs does not also allow those components inside every grid cell.
+ */
+const stackOnlyChildUnion = z.union([contentChildUnion, inlineComponent.ref, cardComponent.ref]);
+
 export const stackComponent = defineComponent({
   name: "Stack",
   description:
     "Vertical flex layout. First arg is children. Prefer Stack as the root for page sections.",
   props: z.object({
-    children: z.array(stackChildUnion).max(DEFAULT_MAX_CHILDREN_PER_NODE).default([]),
+    children: z.array(stackOnlyChildUnion).max(DEFAULT_MAX_CHILDREN_PER_NODE).default([]),
     gap: spacingSchema,
     align: alignmentSchema,
     width: widthSchema,
