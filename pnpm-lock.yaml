@@ -207,7 +207,7 @@ importers:
         version: 1.97.0
       preact:
         specifier: ^11.3.0
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
       syncpack:
         specifier: ^15.5.0
         version: 15.5.0
@@ -229,7 +229,7 @@ importers:
         version: link:../core
       '@preact/signals':
         specifier: ^2.11.4
-        version: 2.11.4(preact@11.3.0)
+        version: 2.12.0(preact@11.3.0)
       '@testing-library/preact':
         specifier: ^3.2.6
         version: 3.2.6(preact@11.3.0)
@@ -238,7 +238,7 @@ importers:
         version: 31.0.1
       preact:
         specifier: ^11.3.0
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
       tsup:
         specifier: ^9.0.0
         version: 9.0.0(jiti@2.7.0)(postcss@8.5.34)(typescript@7.0.2)(yaml@2.9.1)
@@ -262,7 +262,7 @@ importers:
         version: 8.6.0(embla-carousel@8.6.0)
       preact:
         specifier: ^11.3.0
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
@@ -278,7 +278,7 @@ importers:
         version: link:../themes
       '@preact/signals':
         specifier: ^2.11.4
-        version: 2.11.4(preact@11.3.0)
+        version: 2.12.0(preact@11.3.0)
       '@testing-library/jest-dom':
         specifier: ^7.0.1
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -296,7 +296,7 @@ importers:
         version: 31.0.1
       preact-render-to-string:
         specifier: ^6.8.3
-        version: 6.8.3(preact@11.3.0)
+        version: 6.8.4(preact@11.3.0)
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -329,7 +329,7 @@ importers:
         version: 5.3.1
       '@formisch/preact':
         specifier: 1.3.0
-        version: 1.3.0(@preact/signals@2.11.4(preact@11.3.0))(preact@11.3.0)(typescript@7.0.2)(valibot@1.6.0(typescript@7.0.2))
+        version: 1.3.0(@preact/signals@2.12.0(preact@11.3.0))(preact@11.3.0)(typescript@7.0.2)(valibot@1.6.0(typescript@7.0.2))
       '@kamod-ch/blocks':
         specifier: workspace:*
         version: link:../blocks
@@ -350,7 +350,7 @@ importers:
         version: link:../openui
       '@kamod-ch/signals':
         specifier: ^1.1.0
-        version: 1.1.0(@preact/signals@2.11.4(preact@11.3.0))(preact@11.3.0)
+        version: 1.1.0(@preact/signals@2.12.0(preact@11.3.0))(preact@11.3.0)
       '@kamod-ch/themes':
         specifier: workspace:*
         version: link:../themes
@@ -368,7 +368,7 @@ importers:
         version: 1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
       '@preact/signals':
         specifier: ^2.11.4
-        version: 2.11.4(preact@11.3.0)
+        version: 2.12.0(preact@11.3.0)
       '@tailwindcss/forms':
         specifier: ^0.5.11
         version: 0.5.11(tailwindcss@4.3.5)
@@ -389,7 +389,7 @@ importers:
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       preact:
         specifier: ^11.3.0
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
       prismjs:
         specifier: ^1.30.0
         version: 1.30.0
@@ -435,7 +435,7 @@ importers:
         version: 31.0.1
       preact-render-to-string:
         specifier: ^6.8.3
-        version: 6.8.3(preact@11.3.0)
+        version: 6.8.4(preact@11.3.0)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -462,7 +462,7 @@ importers:
         version: link:../core
       '@preact/signals':
         specifier: ^2.11.4
-        version: 2.11.4(preact@11.3.0)
+        version: 2.12.0(preact@11.3.0)
       '@testing-library/jest-dom':
         specifier: ^7.0.1
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -480,10 +480,10 @@ importers:
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       preact:
         specifier: ^11.3.0
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
       preact-render-to-string:
         specifier: ^6.8.3
-        version: 6.8.3(preact@11.3.0)
+        version: 6.8.4(preact@11.3.0)
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -510,7 +510,7 @@ importers:
         version: 1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
       '@preact/signals':
         specifier: ^2.11.4
-        version: 2.11.4(preact@11.3.0)
+        version: 2.12.0(preact@11.3.0)
       '@testing-library/jest-dom':
         specifier: ^7.0.1
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -525,10 +525,10 @@ importers:
         version: 31.0.1
       preact:
         specifier: ^11.3.0
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
       preact-render-to-string:
         specifier: ^6.8.3
-        version: 6.8.3(preact@11.3.0)
+        version: 6.8.4(preact@11.3.0)
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -546,7 +546,7 @@ importers:
     dependencies:
       preact:
         specifier: ^11.3.0
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
     devDependencies:
       '@arethetypeswrong/cli':
         specifier: ^0.18.5
@@ -568,7 +568,7 @@ importers:
         version: 5.3.1
       '@preact/signals':
         specifier: ^2.11.4
-        version: 2.11.4(preact@11.3.0)
+        version: 2.12.0(preact@11.3.0)
       '@testing-library/jest-dom':
         specifier: ^7.0.1
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -1839,11 +1839,11 @@ packages:
       '@babel/core': 7.x
       vite: 2.x || 3.x || 4.x || 5.x || 6.x || 7.x || 8.x
 
-  '@preact/signals-core@1.14.5':
-    resolution: {integrity: sha512-vcRv7Ityz5JVmeiVqIluLFzT/PDS/AlhHUpw3/aUWqcVUs6bDGIPXE/6RSC4evBNWYvnniozg5Syfj33al3gkg==}
+  '@preact/signals-core@1.15.0':
+    resolution: {integrity: sha512-iYhZ8rLdxFjzrBhQol4fKeSgYUJzjVEqeYeIJdT6EbcFSOpbMtA6org/SdJ2mBxVqvRJVdRD67SH+kKGpNTlMg==}
 
-  '@preact/signals@2.11.4':
-    resolution: {integrity: sha512-Rb+5RPo9gWSaHtzJeauhHxiC8KP/IF2DEPkHPEOGOnuy2wnJzRqyeLRankUCYd6ADqtxS6GnWGv6Ie343d8aYw==}
+  '@preact/signals@2.12.0':
+    resolution: {integrity: sha512-7WhK67IFwHdzpKZftNpzRZWMXq27+sJoP7MtlepdZAMB6UW2U2hQc7mJ5RbtbJem5zzd5EM4+MA/S7Nmu8iQig==}
     peerDependencies:
       preact: '>= 10.25.0 || >=11.0.0-0'
 
@@ -3972,8 +3972,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  preact-render-to-string@6.8.3:
-    resolution: {integrity: sha512-yg04edGH7f5yfBUV4uyL2brzPB3e26AimLO5WNfUtwoCv8LBJ7Z+dElG8P5v+o8UqMUM6kZhnn4I/HEXNyP0ZQ==}
+  preact-render-to-string@6.8.4:
+    resolution: {integrity: sha512-OsrJuD6MuGhgmrwdqjPU4iJaCLcgLLz9XUBVZmrjzqTgdLZ1dzlCOue+i2L4Tv9gSSw9rhTff5Zgu5lTfP4iZA==}
     peerDependencies:
       preact: '>=10 || >= 11.0.0-0'
 
@@ -4920,7 +4920,7 @@ snapshots:
   '@blobatar/preact@2.7.0(blobatar@2.7.0(react@19.3.1))(preact@11.3.0)':
     dependencies:
       blobatar: 2.7.0(react@19.3.1)
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@braidai/lang@1.1.2': {}
 
@@ -5180,10 +5180,10 @@ snapshots:
 
   '@fontsource-variable/red-hat-text@5.3.1': {}
 
-  '@formisch/preact@1.3.0(@preact/signals@2.11.4(preact@11.3.0))(preact@11.3.0)(typescript@7.0.2)(valibot@1.6.0(typescript@7.0.2))':
+  '@formisch/preact@1.3.0(@preact/signals@2.12.0(preact@11.3.0))(preact@11.3.0)(typescript@7.0.2)(valibot@1.6.0(typescript@7.0.2))':
     dependencies:
-      '@preact/signals': 2.11.4(preact@11.3.0)
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      '@preact/signals': 2.12.0(preact@11.3.0)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
       valibot: 1.6.0(typescript@7.0.2)
     optionalDependencies:
       typescript: 7.0.2
@@ -5346,20 +5346,20 @@ snapshots:
 
   '@kamod-ch/brand@0.4.0(preact@11.3.0)':
     dependencies:
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@kamod-ch/hooks@1.0.1(preact@11.3.0)':
     dependencies:
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@kamod-ch/icons@2.0.0(preact@11.3.0)':
     dependencies:
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@kamod-ch/motion@0.1.0(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(preact@11.3.0)':
     dependencies:
       motion: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@kamod-ch/preactpress@3.3.0(@babel/core@7.29.17(supports-color@7.2.0))(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(rollup@4.70.0)(supports-color@7.2.0)(yaml@2.9.1)':
     dependencies:
@@ -5375,8 +5375,8 @@ snapshots:
       minimist: 1.2.8
       node-html-parser: 9.0.15
       picocolors: 1.1.1
-      preact: 11.3.0(preact-render-to-string@6.8.3)
-      preact-render-to-string: 6.8.3(preact@11.3.0)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
+      preact-render-to-string: 6.8.4(preact@11.3.0)
       remark-frontmatter: 5.0.0(supports-color@7.2.0)
       shiki: 4.6.1
       sirv: 3.0.2
@@ -5400,10 +5400,10 @@ snapshots:
       - tsx
       - yaml
 
-  '@kamod-ch/signals@1.1.0(@preact/signals@2.11.4(preact@11.3.0))(preact@11.3.0)':
+  '@kamod-ch/signals@1.1.0(@preact/signals@2.12.0(preact@11.3.0))(preact@11.3.0)':
     dependencies:
-      '@preact/signals': 2.11.4(preact@11.3.0)
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      '@preact/signals': 2.12.0(preact@11.3.0)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@loaderkit/resolve@1.0.6':
     dependencies:
@@ -5762,12 +5762,12 @@ snapshots:
       - rollup
       - supports-color
 
-  '@preact/signals-core@1.14.5': {}
+  '@preact/signals-core@1.15.0': {}
 
-  '@preact/signals@2.11.4(preact@11.3.0)':
+  '@preact/signals@2.12.0(preact@11.3.0)':
     dependencies:
-      '@preact/signals-core': 1.14.5
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      '@preact/signals-core': 1.15.0
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@prefresh/babel-plugin@0.5.4(@babel/core@7.29.17(supports-color@7.2.0))':
     dependencies:
@@ -5775,7 +5775,7 @@ snapshots:
 
   '@prefresh/core@1.5.11(preact@11.3.0)':
     dependencies:
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@prefresh/utils@1.2.1': {}
 
@@ -5786,7 +5786,7 @@ snapshots:
       '@prefresh/core': 1.5.11(preact@11.3.0)
       '@prefresh/utils': 1.2.1
       '@rollup/pluginutils': 4.2.1
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
@@ -6123,7 +6123,7 @@ snapshots:
   '@testing-library/preact@3.2.6(preact@11.3.0)':
     dependencies:
       '@testing-library/dom': 10.4.2
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
@@ -7218,7 +7218,7 @@ snapshots:
 
   lucide-preact@1.88.0(preact@11.3.0):
     dependencies:
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
   lucide-react@0.575.0(react@19.3.1):
     dependencies:
@@ -7937,13 +7937,13 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  preact-render-to-string@6.8.3(preact@11.3.0):
+  preact-render-to-string@6.8.4(preact@11.3.0):
     dependencies:
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
-  preact@11.3.0(preact-render-to-string@6.8.3):
+  preact@11.3.0(preact-render-to-string@6.8.4):
     optionalDependencies:
-      preact-render-to-string: 6.8.3(preact@11.3.0)
+      preact-render-to-string: 6.8.4(preact@11.3.0)
 
   prettier@3.10.2: {}
 
