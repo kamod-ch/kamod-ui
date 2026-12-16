@@ -75,15 +75,15 @@
     "brand:readme": "kamod-brand-readme --product UI --output .github/assets"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@changesets/cli": "^3.1.0",
+    "@biomejs/biome": "^2.6.11",
+    "@changesets/cli": "^3.2.0",
     "@kamod-ch/brand": "^0.4.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@typescript/typescript6": "^6.0.2",
-    "knip": "^6.53.0",
-    "lefthook": "^2.3.2",
+    "knip": "^6.56.0",
+    "lefthook": "^2.3.3",
     "oxfmt": "^0.78.0",
-    "oxlint": "^1.97.0",
+    "oxlint": "^1.98.0",
     "preact": "^11.3.0",
     "syncpack": "^15.5.0",
     "typescript": "^7.0.2"
