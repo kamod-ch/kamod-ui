@@ -1,5 +1,8 @@
 ---
 "@kamod-ch/ui": patch
+"@kamod-ch/ui-motion": patch
+"@kamod-ch/openui": patch
+"@kamod-ch/themes": patch
 ---
 
-Weekly dependency update: bump `tailwind-merge` and `tailwind-variants`, and raise the `preact` peer range to `^11.3.0`. `TreeProviderProps` now omits the DOM `onSelectionChange` attribute so the typed `(ids: string[]) => void` callback stays valid with Preact 11.3 typings.
+Weekly dependency update: raise the `@preact/signals` peer range to `^2.12.0`.
