@@ -4,6 +4,7 @@ import { parseGuide } from "../blocks/guides/guide-markdown";
 import { DocsShell } from "./components/DocsShell";
 import { GettingStartedRocket } from "./components/GettingStartedRocket";
 import { renderGettingStartedTable } from "./components/GettingStartedVerification";
+import { GithubStarInvite } from "./components/GithubStarInvite";
 import { GuideArticle } from "./components/GuideArticle";
 import { LibraryPageHeader } from "./components/LibraryPageHeader";
 
@@ -51,7 +52,9 @@ export function GettingStartedContent() {
               }
             />
           }
-        />
+        >
+          <GithubStarInvite />
+        </GuideArticle>
       }
     />
   );

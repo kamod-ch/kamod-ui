@@ -1941,3 +1941,29 @@ html.home-workspace-document {
     height: 0.75rem;
   }
 }
+
+/* Star invitation at the end of the hero's open-source note line. */
+.home-hero .home-hero-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms ease;
+}
+.home-hero .home-hero-star:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+.home-hero .home-hero-star:is(:hover, :focus-visible) svg {
+  color: var(--primary);
+  fill: currentColor;
+}
+.home-hero .home-hero-star-count {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  font-variant-numeric: tabular-nums;
+}

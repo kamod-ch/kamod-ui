@@ -1,0 +1,570 @@
+diff --git a/packages/docs/src/docs/GettingStartedContent.tsx b/packages/docs/src/docs/GettingStartedContent.tsx
+index bd4aee1..7fe671b 100644
+--- a/packages/docs/src/docs/GettingStartedContent.tsx
++++ b/packages/docs/src/docs/GettingStartedContent.tsx
+@@ -3,6 +3,7 @@ import { BlockGuideContents } from "../blocks/detail/BlockGuideContents";
+ import { parseGuide } from "../blocks/guides/guide-markdown";
+ import { DocsShell } from "./components/DocsShell";
+ import { GettingStartedRocket } from "./components/GettingStartedRocket";
++import { GithubStarInvite } from "./components/GithubStarInvite";
+ import { renderGettingStartedTable } from "./components/GettingStartedVerification";
+ import { GuideArticle } from "./components/GuideArticle";
+ import { LibraryPageHeader } from "./components/LibraryPageHeader";
+@@ -51,7 +52,9 @@ export function GettingStartedContent() {
+               }
+             />
+           }
+-        />
++        >
++          <GithubStarInvite />
++        </GuideArticle>
+       }
+     />
+   );
+diff --git a/packages/docs/src/docs/components/GithubStarInvite.tsx b/packages/docs/src/docs/components/GithubStarInvite.tsx
+new file mode 100644
+index 0000000..ddae4bf
+--- /dev/null
++++ b/packages/docs/src/docs/components/GithubStarInvite.tsx
+@@ -0,0 +1,45 @@
++import { StarIcon } from "@kamod-ch/icons/lucide";
++import { Button } from "@kamod-ch/ui/button";
++import { formatStarCount, REPO_URL, useGithubStars } from "../../layout/github-stars";
++
++/**
++ * Closing invitation for guides: placed where the reader has just finished
++ * something that works, the moment a star is most likely to feel deserved.
++ */
++export function GithubStarInvite() {
++  const stars = useGithubStars();
++
++  return (
++    <aside class="github-star-invite" aria-labelledby="github-star-invite-title">
++      <span class="github-star-invite-icon" aria-hidden="true">
++        <StarIcon size={20} />
++      </span>
++      <div class="github-star-invite-copy">
++        <p id="github-star-invite-title" class="github-star-invite-title">
++          Kamod UI Working for You?
++        </p>
++        <p class="github-star-invite-text">
++          A star on GitHub costs one click and helps other Preact developers find the library. It
++          also tells us which direction to keep building in.
++        </p>
++      </div>
++      <Button
++        class="github-star-invite-action"
++        variant="outline"
++        href={REPO_URL}
++        target="_blank"
++        rel="noopener noreferrer"
++      >
++        <StarIcon size={16} aria-hidden="true" />
++        Star on GitHub
++        {stars !== null && (
++          <span class="github-star-invite-count">
++            <span class="sr-only">, currently </span>
++            {formatStarCount(stars)}
++            <span class="sr-only"> stars</span>
++          </span>
++        )}
++      </Button>
++    </aside>
++  );
++}
+diff --git a/packages/docs/src/home/HomeHeroStarLink.tsx b/packages/docs/src/home/HomeHeroStarLink.tsx
+new file mode 100644
+index 0000000..06fedb7
+--- /dev/null
++++ b/packages/docs/src/home/HomeHeroStarLink.tsx
+@@ -0,0 +1,21 @@
++import { StarIcon } from "@kamod-ch/icons/lucide";
++import { formatStarCount, REPO_URL, useGithubStars } from "../layout/github-stars";
++
++/** Quiet star invitation inside the hero's open-source note line. */
++export function HomeHeroStarLink() {
++  const stars = useGithubStars();
++
++  return (
++    <a class="home-hero-star" href={REPO_URL} target="_blank" rel="noopener noreferrer">
++      <StarIcon size={13} aria-hidden="true" />
++      Star on GitHub
++      {stars !== null && (
++        <span class="home-hero-star-count">
++          <span class="sr-only">, currently </span>
++          {formatStarCount(stars)}
++          <span class="sr-only"> stars</span>
++        </span>
++      )}
++    </a>
++  );
++}
+diff --git a/packages/docs/src/home/HomePage.tsx b/packages/docs/src/home/HomePage.tsx
+index 0dede56..696f244 100644
+--- a/packages/docs/src/home/HomePage.tsx
++++ b/packages/docs/src/home/HomePage.tsx
+@@ -29,6 +29,7 @@ import { HomeComponentDirectory } from "./HomeComponentDirectory";
+ import { HomeBlockExamples, WorkspaceExample } from "./HomeExamples";
+ import { HomeFooter } from "./HomeFooter";
+ import { HomeHeroBackdrop } from "./HomeHeroBackdrop";
++import { HomeHeroStarLink } from "./HomeHeroStarLink";
+ import { ecosystemEntries, guideEntries, libraryEntries } from "./home-content";
+ 
+ const HomeKitchenSinkSection = lazyShowcase(() => import("./HomeKitchenSinkSection"));
+@@ -143,7 +144,7 @@ export function HomePage() {
+               <p class="home-hero-note">
+                 <CheckIcon size={14} aria-hidden="true" /> Open Source{" "}
+                 <span aria-hidden="true">·</span> Preact Native <span aria-hidden="true">·</span>{" "}
+-                Yours to Adapt
++                Yours to Adapt <span aria-hidden="true">·</span> <HomeHeroStarLink />
+               </p>
+             </div>
+             <div class="home-hero-example">
+diff --git a/packages/docs/src/layout/DocsTopbarActions.tsx b/packages/docs/src/layout/DocsTopbarActions.tsx
+index e8c9cce..5e95833 100644
+--- a/packages/docs/src/layout/DocsTopbarActions.tsx
++++ b/packages/docs/src/layout/DocsTopbarActions.tsx
+@@ -11,7 +11,7 @@ export function DocsTopbarActions() {
+       </span>
+       <SiteColorSchemeMenu />
+       <span class="docs-desktop-github">
+-        <GithubRepoLink />
++        <GithubRepoLink showStars />
+       </span>
+       <span class="docs-mobile-theme-picker">
+         <ThemePresetPicker />
+diff --git a/packages/docs/src/layout/GithubRepoLink.tsx b/packages/docs/src/layout/GithubRepoLink.tsx
+index dcb6020..23ad39f 100644
+--- a/packages/docs/src/layout/GithubRepoLink.tsx
++++ b/packages/docs/src/layout/GithubRepoLink.tsx
+@@ -4,27 +4,69 @@
+  * https://brand.github.com/foundations/logo
+  * Monochrome rendering via currentColor follows light/dark foreground (black/white tone).
+  */
+-const REPO_URL = "https://github.com/kamod-ch/kamod-ui";
++import { StarIcon } from "@kamod-ch/icons/lucide";
++import { formatStarCount, REPO_URL, useGithubStars } from "./github-stars";
+ 
+ const INVERTOCAT_PATH =
+   "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z";
+ 
+-export const GithubRepoLink = () => (
+-  <a
+-    class="docs-icon-button docs-topbar-github site-icon-button"
+-    href={REPO_URL}
+-    target="_blank"
+-    rel="noreferrer noopener"
+-    aria-label="Kamod UI Repository on GitHub"
++const GithubMark = () => (
++  <svg
++    class="docs-topbar-github-mark"
++    xmlns="http://www.w3.org/2000/svg"
++    viewBox="0 0 16 16"
++    aria-hidden="true"
++    focusable="false"
+   >
+-    <svg
+-      class="docs-topbar-github-mark"
+-      xmlns="http://www.w3.org/2000/svg"
+-      viewBox="0 0 16 16"
+-      aria-hidden="true"
+-      focusable="false"
+-    >
+-      <path fill="currentColor" d={INVERTOCAT_PATH} />
+-    </svg>
+-  </a>
++    <path fill="currentColor" d={INVERTOCAT_PATH} />
++  </svg>
+ );
++
++/**
++ * Repository link for the top bar. With `showStars`, it becomes a labeled
++ * "Star" button whose live count appears once the GitHub API has answered.
++ */
++export const GithubRepoLink = ({ showStars = false }: { showStars?: boolean }) =>
++  showStars ? (
++    <GithubStarButton />
++  ) : (
++    <a
++      class="docs-icon-button docs-topbar-github site-icon-button"
++      href={REPO_URL}
++      target="_blank"
++      rel="noreferrer noopener"
++      aria-label="Kamod UI Repository on GitHub"
++    >
++      <GithubMark />
++    </a>
++  );
++
++const GithubStarButton = () => {
++  const stars = useGithubStars();
++  const label =
++    stars === null
++      ? "Star Kamod UI on GitHub"
++      : `Star Kamod UI on GitHub, ${stars.toLocaleString("en-US")} stars`;
++
++  return (
++    <a
++      class="docs-icon-button docs-topbar-github-star site-icon-button"
++      href={REPO_URL}
++      target="_blank"
++      rel="noreferrer noopener"
++      aria-label={label}
++      title="Like Kamod UI? A star helps others find it."
++    >
++      <GithubMark />
++      <span class="docs-topbar-github-star-label">
++        <StarIcon size={13} aria-hidden="true" />
++        Star
++      </span>
++      {stars !== null && (
++        <span class="docs-topbar-github-star-count" aria-hidden="true">
++          {formatStarCount(stars)}
++        </span>
++      )}
++    </a>
++  );
++};
+diff --git a/packages/docs/src/layout/github-stars.test.tsx b/packages/docs/src/layout/github-stars.test.tsx
+new file mode 100644
+index 0000000..69fe7c6
+--- /dev/null
++++ b/packages/docs/src/layout/github-stars.test.tsx
+@@ -0,0 +1,58 @@
++/** @vitest-environment jsdom */
++import { act, cleanup, render, screen } from "@testing-library/preact";
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { GithubRepoLink } from "./GithubRepoLink";
++import { formatStarCount, STARS_CACHE_KEY } from "./github-stars";
++
++beforeEach(() => localStorage.clear());
++afterEach(() => {
++  act(() => cleanup());
++  vi.restoreAllMocks();
++  vi.unstubAllGlobals();
++});
++
++const stubFetch = (body: unknown, ok = true) => {
++  const fetchMock = vi.fn().mockResolvedValue({ ok, json: () => Promise.resolve(body) });
++  vi.stubGlobal("fetch", fetchMock);
++  return fetchMock;
++};
++
++it("formats counts compactly", () => {
++  expect(formatStarCount(16)).toBe("16");
++  expect(formatStarCount(1000)).toBe("1k");
++  expect(formatStarCount(1234)).toBe("1.2k");
++  expect(formatStarCount(12_500)).toBe("13k");
++});
++
++it("shows the live count and caches it", async () => {
++  stubFetch({ stargazers_count: 42 });
++  render(<GithubRepoLink showStars />);
++  expect(await screen.findByText("42")).toBeInTheDocument();
++  expect(screen.getByRole("link", { name: /42 stars/ })).toBeInTheDocument();
++  expect(JSON.parse(localStorage.getItem(STARS_CACHE_KEY) ?? "{}").count).toBe(42);
++});
++
++it("uses a fresh cache without requesting the API", async () => {
++  localStorage.setItem(STARS_CACHE_KEY, JSON.stringify({ count: 7, fetchedAt: Date.now() }));
++  const fetchMock = stubFetch({ stargazers_count: 99 });
++  render(<GithubRepoLink showStars />);
++  expect(await screen.findByText("7")).toBeInTheDocument();
++  expect(fetchMock).not.toHaveBeenCalled();
++});
++
++it("keeps the plain Star label when the API fails", async () => {
++  const fetchMock = stubFetch({ message: "rate limited" }, false);
++  render(<GithubRepoLink showStars />);
++  await act(async () => {
++    await Promise.resolve();
++  });
++  expect(fetchMock).toHaveBeenCalledOnce();
++  expect(screen.getByRole("link", { name: "Star Kamod UI on GitHub" })).toBeInTheDocument();
++});
++
++it("does not request the API for the icon-only link", () => {
++  const fetchMock = stubFetch({ stargazers_count: 1 });
++  render(<GithubRepoLink />);
++  expect(screen.getByRole("link", { name: "Kamod UI Repository on GitHub" })).toBeInTheDocument();
++  expect(fetchMock).not.toHaveBeenCalled();
++});
+diff --git a/packages/docs/src/layout/github-stars.ts b/packages/docs/src/layout/github-stars.ts
+new file mode 100644
+index 0000000..5ef27ad
+--- /dev/null
++++ b/packages/docs/src/layout/github-stars.ts
+@@ -0,0 +1,85 @@
++/**
++ * Live GitHub star count for the Kamod UI repository.
++ *
++ * Fetched in the browser from the public GitHub API (no token, 60 requests per hour
++ * per visitor IP) and cached in localStorage for six hours, so a visitor browsing the
++ * docs triggers at most one request. Prerendered HTML never contains a number: the
++ * count appears after hydration, and every failure path simply leaves it hidden.
++ */
++import { useEffect, useState } from "preact/hooks";
++
++export const REPO_URL = "https://github.com/kamod-ch/kamod-ui";
++const API_URL = "https://api.github.com/repos/kamod-ch/kamod-ui";
++export const STARS_CACHE_KEY = "kamod:github-stars";
++const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
++
++type CachedStars = { count: number; fetchedAt: number };
++
++function readCache(now: number): number | null {
++  try {
++    const raw = localStorage.getItem(STARS_CACHE_KEY);
++    if (!raw) return null;
++    const cached = JSON.parse(raw) as Partial<CachedStars>;
++    if (typeof cached.count !== "number" || typeof cached.fetchedAt !== "number") return null;
++    return now - cached.fetchedAt < CACHE_TTL_MS ? cached.count : null;
++  } catch {
++    return null;
++  }
++}
++
++function writeCache(count: number, now: number) {
++  try {
++    localStorage.setItem(STARS_CACHE_KEY, JSON.stringify({ count, fetchedAt: now }));
++  } catch {
++    // The count still shows for this page view when storage is unavailable.
++  }
++}
++
++/** One request shared by every component that mounts during the same page view. */
++let pending: Promise<number | null> | null = null;
++
++function fetchStars(): Promise<number | null> {
++  pending ??= fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
++    .then((response) => (response.ok ? response.json() : null))
++    .then((data: { stargazers_count?: unknown } | null) => {
++      const count = data?.stargazers_count;
++      if (typeof count !== "number") return null;
++      writeCache(count, Date.now());
++      return count;
++    })
++    .catch(() => null)
++    .finally(() => {
++      pending = null;
++    });
++  return pending;
++}
++
++/** Returns the star count, or null while loading and whenever it cannot be read. */
++export function useGithubStars(): number | null {
++  const [count, setCount] = useState<number | null>(null);
++
++  useEffect(() => {
++    if (typeof window === "undefined" || typeof fetch !== "function") return;
++    const cached = readCache(Date.now());
++    if (cached !== null) {
++      setCount(cached);
++      return;
++    }
++    let active = true;
++    void fetchStars().then((value) => {
++      if (active && value !== null) setCount(value);
++    });
++    return () => {
++      active = false;
++    };
++  }, []);
++
++  return count;
++}
++
++/** 950 → "950", 1234 → "1.2k", 12500 → "13k". */
++export function formatStarCount(count: number): string {
++  if (count < 1000) return String(count);
++  const thousands = count / 1000;
++  return `${thousands >= 10 ? thousands.toFixed(0) : thousands.toFixed(1).replace(/\.0$/, "")}k`;
++}
+diff --git a/packages/docs/src/styles/app.css b/packages/docs/src/styles/app.css
+index 0754b10..1832688 100644
+--- a/packages/docs/src/styles/app.css
++++ b/packages/docs/src/styles/app.css
+@@ -979,3 +979,67 @@ html {
+     --docs-rightbar-font-reduction: 0.03125rem;
+   }
+ }
++
++/* Labeled "Star" variant of the repository link, with the live count after hydration. */
++.docs-topbar-github-star {
++  height: 2rem;
++  padding: 0 0.625rem;
++  gap: 0.375rem;
++  flex-shrink: 0;
++  font-size: 0.8125rem;
++  font-weight: 600;
++  line-height: 1;
++  white-space: nowrap;
++}
++
++.docs-topbar-github-star-label {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.25rem;
++  color: var(--foreground);
++}
++
++.docs-topbar-github-star-label svg {
++  transition:
++    color 150ms ease,
++    fill 150ms ease;
++}
++
++.docs-topbar-github-star:is(:hover, :focus-visible) .docs-topbar-github-star-label svg {
++  color: var(--primary);
++  fill: currentColor;
++}
++
++.docs-topbar-github-star-count {
++  padding-left: 0.375rem;
++  border-left: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
++  font-variant-numeric: tabular-nums;
++  animation: docs-star-count-in 200ms ease both;
++}
++
++@keyframes docs-star-count-in {
++  from {
++    opacity: 0;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .docs-topbar-github-star-count {
++    animation: none;
++  }
++
++  .docs-topbar-github-star-label svg {
++    transition: none;
++  }
++}
++
++/* The labeled star link grows with its content instead of the square icon size. */
++.docs-topbar .site-icon-button.docs-topbar-github-star {
++  width: auto;
++  min-width: 0;
++  padding: 0 0.625rem;
++}
++.docs-topbar .site-icon-button.docs-topbar-github-star .docs-topbar-github-star-label svg {
++  width: 0.8125rem;
++  height: 0.8125rem;
++}
+diff --git a/packages/docs/src/styles/github-star-invite.css b/packages/docs/src/styles/github-star-invite.css
+new file mode 100644
+index 0000000..001827b
+--- /dev/null
++++ b/packages/docs/src/styles/github-star-invite.css
+@@ -0,0 +1,64 @@
++.github-star-invite {
++  display: grid;
++  grid-template-columns: auto 1fr auto;
++  align-items: center;
++  gap: 1rem 1.25rem;
++  margin-top: 3rem;
++  padding: 1.25rem 1.5rem;
++  border: 1px solid var(--border);
++  border-radius: calc(var(--radius, 0.5rem) + 0.25rem);
++  background: color-mix(in oklab, var(--primary) 5%, var(--card, var(--background)));
++}
++
++.github-star-invite-icon {
++  display: grid;
++  place-items: center;
++  width: 2.5rem;
++  height: 2.5rem;
++  border-radius: 999px;
++  background: color-mix(in oklab, var(--primary) 14%, transparent);
++  color: var(--primary);
++}
++
++.github-star-invite-icon svg {
++  fill: currentColor;
++}
++
++.github-star-invite-copy p {
++  margin: 0;
++}
++
++.github-star-invite-title {
++  font-weight: 650;
++  color: var(--foreground);
++}
++
++.github-star-invite-text {
++  margin-top: 0.25rem !important;
++  font-size: 0.875rem;
++  line-height: 1.5;
++  color: var(--muted-foreground);
++}
++
++.github-star-invite-action {
++  gap: 0.5rem;
++  white-space: nowrap;
++}
++
++.github-star-invite-count {
++  padding-left: 0.5rem;
++  border-left: 1px solid var(--border);
++  font-variant-numeric: tabular-nums;
++  color: var(--muted-foreground);
++}
++
++@media (max-width: 639px) {
++  .github-star-invite {
++    grid-template-columns: auto 1fr;
++  }
++
++  .github-star-invite-action {
++    grid-column: 1 / -1;
++    justify-self: start;
++  }
++}
+diff --git a/packages/docs/src/styles/home.css b/packages/docs/src/styles/home.css
+index c16138a..0b9c238 100644
+--- a/packages/docs/src/styles/home.css
++++ b/packages/docs/src/styles/home.css
+@@ -1941,3 +1941,29 @@ html.home-workspace-document {
+     height: 0.75rem;
+   }
+ }
++
++/* Star invitation at the end of the hero's open-source note line. */
++.home-hero .home-hero-star {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.3rem;
++  font-weight: 600;
++  color: var(--foreground);
++  text-decoration: underline;
++  text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent);
++  text-underline-offset: 0.2em;
++  transition: text-decoration-color 150ms ease;
++}
++.home-hero .home-hero-star:is(:hover, :focus-visible) {
++  text-decoration-color: currentColor;
++}
++.home-hero .home-hero-star:is(:hover, :focus-visible) svg {
++  color: var(--primary);
++  fill: currentColor;
++}
++.home-hero .home-hero-star-count {
++  padding: 0.05rem 0.4rem;
++  border-radius: 999px;
++  background: color-mix(in oklab, var(--foreground) 8%, transparent);
++  font-variant-numeric: tabular-nums;
++}
+diff --git a/packages/docs/src/styles/index.css b/packages/docs/src/styles/index.css
+index 7f0ff2e..6e17b76 100644
+--- a/packages/docs/src/styles/index.css
++++ b/packages/docs/src/styles/index.css
+@@ -42,6 +42,7 @@
+ @import "./sidebar-resources.css";
+ @import "./library-directory.css";
+ @import "./feedback-card.css";
++@import "./github-star-invite.css";
+ @import "./avatar-blobatar-motion.css";
+ 
+ @import "./block-guides.css";

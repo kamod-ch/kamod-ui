@@ -1,0 +1,64 @@
+.github-star-invite {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius, 0.5rem) + 0.25rem);
+  background: color-mix(in oklab, var(--primary) 5%, var(--card, var(--background)));
+}
+
+.github-star-invite-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+.github-star-invite-icon svg {
+  fill: currentColor;
+}
+
+.github-star-invite-copy p {
+  margin: 0;
+}
+
+.github-star-invite-title {
+  font-weight: 650;
+  color: var(--foreground);
+}
+
+.github-star-invite-text {
+  margin-top: 0.25rem !important;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.github-star-invite-action {
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.github-star-invite-count {
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 639px) {
+  .github-star-invite {
+    grid-template-columns: auto 1fr;
+  }
+
+  .github-star-invite-action {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

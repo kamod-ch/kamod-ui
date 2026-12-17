@@ -11,7 +11,7 @@ export function DocsTopbarActions() {
       </span>
       <SiteColorSchemeMenu />
       <span class="docs-desktop-github">
-        <GithubRepoLink />
+        <GithubRepoLink showStars />
       </span>
       <span class="docs-mobile-theme-picker">
         <ThemePresetPicker />

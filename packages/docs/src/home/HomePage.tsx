@@ -29,6 +29,7 @@ import { HomeComponentDirectory } from "./HomeComponentDirectory";
 import { HomeBlockExamples, WorkspaceExample } from "./HomeExamples";
 import { HomeFooter } from "./HomeFooter";
 import { HomeHeroBackdrop } from "./HomeHeroBackdrop";
+import { HomeHeroStarLink } from "./HomeHeroStarLink";
 import { ecosystemEntries, guideEntries, libraryEntries } from "./home-content";
 
 const HomeKitchenSinkSection = lazyShowcase(() => import("./HomeKitchenSinkSection"));
@@ -143,7 +144,7 @@ export function HomePage() {
               <p class="home-hero-note">
                 <CheckIcon size={14} aria-hidden="true" /> Open Source{" "}
                 <span aria-hidden="true">·</span> Preact Native <span aria-hidden="true">·</span>{" "}
-                Yours to Adapt
+                Yours to Adapt <span aria-hidden="true">·</span> <HomeHeroStarLink />
               </p>
             </div>
             <div class="home-hero-example">
