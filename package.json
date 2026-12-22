@@ -80,13 +80,13 @@
     "@kamod-ch/brand": "^0.4.0",
     "@types/node": "^26.6.12",
     "@typescript/typescript6": "^6.0.2",
-    "knip": "^6.56.0",
+    "knip": "^6.57.0",
     "lefthook": "^2.3.3",
     "oxfmt": "^0.78.0",
     "oxlint": "^1.98.0",
     "preact": "^11.3.0",
-    "syncpack": "^15.5.0",
-    "typescript": "^7.0.2"
+    "syncpack": "^15.6.0",
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0"
 }
