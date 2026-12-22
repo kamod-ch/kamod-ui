@@ -84,7 +84,7 @@
     "preact-render-to-string": "^6.8.4",
     "publint": "^0.3.25",
     "tsup": "^9.0.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
